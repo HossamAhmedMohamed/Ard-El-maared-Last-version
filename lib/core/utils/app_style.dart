@@ -1,0 +1,273 @@
+import 'package:ardualmuearid/core/utils/app_colors.dart';
+import 'package:flutter/material.dart';
+
+abstract class AppStyle {
+  static TextStyle styleBold17(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFFFAFAFA),
+      fontSize: getResponsiveFontSize(context, fontSize: 17),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold12(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 12),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold14(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold16(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold18(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold20(BuildContext context) {
+    return TextStyle(
+      color: AppColors.accentBlue,
+      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold22(BuildContext context) {
+    return TextStyle(
+      color: AppColors.accentBlue,
+      fontSize: getResponsiveFontSize(context, fontSize: 22),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  
+  static TextStyle styleBold24(BuildContext context) {
+    return TextStyle(
+      color: AppColors.accentBlue,
+      fontSize: getResponsiveFontSize(context, fontSize: 24),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold25(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 25),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w700,
+    );
+  }
+
+  static TextStyle styleBold30(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 30),
+      fontFamily: 'Inter',
+      fontWeight: FontWeight.bold,
+    );
+  }
+
+  static TextStyle styleBold35(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 35),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.bold,
+    );
+  }
+
+  static TextStyle styleRegular18(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular15(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 15),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular12(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 12),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleSemiBold15(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 15),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  static TextStyle styleSemiBold16(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w600,
+    );
+  }
+
+  static TextStyle styleSemiBold18(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 18),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w500,
+    );
+  }
+
+  static TextStyle styleSemiBold20(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 20),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w500,
+    );
+  }
+
+  static TextStyle styleSemiBold25(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 25),
+      fontFamily: 'Inter',
+      fontWeight: FontWeight.w500,
+    );
+  }
+
+  static TextStyle styleSemiBold30(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF232323),
+      fontSize: getResponsiveFontSize(context, fontSize: 30),
+      fontFamily: 'Inter',
+      fontWeight: FontWeight.w500,
+    );
+  }
+
+  static TextStyle styleRegular25(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 25),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular40(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFF5C5858),
+      fontSize: getResponsiveFontSize(context, fontSize: 40),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular10(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFFFFFFFF),
+      fontSize: getResponsiveFontSize(context, fontSize: 10),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular11(BuildContext context) {
+    return TextStyle(
+      color:  AppColors.primaryColor,
+      fontSize: getResponsiveFontSize(context, fontSize: 11),
+      fontFamily: 'Cairo',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular13(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFFFFFFFF),
+      fontSize: getResponsiveFontSize(context, fontSize: 13),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+ 
+
+
+  static TextStyle styleRegular14(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFFFFFFFF),
+      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+
+  static TextStyle styleRegular16(BuildContext context) {
+    return TextStyle(
+      color: const Color(0xFFFFFFFF),
+      fontSize: getResponsiveFontSize(context, fontSize: 16),
+      fontFamily: 'IBM Plex Sans Arabic',
+      fontWeight: FontWeight.w400,
+    );
+  }
+}
+
+double getResponsiveFontSize(BuildContext context, {required double fontSize}) {
+  double scaleFactor = getScaleFactor(context);
+  double responsiveFontSize = fontSize * scaleFactor;
+
+  double lowerLimit = fontSize * .8;
+  double upperLimit = fontSize * 2;
+
+  return responsiveFontSize.clamp(lowerLimit, upperLimit);
+}
+
+double getScaleFactor(BuildContext context) {
+  double width = MediaQuery.sizeOf(context).width;
+
+  if (width < 800) {
+    return width / 400;
+  } else if (width < 1200) {
+    return width / 500;
+  } else {
+    return width / 600;
+  }
+}

@@ -1,0 +1,193 @@
+import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
+import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
+import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
+import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/merchant_on_boarding.dart';
+import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
+import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/selecting_role.dart';
+import 'package:ardualmuearid/features/user_features/orders/presentation/screens/order_details.dart';
+import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/chat_screen.dart';
+import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platform_details_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/edit_personal_information_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class RouterGenerator {
+  static GoRouter mainRouting = GoRouter(
+    initialLocation: AppRouter.merchantSelectingFromBottomNavBar,
+    errorBuilder: (context, state) {
+      return Scaffold(body: Center(child: Text(state.error.toString())));
+    },
+    routes: [
+      GoRoute(
+        path: AppRouter.onBoading,
+        name: AppRouter.onBoading,
+        builder: (context, state) => const OnBoardingScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.selectingRole,
+        name: AppRouter.selectingRole,
+        builder: (context, state) => const SelectingRoleScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.buyerRegister,
+        name: AppRouter.buyerRegister,
+        builder: (context, state) => const BuyerRegisterScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.login,
+        name: AppRouter.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.merchantOnBoarding,
+        name: AppRouter.merchantOnBoarding,
+        builder: (context, state) => const MerchantOnBoarding(),
+      ),
+
+      GoRoute(
+        path: AppRouter.merchantRegisterFirstPage,
+        name: AppRouter.merchantRegisterFirstPage,
+        builder: (context, state) => const MerchantRegisterFirstPage(),
+      ),
+
+      GoRoute(
+        path: AppRouter.merchantRegisterSecondPage,
+        name: AppRouter.merchantRegisterSecondPage,
+        builder: (context, state) => const MerchantRegisterSecondPage(),
+      ),
+
+      GoRoute(
+        path: AppRouter.merchantRegisterThirdPage,
+        name: AppRouter.merchantRegisterThirdPage,
+        builder: (context, state) => const MerchantRegisterThirdPage(),
+      ),
+
+      GoRoute(
+        path: AppRouter.pendingMerchantRegister,
+        name: AppRouter.pendingMerchantRegister,
+        builder: (context, state) => const PendingMerchantRegisterScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.selectingFromBottomNavBar,
+        name: AppRouter.selectingFromBottomNavBar,
+        builder: (context, state) => const SelectingFromBottomNavBar(),
+      ),
+
+      GoRoute(
+        path: AppRouter.productDetailsScreen,
+        name: AppRouter.productDetailsScreen,
+        builder: (context, state) => const ProductDetailsScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.platformDetailsScreen,
+        name: AppRouter.platformDetailsScreen,
+        builder: (context, state) => const PlatformDetailsScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.chatScreen,
+        name: AppRouter.chatScreen,
+        builder: (context, state) => const ChatScreen(),
+      ),
+      GoRoute(
+        path: AppRouter.cartScreen,
+        name: AppRouter.cartScreen,
+        builder: (context, state) => const CartScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.orderDetailsScreen,
+        name: AppRouter.orderDetailsScreen,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return OrderDetailsScreen(
+            numberOfOrder: extra['numberOfOrder'] as String,
+            orderDate: extra['orderDate'] as DateTime,
+            totalPrice: extra['totalPrice'] as String,
+            deliveryCost: extra['deliveryCost'] as String,
+            paymentMethod: extra['paymentMethod'] as String,
+            shippingAddress: extra['shippingAddress'] as String,
+            currency: extra['currency'] as String,
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRouter.checkoutScreen,
+        name: AppRouter.checkoutScreen,
+        builder: (context, state) => const CheckOutScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.favouritesScreen,
+        name: AppRouter.favouritesScreen,
+        builder: (context, state) => const FavouriteScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.personalInfoScreen,
+        name: AppRouter.personalInfoScreen,
+        builder: (context, state) => const PersonalInfoScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.editPersonalInfoScreen,
+        name: AppRouter.editPersonalInfoScreen,
+        builder: (context, state) => const EditPersonalInformationScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.auctionScreen,
+        name: AppRouter.auctionScreen,
+        builder: (context, state) => const AuctionScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.auctionDetailsScreen,
+        name: AppRouter.auctionDetailsScreen,
+        builder: (context, state) => const AuctionDetails(),
+      ),
+
+      GoRoute(
+        path: AppRouter.notificationScreen,
+        name: AppRouter.notificationScreen,
+        builder: (context, state) => const NotificationScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.homeMerchantScreen,
+        name: AppRouter.homeMerchantScreen,
+        builder: (context, state) => const HomeMerchantScreen(),
+      ),
+
+
+      GoRoute(
+        path: AppRouter.merchantSelectingFromBottomNavBar,
+        name: AppRouter.merchantSelectingFromBottomNavBar,
+        builder: (context, state) => const MerchantSelectingFromBottomNavBar(),
+      ),
+    ],
+  );
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "50371164127",
+    "project_id": "ardualmuearid-7b89a",
+    "storage_bucket": "ardualmuearid-7b89a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50371164127:android:4db4af6787f2775011f66a",
+        "android_client_info": {
+          "package_name": "com.example.ard_elmaared"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDv7P4wTqo4qt4RZnhLdhwmWZm9R51z6J0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

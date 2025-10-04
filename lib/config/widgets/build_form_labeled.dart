@@ -1,0 +1,107 @@
+import 'package:ardualmuearid/config/widgets/custom_text_form_field.dart';
+import 'package:ardualmuearid/core/utils/app_colors.dart';
+import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class BuildFormLabeled extends StatelessWidget {
+  const BuildFormLabeled({super.key, required this.label, required this.hintText, this.suffixIcon, this.controller});
+  final String label;
+  final String hintText;
+  final Widget? suffixIcon;
+  final TextEditingController? controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              label,
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                fontFamily: "IBM Plex Sans Arabic",
+                color: AppColors.black,
+              ),
+            ),
+            SizedBox(width: 5.w),
+            Text(
+              "*",
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                fontFamily: "IBM Plex Sans Arabic",
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 8.h),
+        CustomTextFormField(
+            controller: controller,
+          obscureText: false, hintText: hintText),
+      ],
+    );
+  }
+}
+
+
+class BuildPasswordLabeled extends StatefulWidget {
+  const BuildPasswordLabeled({super.key});
+
+  @override
+  State<BuildPasswordLabeled> createState() => _BuildPasswordLabeledState();
+}
+
+class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
+
+  bool isHidden = true;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              "كلمة المرور",
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                fontFamily: "IBM Plex Sans Arabic",
+                color: AppColors.black,
+              ),
+            ),
+            SizedBox(width: 5.w),
+            Text(
+              "*",
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                fontFamily: "IBM Plex Sans Arabic",
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 8.h),
+        CustomTextFormField(
+          maxLines: 1,
+          hintText: "ادخل كلمة المرور",
+          obscureText: isHidden,
+          suffixIcon: GestureDetector(
+            onTap: () {
+              setState(() {
+                isHidden = !isHidden;
+              });
+            },
+            child: Icon(
+              !isHidden ? Icons.visibility_off : Icons.visibility,
+              color: AppColors.grayA6,
+            ),
+          ),
+        ),
+        SizedBox(height: 16.h),
+      ],
+    );
+  }
+}

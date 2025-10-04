@@ -1,0 +1,465 @@
+// ignore_for_file: prefer_single_quotes
+class Assets {
+  Assets._();
+  
+  /// Assets for imagesActiveCart
+  /// assets/images/active_cart.svg
+  static const String imagesActiveCart = "assets/images/active_cart.svg";
+
+  /// Assets for imagesActiveMainNavBar
+  /// assets/images/active_main_nav_bar.svg
+  static const String imagesActiveMainNavBar = "assets/images/active_main_nav_bar.svg";
+
+  /// Assets for imagesActiveMainNavBarPng
+  /// assets/images/active_main_nav_bar_png.png
+  static const String imagesActiveMainNavBarPng = "assets/images/active_main_nav_bar_png.png";
+
+  /// Assets for imagesActiveMenuNavBar
+  /// assets/images/active_menu_nav_bar.svg
+  static const String imagesActiveMenuNavBar = "assets/images/active_menu_nav_bar.svg";
+
+  /// Assets for imagesActiveOffersNavBar
+  /// assets/images/active_offers_nav_bar.svg
+  static const String imagesActiveOffersNavBar = "assets/images/active_offers_nav_bar.svg";
+
+  /// Assets for imagesActivePlatformNavBar
+  /// assets/images/active_platform_nav_bar.svg
+  static const String imagesActivePlatformNavBar = "assets/images/active_platform_nav_bar.svg";
+
+  /// Assets for imagesActiveProfileNavBar
+  /// assets/images/active_profile_nav_bar.svg
+  static const String imagesActiveProfileNavBar = "assets/images/active_profile_nav_bar.svg";
+
+  /// Assets for imagesAddToCart
+  /// assets/images/add_to_cart.svg
+  static const String imagesAddToCart = "assets/images/add_to_cart.svg";
+
+  /// Assets for imagesAuctionIcon
+  /// assets/images/auction_icon.svg
+  static const String imagesAuctionIcon = "assets/images/auction_icon.svg";
+
+  /// Assets for imagesCart
+  /// assets/images/cart.svg
+  static const String imagesCart = "assets/images/cart.svg";
+
+  /// Assets for imagesCartAuction
+  /// assets/images/cart_auction.svg
+  static const String imagesCartAuction = "assets/images/cart_auction.svg";
+
+  /// Assets for imagesChat
+  /// assets/images/chat.svg
+  static const String imagesChat = "assets/images/chat.svg";
+
+  /// Assets for imagesChineseProducts
+  /// assets/images/chinese_products.svg
+  static const String imagesChineseProducts = "assets/images/chinese_products.svg";
+
+  /// Assets for imagesClock
+  /// assets/images/clock.svg
+  static const String imagesClock = "assets/images/clock.svg";
+
+  /// Assets for imagesColoredLogo
+  /// assets/images/colored_logo.png
+  static const String imagesColoredLogo = "assets/images/colored_logo.png";
+
+  /// Assets for imagesCommonQuestions
+  /// assets/images/common_questions.svg
+  static const String imagesCommonQuestions = "assets/images/common_questions.svg";
+
+  /// Assets for imagesContactUs
+  /// assets/images/contact_us.svg
+  static const String imagesContactUs = "assets/images/contact_us.svg";
+
+  /// Assets for imagesCurrencyDollar
+  /// assets/images/currency_dollar.svg
+  static const String imagesCurrencyDollar = "assets/images/currency_dollar.svg";
+
+  /// Assets for imagesDelivery
+  /// assets/images/delivery.svg
+  static const String imagesDelivery = "assets/images/delivery.svg";
+
+  /// Assets for imagesDeliveryCart
+  /// assets/images/delivery-cart.svg
+  static const String imagesDeliveryCart = "assets/images/delivery-cart.svg";
+
+  /// Assets for imagesDeliveryCompany
+  /// assets/images/delivery_company.png
+  static const String imagesDeliveryCompany = "assets/images/delivery_company.png";
+
+  /// Assets for imagesDevices
+  /// assets/images/devices.svg
+  static const String imagesDevices = "assets/images/devices.svg";
+
+  /// Assets for imagesEdit
+  /// assets/images/edit.svg
+  static const String imagesEdit = "assets/images/edit.svg";
+
+  /// Assets for imagesEditInfo
+  /// assets/images/edit_info.svg
+  static const String imagesEditInfo = "assets/images/edit_info.svg";
+
+  /// Assets for imagesEmptyCartX
+  /// assets/images/empty_cart-x.png
+  static const String imagesEmptyCartX = "assets/images/empty_cart-x.png";
+
+  /// Assets for imagesEmptyFavourite
+  /// assets/images/empty_favourite.png
+  static const String imagesEmptyFavourite = "assets/images/empty_favourite.png";
+
+  /// Assets for imagesEmptyFavouriteEdit
+  /// assets/images/empty_favourite_edit.png
+  static const String imagesEmptyFavouriteEdit = "assets/images/empty_favourite_edit.png";
+
+  /// Assets for imagesEmptyNotification
+  /// assets/images/empty_notification.png
+  static const String imagesEmptyNotification = "assets/images/empty_notification.png";
+
+  /// Assets for imagesFamous
+  /// assets/images/famous.png
+  static const String imagesFamous = "assets/images/famous.png";
+
+  /// Assets for imagesFamousAgain
+  /// assets/images/famous_again.png
+  static const String imagesFamousAgain = "assets/images/famous_again.png";
+
+  /// Assets for imagesFamoussss
+  /// assets/images/famoussss.png
+  static const String imagesFamoussss = "assets/images/famoussss.png";
+
+  /// Assets for imagesFavoriteGray
+  /// assets/images/favorite_gray.svg
+  static const String imagesFavoriteGray = "assets/images/favorite_gray.svg";
+
+  /// Assets for imagesFilter
+  /// assets/images/filter.svg
+  static const String imagesFilter = "assets/images/filter.svg";
+
+  /// Assets for imagesGlobal
+  /// assets/images/global.svg
+  static const String imagesGlobal = "assets/images/global.svg";
+
+  /// Assets for imagesGoogleLogo
+  /// assets/images/google_logo.svg
+  static const String imagesGoogleLogo = "assets/images/google_logo.svg";
+
+  /// Assets for imagesGreenCalender
+  /// assets/images/green_calender.svg
+  static const String imagesGreenCalender = "assets/images/green_calender.svg";
+
+  /// Assets for imagesGroup81
+  /// assets/images/Group81.png
+  static const String imagesGroup81 = "assets/images/Group81.png";
+
+  /// Assets for imagesGroup82
+  /// assets/images/Group82.png
+  static const String imagesGroup82 = "assets/images/Group82.png";
+
+  /// Assets for imagesHammer
+  /// assets/images/hammer.png
+  static const String imagesHammer = "assets/images/hammer.png";
+
+  /// Assets for imagesHeartAuction
+  /// assets/images/heart_auction.svg
+  static const String imagesHeartAuction = "assets/images/heart_auction.svg";
+
+  /// Assets for imagesHelp
+  /// assets/images/help.svg
+  static const String imagesHelp = "assets/images/help.svg";
+
+  /// Assets for imagesHomeAppBarLogo
+  /// assets/images/home_app_bar_logo.png
+  static const String imagesHomeAppBarLogo = "assets/images/home_app_bar_logo.png";
+
+  /// Assets for imagesHomeDiscount
+  /// assets/images/home_discount.png
+  static const String imagesHomeDiscount = "assets/images/home_discount.png";
+
+  /// Assets for imagesInActiveMainNavBar
+  /// assets/images/in_active_main_nav_bar.svg
+  static const String imagesInActiveMainNavBar = "assets/images/in_active_main_nav_bar.svg";
+
+  /// Assets for imagesInActiveMainNavBarPng
+  /// assets/images/in_active_main_nav_bar_png.png
+  static const String imagesInActiveMainNavBarPng = "assets/images/in_active_main_nav_bar_png.png";
+
+  /// Assets for imagesInActiveMenuNavBar
+  /// assets/images/in_active_menu_nav_bar.svg
+  static const String imagesInActiveMenuNavBar = "assets/images/in_active_menu_nav_bar.svg";
+
+  /// Assets for imagesInActiveOffers
+  /// assets/images/in_active_offers.svg
+  static const String imagesInActiveOffers = "assets/images/in_active_offers.svg";
+
+  /// Assets for imagesInActivePlatform
+  /// assets/images/in_active_platform.svg
+  static const String imagesInActivePlatform = "assets/images/in_active_platform.svg";
+
+  /// Assets for imagesLocation
+  /// assets/images/location.svg
+  static const String imagesLocation = "assets/images/location.svg";
+
+  /// Assets for imagesLogo
+  /// assets/images/logo.svg
+  static const String imagesLogo = "assets/images/logo.svg";
+
+  /// Assets for imagesLogoPng
+  /// assets/images/logo_png.png
+  static const String imagesLogoPng = "assets/images/logo_png.png";
+
+  /// Assets for imagesLogosFacebook
+  /// assets/images/logos_facebook.svg
+  static const String imagesLogosFacebook = "assets/images/logos_facebook.svg";
+
+  /// Assets for imagesMarket
+  /// assets/images/market.png
+  static const String imagesMarket = "assets/images/market.png";
+
+  /// Assets for imagesMastercard
+  /// assets/images/mastercard.svg
+  static const String imagesMastercard = "assets/images/mastercard.svg";
+
+  /// Assets for imagesMerchantChat
+  /// assets/images/merchant_chat.svg
+  static const String imagesMerchantChat = "assets/images/merchant_chat.svg";
+
+  /// Assets for imagesMerchantOnBoarding1
+  /// assets/images/merchant_on_boarding_1.png
+  static const String imagesMerchantOnBoarding1 = "assets/images/merchant_on_boarding_1.png";
+
+  /// Assets for imagesMerchantOnBoarding2
+  /// assets/images/merchant_on_boarding_2.png
+  static const String imagesMerchantOnBoarding2 = "assets/images/merchant_on_boarding_2.png";
+
+  /// Assets for imagesMerchantOnBoardingShadow
+  /// assets/images/merchant_on_boarding_shadow.png
+  static const String imagesMerchantOnBoardingShadow = "assets/images/merchant_on_boarding_shadow.png";
+
+  /// Assets for imagesMerchantOnBoaring3
+  /// assets/images/merchant_on_boaring_3.png
+  static const String imagesMerchantOnBoaring3 = "assets/images/merchant_on_boaring_3.png";
+
+  /// Assets for imagesMerchantPlatform
+  /// assets/images/merchant_platform.svg
+  static const String imagesMerchantPlatform = "assets/images/merchant_platform.svg";
+
+  /// Assets for imagesMerchantRegisterTopPhoto
+  /// assets/images/merchant_register_top_photo.png
+  static const String imagesMerchantRegisterTopPhoto = "assets/images/merchant_register_top_photo.png";
+
+  /// Assets for imagesMerchantRegisterTopPhotoRemovebgPreview
+  /// assets/images/merchant_register_top_photo-removebg-preview.png
+  static const String imagesMerchantRegisterTopPhotoRemovebgPreview = "assets/images/merchant_register_top_photo-removebg-preview.png";
+
+  /// Assets for imagesMerchantShadowOnBoarding
+  /// assets/images/merchant_shadow_on_boarding.png
+  static const String imagesMerchantShadowOnBoarding = "assets/images/merchant_shadow_on_boarding.png";
+
+  /// Assets for imagesMinimumAuction
+  /// assets/images/minimum_auction.svg
+  static const String imagesMinimumAuction = "assets/images/minimum_auction.svg";
+
+  /// Assets for imagesMo4try
+  /// assets/images/mo4try.png
+  static const String imagesMo4try = "assets/images/mo4try.png";
+
+  /// Assets for imagesMorweg
+  /// assets/images/morweg.png
+  static const String imagesMorweg = "assets/images/morweg.png";
+
+  /// Assets for imagesNakdy
+  /// assets/images/nakdy.png
+  static const String imagesNakdy = "assets/images/nakdy.png";
+
+  /// Assets for imagesNewwwActiveHeart
+  /// assets/images/newww_active_heart.svg
+  static const String imagesNewwwActiveHeart = "assets/images/newww_active_heart.svg";
+
+  /// Assets for imagesNewwwInactiveHeart
+  /// assets/images/newww_inactive_heart.svg
+  static const String imagesNewwwInactiveHeart = "assets/images/newww_inactive_heart.svg";
+
+  /// Assets for imagesNotifications
+  /// assets/images/notifications.svg
+  static const String imagesNotifications = "assets/images/notifications.svg";
+
+  /// Assets for imagesOnboardingImage
+  /// assets/images/onboarding_image.png
+  static const String imagesOnboardingImage = "assets/images/onboarding_image.png";
+
+  /// Assets for imagesOrderCanceled
+  /// assets/images/order_canceled.svg
+  static const String imagesOrderCanceled = "assets/images/order_canceled.svg";
+
+  /// Assets for imagesOrderCompleted
+  /// assets/images/order_completed.svg
+  static const String imagesOrderCompleted = "assets/images/order_completed.svg";
+
+  /// Assets for imagesPerfuiemBlack
+  /// assets/images/perfuiem_black.png
+  static const String imagesPerfuiemBlack = "assets/images/perfuiem_black.png";
+
+  /// Assets for imagesPerfuiemOrange
+  /// assets/images/perfuiem_orange.png
+  static const String imagesPerfuiemOrange = "assets/images/perfuiem_orange.png";
+
+  /// Assets for imagesPersonAccount
+  /// assets/images/person_account.png
+  static const String imagesPersonAccount = "assets/images/person_account.png";
+
+  /// Assets for imagesPersonAuction
+  /// assets/images/person_auction.svg
+  static const String imagesPersonAuction = "assets/images/person_auction.svg";
+
+  /// Assets for imagesPersonIcon
+  /// assets/images/person_icon.svg
+  static const String imagesPersonIcon = "assets/images/person_icon.svg";
+
+  /// Assets for imagesPlatform
+  /// assets/images/platform.png
+  static const String imagesPlatform = "assets/images/platform.png";
+
+  /// Assets for imagesPriceAuction
+  /// assets/images/price_auction.svg
+  static const String imagesPriceAuction = "assets/images/price_auction.svg";
+
+  /// Assets for imagesProfileCart
+  /// assets/images/profile_cart.svg
+  static const String imagesProfileCart = "assets/images/profile_cart.svg";
+
+  /// Assets for imagesProfileNavBar
+  /// assets/images/profile_nav_bar.svg
+  static const String imagesProfileNavBar = "assets/images/profile_nav_bar.svg";
+
+  /// Assets for imagesProfilePhoto
+  /// assets/images/profile_photo.png
+  static const String imagesProfilePhoto = "assets/images/profile_photo.png";
+
+  /// Assets for imagesProfilePlatform
+  /// assets/images/profile_platform.svg
+  static const String imagesProfilePlatform = "assets/images/profile_platform.svg";
+
+  /// Assets for imagesQrCodeSearch
+  /// assets/images/qr_code_search.svg
+  static const String imagesQrCodeSearch = "assets/images/qr_code_search.svg";
+
+  /// Assets for imagesSearch
+  /// assets/images/search.svg
+  static const String imagesSearch = "assets/images/search.svg";
+
+  /// Assets for imagesSendChat
+  /// assets/images/send_chat.svg
+  static const String imagesSendChat = "assets/images/send_chat.svg";
+
+  /// Assets for imagesSendRate
+  /// assets/images/send_rate.svg
+  static const String imagesSendRate = "assets/images/send_rate.svg";
+
+  /// Assets for imagesSettings
+  /// assets/images/settings.svg
+  static const String imagesSettings = "assets/images/settings.svg";
+
+  /// Assets for imagesShadowLogoMazadat
+  /// assets/images/shadow_logo_mazadat.png
+  static const String imagesShadowLogoMazadat = "assets/images/shadow_logo_mazadat.png";
+
+  /// Assets for imagesShadowOnBoarding
+  /// assets/images/shadow_on_boarding.png
+  static const String imagesShadowOnBoarding = "assets/images/shadow_on_boarding.png";
+
+  /// Assets for imagesShadowOnboardingRectangle
+  /// assets/images/shadow_onboarding_rectangle.png
+  static const String imagesShadowOnboardingRectangle = "assets/images/shadow_onboarding_rectangle.png";
+
+  /// Assets for imagesShaperDrawer
+  /// assets/images/shaper_drawer.svg
+  static const String imagesShaperDrawer = "assets/images/shaper_drawer.svg";
+
+  /// Assets for imagesShare
+  /// assets/images/share.svg
+  static const String imagesShare = "assets/images/share.svg";
+
+  /// Assets for imagesShareAuction
+  /// assets/images/share_auction.svg
+  static const String imagesShareAuction = "assets/images/share_auction.svg";
+
+  /// Assets for imagesSharePlatform
+  /// assets/images/share_platform.svg
+  static const String imagesSharePlatform = "assets/images/share_platform.svg";
+
+  /// Assets for imagesShareProduct
+  /// assets/images/share_product.svg
+  static const String imagesShareProduct = "assets/images/share_product.svg";
+
+  /// Assets for imagesShoes
+  /// assets/images/shoes.png
+  static const String imagesShoes = "assets/images/shoes.png";
+
+  /// Assets for imagesShoppingCartWhite
+  /// assets/images/ShoppingCartWhite.svg
+  static const String imagesShoppingCartWhite = "assets/images/ShoppingCartWhite.svg";
+
+  /// Assets for imagesSmartWatch
+  /// assets/images/smart_watch.png
+  static const String imagesSmartWatch = "assets/images/smart_watch.png";
+
+  /// Assets for imagesSocialMediaOnBoaring
+  /// assets/images/social_media_on_boaring.png
+  static const String imagesSocialMediaOnBoaring = "assets/images/social_media_on_boaring.png";
+
+  /// Assets for imagesSort
+  /// assets/images/sort.svg
+  static const String imagesSort = "assets/images/sort.svg";
+
+  /// Assets for imagesSplash
+  /// assets/images/splash.png
+  static const String imagesSplash = "assets/images/splash.png";
+
+  /// Assets for imagesSplash12
+  /// assets/images/splash_12.png
+  static const String imagesSplash12 = "assets/images/splash_12.png";
+
+  /// Assets for imagesStar
+  /// assets/images/star.png
+  static const String imagesStar = "assets/images/star.png";
+
+  /// Assets for imagesStarProfile
+  /// assets/images/star_profile.svg
+  static const String imagesStarProfile = "assets/images/star_profile.svg";
+
+  /// Assets for imagesStcPay
+  /// assets/images/stc_pay.png
+  static const String imagesStcPay = "assets/images/stc_pay.png";
+
+  /// Assets for imagesTager
+  /// assets/images/tager.png
+  static const String imagesTager = "assets/images/tager.png";
+
+  /// Assets for imagesUploadPhoto
+  /// assets/images/upload_photo.svg
+  static const String imagesUploadPhoto = "assets/images/upload_photo.svg";
+
+  /// Assets for imagesUploadingSurprise
+  /// assets/images/uploading_surprise.svg
+  static const String imagesUploadingSurprise = "assets/images/uploading_surprise.svg";
+
+  /// Assets for imagesViewAuction
+  /// assets/images/view_auction.svg
+  static const String imagesViewAuction = "assets/images/view_auction.svg";
+
+  /// Assets for imagesVisa
+  /// assets/images/visa.png
+  static const String imagesVisa = "assets/images/visa.png";
+
+  /// Assets for imagesWaveHand
+  /// assets/images/wave_hand.svg
+  static const String imagesWaveHand = "assets/images/wave_hand.svg";
+
+  /// Assets for imagesWaveHandPng
+  /// assets/images/wave_hand_png.png
+  static const String imagesWaveHandPng = "assets/images/wave_hand_png.png";
+
+  /// Assets for imagesWhatsAppImage
+  /// assets/images/WhatsApp_image.png
+  static const String imagesWhatsAppImage = "assets/images/WhatsApp_image.png";
+}
+

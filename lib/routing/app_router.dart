@@ -1,0 +1,29 @@
+class AppRouter {
+
+  static const String onBoading = '/onboarding';
+  static const String selectingRole = '/selectingRole';
+  static const String login = '/login';
+  static const String buyerRegister = '/register';
+  static const String merchantOnBoarding = '/merchantOnBoarding';
+  static const String merchantRegisterFirstPage = '/merchantRegisterFirstPage';
+  static const String merchantRegisterSecondPage = '/merchantRegisterSecondPage';
+  static const String merchantRegisterThirdPage = '/merchantRegisterThirdPage';
+  static const String pendingMerchantRegister = '/pendingMerchantregister';
+  static const String selectingFromBottomNavBar = '/selectingFromBottomNavBar';
+  static const String productDetailsScreen = '/productDetailsScreen';
+  static const String platformDetailsScreen = '/platformDetailsScreen';
+  static const String chatScreen = '/chatScreen';
+  static const String cartScreen = '/cartScreen';
+  static const String checkoutScreen = '/checkoutScreen';
+  static const String orderDetailsScreen = '/orderDetailsScreen';
+  static const String checkoutSuccessScreen = '/checkoutSuccessScreen';
+  static const String favouritesScreen = '/favoritesScreen';
+  static const String personalInfoScreen = '/personalInfoScreen';
+  static const String editPersonalInfoScreen = '/editPersonalInfoScreen';
+  static const String auctionScreen = '/auctionScreen';
+  static const String auctionDetailsScreen = '/auctionDetailsScreen';
+  static const String notificationScreen = '/notificationScreen';
+  static const String homeMerchantScreen = '/homeMerchantScreen';
+  static const String merchantSelectingFromBottomNavBar = '/merchantSelectingFromBottomNavBar';
+
+}
