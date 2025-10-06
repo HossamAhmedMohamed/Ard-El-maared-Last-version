@@ -1,9 +1,11 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomMerchantProduct extends StatelessWidget {
   const CustomMerchantProduct({
@@ -169,11 +171,16 @@ class CustomMerchantProduct extends StatelessWidget {
             top: 0,
             left: 0,
 
-            child: SvgPicture.asset(
-              Assets.imagesEdit,
-              width: 22.w,
-              height: 22.h,
-              fit: BoxFit.contain,
+            child: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).push(AppRouter.editMerchantProductScreen);
+              },
+              child: SvgPicture.asset(
+                Assets.imagesEdit,
+                width: 22.w,
+                height: 22.h,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
         ],

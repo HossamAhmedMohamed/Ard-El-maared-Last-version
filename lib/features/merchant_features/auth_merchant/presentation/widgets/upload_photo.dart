@@ -15,6 +15,7 @@ class UploadScreen extends StatelessWidget {
     required this.text,
     this.onImageSelected,
     this.selectedImage,
+    this.isShownImage,
     required this.imageType,
   });
 
@@ -22,6 +23,7 @@ class UploadScreen extends StatelessWidget {
   final Function(File?)? onImageSelected;
   final File? selectedImage;
   final String imageType;
+  final Widget? isShownImage;
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
@@ -35,6 +37,7 @@ class UploadScreen extends StatelessWidget {
         text: text,
         onImageSelected: onImageSelected,
         selectedImage: selectedImage,
+        isShownImage: isShownImage,
         imageType: imageType,
       ),
     );
@@ -47,12 +50,14 @@ class UploadScreenBody extends StatefulWidget {
     required this.text,
     this.onImageSelected,
     this.selectedImage,
+    this.isShownImage,
     required this.imageType,
   });
   final String text;
   final Function(File?)? onImageSelected;
   final File? selectedImage;
   final String imageType;
+  final Widget? isShownImage;
   @override
   State<UploadScreenBody> createState() => _UploadScreenBodyState();
 }
@@ -112,18 +117,24 @@ class _UploadScreenBodyState extends State<UploadScreenBody>
       // padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildImageOrUploadArea(context, provider),
+        children: widget.isShownImage != null
+            ? [
+                  if (provider.uploadProgress.isUploading)
+                  _buildUploadingOverlay(provider),
+                _buildImageOrUploadArea(context, provider),
+              ]
+            : [
+                _buildImageOrUploadArea(context, provider),
 
-          if (provider.uploadProgress.isUploading)
-            _buildUploadingOverlay(provider),
+                if (provider.uploadProgress.isUploading)
+                  _buildUploadingOverlay(provider),
 
-          // // الأزرار
-          // if (provider.selectedImage == null)
-          //   _buildActionButtons(context, provider),
-          // else
-          //   _buildUploadActions(provider),
-        ],
+                // // الأزرار
+                // if (provider.selectedImage == null)
+                //   _buildActionButtons(context, provider),
+                // else
+                //   _buildUploadActions(provider),
+              ],
       ),
     );
   }
@@ -135,6 +146,9 @@ class _UploadScreenBodyState extends State<UploadScreenBody>
     if (provider.selectedImage == null) {
       return _buildDefaultUploadArea();
     } else {
+      if (widget.isShownImage != null) {
+        return _buildDefaultUploadArea();
+      }
       return _buildImageWithProgress(provider);
     }
   }

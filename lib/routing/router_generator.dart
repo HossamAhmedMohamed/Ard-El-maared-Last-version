@@ -1,6 +1,9 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
@@ -188,6 +191,26 @@ class RouterGenerator {
         name: AppRouter.merchantSelectingFromBottomNavBar,
         builder: (context, state) => const MerchantSelectingFromBottomNavBar(),
       ),
+
+
+      GoRoute(
+        path: AppRouter.merchantProductDetailsScreen,
+        name: AppRouter.merchantProductDetailsScreen,
+        builder: (context, state) => const MerchantProductDetailsScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.addMerchantProductScreen,
+        name: AppRouter.addMerchantProductScreen,
+        builder: (context, state) => const AddMerchantProductScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.editMerchantProductScreen,
+        name: AppRouter.editMerchantProductScreen,
+        builder: (context, state) => const EditMerchantProductScreen(),
+      ),
+      
     ],
   );
 }

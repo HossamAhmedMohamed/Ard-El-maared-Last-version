@@ -1,12 +1,13 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/widgets/custom_merchant_most_sale_product.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/custom_merchant_product.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/custom_merchant_product_sliver_app_bar.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class ProductsMerchant extends StatelessWidget {
   const ProductsMerchant({super.key});
@@ -35,7 +36,9 @@ class ProductsMerchant extends StatelessWidget {
                 ),
 
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    GoRouter.of(context).push(AppRouter.addMerchantProductScreen);
+                  },
                   child: Container(
                     padding: EdgeInsets.symmetric(
                       horizontal: 15.w,
@@ -182,9 +185,16 @@ class ProductsMerchant extends StatelessWidget {
           itemBuilder: (context, index) {
             return Padding(
               padding: EdgeInsets.only(bottom: 15.w),
-              child: CustomMerchantProduct(
-                screenWidth: screenWidth,
-                index: index,
+              child: GestureDetector(
+                onTap: () {
+                  GoRouter.of(
+                    context,
+                  ).push(AppRouter.merchantProductDetailsScreen);
+                },
+                child: CustomMerchantProduct(
+                  screenWidth: screenWidth,
+                  index: index,
+                ),
               ),
             );
           },
