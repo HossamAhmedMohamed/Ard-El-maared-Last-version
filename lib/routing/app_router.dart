@@ -25,5 +25,7 @@ class AppRouter {
   static const String notificationScreen = '/notificationScreen';
   static const String homeMerchantScreen = '/homeMerchantScreen';
   static const String merchantSelectingFromBottomNavBar = '/merchantSelectingFromBottomNavBar';
-
+  static const String merchantProductDetailsScreen  = '/merchantProductDetailsScreen';
+  static const String addMerchantProductScreen = '/addMerchantProductScreen';
+  static const String editMerchantProductScreen = '/editMerchantProductScreen';
 }

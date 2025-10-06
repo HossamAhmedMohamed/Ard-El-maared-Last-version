@@ -30,6 +30,10 @@ class Assets {
   /// assets/images/active_profile_nav_bar.svg
   static const String imagesActiveProfileNavBar = "assets/images/active_profile_nav_bar.svg";
 
+  /// Assets for imagesAddOffer
+  /// assets/images/add_offer.svg
+  static const String imagesAddOffer = "assets/images/add_offer.svg";
+
   /// Assets for imagesAddToCart
   /// assets/images/add_to_cart.svg
   static const String imagesAddToCart = "assets/images/add_to_cart.svg";
@@ -449,6 +453,10 @@ class Assets {
   /// Assets for imagesVisa
   /// assets/images/visa.png
   static const String imagesVisa = "assets/images/visa.png";
+
+  /// Assets for imagesWarning
+  /// assets/images/warning.svg
+  static const String imagesWarning = "assets/images/warning.svg";
 
   /// Assets for imagesWaveHand
   /// assets/images/wave_hand.svg
