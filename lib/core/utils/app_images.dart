@@ -90,6 +90,10 @@ class Assets {
   /// assets/images/delivery_company.png
   static const String imagesDeliveryCompany = "assets/images/delivery_company.png";
 
+  /// Assets for imagesDeliveryMerchantProfile
+  /// assets/images/delivery_merchant_profile.svg
+  static const String imagesDeliveryMerchantProfile = "assets/images/delivery_merchant_profile.svg";
+
   /// Assets for imagesDevices
   /// assets/images/devices.svg
   static const String imagesDevices = "assets/images/devices.svg";
@@ -117,6 +121,10 @@ class Assets {
   /// Assets for imagesEmptyNotification
   /// assets/images/empty_notification.png
   static const String imagesEmptyNotification = "assets/images/empty_notification.png";
+
+  /// Assets for imagesFacebook
+  /// assets/images/facebook.svg
+  static const String imagesFacebook = "assets/images/facebook.svg";
 
   /// Assets for imagesFamous
   /// assets/images/famous.png
@@ -197,6 +205,10 @@ class Assets {
   /// Assets for imagesInActivePlatform
   /// assets/images/in_active_platform.svg
   static const String imagesInActivePlatform = "assets/images/in_active_platform.svg";
+
+  /// Assets for imagesInstagram
+  /// assets/images/instagram.svg
+  static const String imagesInstagram = "assets/images/instagram.svg";
 
   /// Assets for imagesLocation
   /// assets/images/location.svg
@@ -346,6 +358,10 @@ class Assets {
   /// assets/images/qr_code_search.svg
   static const String imagesQrCodeSearch = "assets/images/qr_code_search.svg";
 
+  /// Assets for imagesRulesMerchantProfile
+  /// assets/images/rules_merchant_profile.svg
+  static const String imagesRulesMerchantProfile = "assets/images/rules_merchant_profile.svg";
+
   /// Assets for imagesSearch
   /// assets/images/search.svg
   static const String imagesSearch = "assets/images/search.svg";
@@ -438,6 +454,10 @@ class Assets {
   /// assets/images/tager.png
   static const String imagesTager = "assets/images/tager.png";
 
+  /// Assets for imagesTiktokIcon
+  /// assets/images/tiktok_icon.svg
+  static const String imagesTiktokIcon = "assets/images/tiktok_icon.svg";
+
   /// Assets for imagesUploadPhoto
   /// assets/images/upload_photo.svg
   static const String imagesUploadPhoto = "assets/images/upload_photo.svg";
@@ -453,6 +473,10 @@ class Assets {
   /// Assets for imagesVisa
   /// assets/images/visa.png
   static const String imagesVisa = "assets/images/visa.png";
+
+  /// Assets for imagesWallet
+  /// assets/images/wallet.svg
+  static const String imagesWallet = "assets/images/wallet.svg";
 
   /// Assets for imagesWarning
   /// assets/images/warning.svg
