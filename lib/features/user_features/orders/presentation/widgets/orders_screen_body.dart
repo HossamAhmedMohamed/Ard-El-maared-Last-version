@@ -136,7 +136,9 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
           ),
         ),
 
-        SliverToBoxAdapter(child: SizedBox(height: 100.h)),
+        SliverToBoxAdapter(
+          child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
+        ),
       ],
     );
   }

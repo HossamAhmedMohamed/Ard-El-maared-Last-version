@@ -1,6 +1,7 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
@@ -178,13 +179,11 @@ class RouterGenerator {
         builder: (context, state) => const NotificationScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.homeMerchantScreen,
         name: AppRouter.homeMerchantScreen,
         builder: (context, state) => const HomeMerchantScreen(),
       ),
-
 
       GoRoute(
         path: AppRouter.merchantSelectingFromBottomNavBar,
@@ -192,25 +191,40 @@ class RouterGenerator {
         builder: (context, state) => const MerchantSelectingFromBottomNavBar(),
       ),
 
-
       GoRoute(
         path: AppRouter.merchantProductDetailsScreen,
         name: AppRouter.merchantProductDetailsScreen,
         builder: (context, state) => const MerchantProductDetailsScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.addMerchantProductScreen,
         name: AppRouter.addMerchantProductScreen,
         builder: (context, state) => const AddMerchantProductScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.editMerchantProductScreen,
         name: AppRouter.editMerchantProductScreen,
         builder: (context, state) => const EditMerchantProductScreen(),
       ),
-      
+
+      GoRoute(
+        path: AppRouter.orderDetailsMerchantScreen,
+        name: AppRouter.orderDetailsMerchantScreen,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return OrderDetailsMerchantScreen(
+            numberOfOrder: extra['numberOfOrder'] as String,
+            orderDate: extra['orderDate'] as DateTime,
+            totalPrice: extra['totalPrice'] as String,
+            deliveryCost: extra['deliveryCost'] as String,
+            paymentMethod: extra['paymentMethod'] as String,
+            shippingAddress: extra['shippingAddress'] as String,
+            currency: extra['currency'] as String,
+          );
+        },
+      ),
     ],
   );
 }
