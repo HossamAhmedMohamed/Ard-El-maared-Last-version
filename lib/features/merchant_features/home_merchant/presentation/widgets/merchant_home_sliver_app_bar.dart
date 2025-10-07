@@ -43,7 +43,7 @@ class MerchantHomeSliverAppBar extends StatelessWidget {
 
               GestureDetector(
                 onTap: () {
-                  GoRouter.of(context).push(AppRouter.notificationScreen);
+                  GoRouter.of(context).push(AppRouter.merchantNotificationScreen);
                 },
                 child: SvgPicture.asset(
                   Assets.imagesNotifications,

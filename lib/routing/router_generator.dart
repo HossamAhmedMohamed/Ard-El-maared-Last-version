@@ -1,6 +1,7 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
@@ -224,6 +225,13 @@ class RouterGenerator {
             currency: extra['currency'] as String,
           );
         },
+      ),
+
+
+      GoRoute(
+        path: AppRouter.merchantNotificationScreen,
+        name: AppRouter.merchantNotificationScreen,
+        builder: (context, state) => const MerchantNotificationScreen(),
       ),
     ],
   );
