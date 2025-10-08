@@ -5,11 +5,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BuildFormLabeled extends StatelessWidget {
-  const BuildFormLabeled({super.key, required this.label, required this.hintText, this.suffixIcon, this.controller});
+  const BuildFormLabeled({
+    super.key,
+    required this.label,
+    required this.hintText,
+    this.suffixIcon,
+    this.controller,
+    this.isShownIcon,
+  });
   final String label;
   final String hintText;
   final Widget? suffixIcon;
   final TextEditingController? controller;
+  final bool? isShownIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -26,26 +34,28 @@ class BuildFormLabeled extends StatelessWidget {
                 color: AppColors.black,
               ),
             ),
-            SizedBox(width: 5.w),
-            Text(
+            (isShownIcon ?? true) ? SizedBox(width: 5.w) : const SizedBox(),
+            
+              (isShownIcon ?? true) ? Text(
               "*",
               style: AppStyle.styleRegular14(context).copyWith(
                 fontWeight: FontWeight.w500,
                 fontFamily: "IBM Plex Sans Arabic",
                 color: AppColors.primaryColor,
               ),
-            ),
+            ) : const SizedBox(),
           ],
         ),
         SizedBox(height: 8.h),
         CustomTextFormField(
-            controller: controller,
-          obscureText: false, hintText: hintText),
+          controller: controller,
+          obscureText: false,
+          hintText: hintText,
+        ),
       ],
     );
   }
 }
-
 
 class BuildPasswordLabeled extends StatefulWidget {
   const BuildPasswordLabeled({super.key});
@@ -55,7 +65,6 @@ class BuildPasswordLabeled extends StatefulWidget {
 }
 
 class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
-
   bool isHidden = true;
   @override
   Widget build(BuildContext context) {

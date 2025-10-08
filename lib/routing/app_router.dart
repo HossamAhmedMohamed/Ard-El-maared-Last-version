@@ -1,14 +1,14 @@
 class AppRouter {
-
   static const String onBoading = '/onboarding';
   static const String selectingRole = '/selectingRole';
   static const String login = '/login';
   static const String buyerRegister = '/register';
   static const String merchantOnBoarding = '/merchantOnBoarding';
   static const String merchantRegisterFirstPage = '/merchantRegisterFirstPage';
-  static const String merchantRegisterSecondPage = '/merchantRegisterSecondPage';
+  static const String merchantRegisterSecondPage =
+      '/merchantRegisterSecondPage';
   static const String merchantRegisterThirdPage = '/merchantRegisterThirdPage';
-  static const String pendingMerchantRegister = '/pendingMerchantregister';
+  static const String pendingMerchantRegisterScreen = '/pendingMerchantregister';
   static const String selectingFromBottomNavBar = '/selectingFromBottomNavBar';
   static const String productDetailsScreen = '/productDetailsScreen';
   static const String platformDetailsScreen = '/platformDetailsScreen';
@@ -23,12 +23,27 @@ class AppRouter {
   static const String auctionScreen = '/auctionScreen';
   static const String auctionDetailsScreen = '/auctionDetailsScreen';
   static const String notificationScreen = '/notificationScreen';
+
+  //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';
-  static const String merchantSelectingFromBottomNavBar = '/merchantSelectingFromBottomNavBar';
-  static const String merchantProductDetailsScreen  = '/merchantProductDetailsScreen';
+  static const String merchantSelectingFromBottomNavBar =
+      '/merchantSelectingFromBottomNavBar';
+  static const String merchantProductDetailsScreen =
+      '/merchantProductDetailsScreen';
   static const String addMerchantProductScreen = '/addMerchantProductScreen';
   static const String editMerchantProductScreen = '/editMerchantProductScreen';
-  static const String orderDetailsMerchantScreen = '/orderDetailsMerchantScreen';
-  static const String merchantNotificationScreen = '/merchantNotificationScreen';
-  static const String chooseDeliveryCompanyScreen = '/chooseDeliveryCompanyScreen';
+  static const String orderDetailsMerchantScreen =
+      '/orderDetailsMerchantScreen';
+  static const String merchantNotificationScreen =
+      '/merchantNotificationScreen';
+  static const String chooseDeliveryCompanyScreen =
+      '/chooseDeliveryCompanyScreen';
+
+
+
+  //Promoter&Famous
+
+  static const String promoterOnBoarding = '/promoterOnBoarding';
+  static const String promoterRegister = '/promoterRegister';
+  static const String promoterPendingRegister = '/promoterPendingRegister';
 }

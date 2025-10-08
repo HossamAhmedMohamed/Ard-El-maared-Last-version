@@ -282,6 +282,18 @@ class Assets {
   /// assets/images/mo4try.png
   static const String imagesMo4try = "assets/images/mo4try.png";
 
+  /// Assets for imagesMorawegOnBoarding1
+  /// assets/images/moraweg_on_boarding_1.png
+  static const String imagesMorawegOnBoarding1 = "assets/images/moraweg_on_boarding_1.png";
+
+  /// Assets for imagesMorawegOnBoarding2
+  /// assets/images/moraweg_on_boarding_2.png
+  static const String imagesMorawegOnBoarding2 = "assets/images/moraweg_on_boarding_2.png";
+
+  /// Assets for imagesMorawegOnBoarding3
+  /// assets/images/moraweg_on_boarding_3.png
+  static const String imagesMorawegOnBoarding3 = "assets/images/moraweg_on_boarding_3.png";
+
   /// Assets for imagesMorweg
   /// assets/images/morweg.png
   static const String imagesMorweg = "assets/images/morweg.png";
