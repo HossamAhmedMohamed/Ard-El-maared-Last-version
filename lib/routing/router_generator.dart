@@ -1,5 +1,6 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
@@ -33,7 +34,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.merchantSelectingFromBottomNavBar,
+    initialLocation: AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -232,6 +233,13 @@ class RouterGenerator {
         path: AppRouter.merchantNotificationScreen,
         name: AppRouter.merchantNotificationScreen,
         builder: (context, state) => const MerchantNotificationScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.chooseDeliveryCompanyScreen,
+        name: AppRouter.chooseDeliveryCompanyScreen,
+        builder: (context, state) => const ChooseDeliveryCompanyScreen(),
       ),
     ],
   );

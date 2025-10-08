@@ -158,7 +158,7 @@ class MerchantRegisterThirdPage extends StatelessWidget {
                                             child: Row(
                                               children: [
                                                 Text(
-                                                  "ارسال البيانات",
+                                                   "الخطوة التالي",
                                                   style:
                                                       AppStyle.styleSemiBold20(
                                                         context,
@@ -177,7 +177,7 @@ class MerchantRegisterThirdPage extends StatelessWidget {
                                             onPressed: () {
                                               GoRouter.of(context).push(
                                                 AppRouter
-                                                    .pendingMerchantRegister,
+                                                    .chooseDeliveryCompanyScreen,
                                               );
                                             },
                                           ),
