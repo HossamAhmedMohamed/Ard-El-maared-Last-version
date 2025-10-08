@@ -1,14 +1,14 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/on_boarding/data/models/merchant_on_boarding_model.dart';
+import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/data/models/merchant_on_boarding_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OnboardingPageWidget extends StatelessWidget {
   final MerchantOnBoardingModel model;
   final PageController pageController;
-  final VoidCallback onPageChanged;
+  final VoidCallback onLastPageChanged;
   final int currentIndex;
   final List<MerchantOnBoardingModel> onboardingData;
 
@@ -16,7 +16,7 @@ class OnboardingPageWidget extends StatelessWidget {
     super.key,
     required this.model,
     required this.pageController,
-    required this.onPageChanged,
+    required this.onLastPageChanged,
     required this.currentIndex,
     required this.onboardingData,
   });
@@ -120,7 +120,7 @@ class OnboardingPageWidget extends StatelessWidget {
                             InkWell(
                               onTap: () {
                                 if (currentIndex == onboardingData.length - 1) {
-                                  onPageChanged();
+                                  onLastPageChanged();
                                 } else {
                                   pageController.nextPage(
                                     duration: const Duration(milliseconds: 300),
@@ -157,7 +157,7 @@ class OnboardingPageWidget extends StatelessWidget {
                             currentIndex == onboardingData.length - 1 ? const SizedBox.shrink() : SizedBox(height: 20.h),
 
                             currentIndex == onboardingData.length - 1 ? const SizedBox.shrink() : InkWell(
-                              onTap: () => onPageChanged(),
+                              onTap: () => onLastPageChanged(),
                               borderRadius: BorderRadius.circular(8.r),
                               child: Container(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),

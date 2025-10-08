@@ -1,18 +1,21 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth/presentation/screens/pending_promoter_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth/presentation/screens/promoter_register_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding/presentation/screens/merchant_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
@@ -20,7 +23,7 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/screens/c
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
-import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/merchant_on_boarding.dart';
+import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/screens/merchant_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/selecting_role.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/order_details.dart';
@@ -88,8 +91,8 @@ class RouterGenerator {
       ),
 
       GoRoute(
-        path: AppRouter.pendingMerchantRegister,
-        name: AppRouter.pendingMerchantRegister,
+        path: AppRouter.pendingMerchantRegisterScreen,
+        name: AppRouter.pendingMerchantRegisterScreen,
         builder: (context, state) => const PendingMerchantRegisterScreen(),
       ),
 
@@ -240,6 +243,27 @@ class RouterGenerator {
         path: AppRouter.chooseDeliveryCompanyScreen,
         name: AppRouter.chooseDeliveryCompanyScreen,
         builder: (context, state) => const ChooseDeliveryCompanyScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.promoterOnBoarding,
+        name: AppRouter.promoterOnBoarding,
+        builder: (context, state) => const PromoterOnBoarding(),
+      ),
+
+
+      GoRoute(
+        path: AppRouter.promoterRegister,
+        name: AppRouter.promoterRegister,
+        builder: (context, state) => const PromoterRegisterScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.promoterPendingRegister,
+        name: AppRouter.promoterPendingRegister,
+        builder: (context, state) => const PendingPromoterRegisterScreen(),
       ),
     ],
   );

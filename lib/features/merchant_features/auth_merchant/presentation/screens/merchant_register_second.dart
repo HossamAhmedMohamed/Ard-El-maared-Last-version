@@ -290,7 +290,34 @@ class _MerchantRegisterSecondPageState
                                             ],
                                           ),
 
+                                          SizedBox(height: 10.h),
+
+                                          const BuildFormLabeled(
+                                            isShownIcon: false,
+                                            label: "لينك الانستجرام",
+                                            hintText:
+                                                 "لينك الانستجرام الخاص بمتجرك",
+                                          ),
+
+                                            SizedBox(height: 25.h),
+
+                                          const BuildFormLabeled(
+                                            isShownIcon: false,
+                                            label: "لينك الفيس بوك",
+                                            hintText:
+                                                "لينك المتجر الخاص بمتجرك",
+                                          ),
+
                                           SizedBox(height: 25.h),
+
+                                          const BuildFormLabeled(
+                                            isShownIcon: false,
+                                            label: "لينك التيك توك",
+                                            hintText:
+                                                 "لينك المتجر الخاص بمتجرك",
+                                          ),
+
+                                          SizedBox(height: 45.h),
 
                                           CustomElevatedButton(
                                             verticalPadding: 12.h,

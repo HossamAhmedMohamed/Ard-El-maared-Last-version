@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
-import 'package:ardualmuearid/features/user_features/on_boarding/data/models/merchant_on_boarding_model.dart';
-import 'package:ardualmuearid/features/user_features/on_boarding/presentation/widgets/on_boarding_page_widget.dart';
+import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/data/models/merchant_on_boarding_model.dart';
+import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/widgets/on_boarding_page_widget.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -63,7 +63,7 @@ class _MerchantOnBoardingState extends State<MerchantOnBoarding> {
           return OnboardingPageWidget(
             model: onboardingData[index],
             pageController: pageController,
-            onPageChanged: navigateToNextScreen,
+            onLastPageChanged: navigateToNextScreen,
             currentIndex: currentIndex,
             onboardingData: onboardingData,
           );
