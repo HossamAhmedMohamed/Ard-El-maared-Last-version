@@ -18,85 +18,67 @@ class SelectingRoleScreen extends StatefulWidget {
 class _SelectingRoleScreenState extends State<SelectingRoleScreen>
     with SingleTickerProviderStateMixin {
   int? selectedRoleIndex;
-  late AnimationController _animationController;
+  // late AnimationController _animationController;
 
   static List<RoleModel> roles = [
     RoleModel(
       role: "مشتري",
       description: "تصفح المنتجات واشتري بسهولة",
-      image: Assets.imagesMo4try,
-      width: 114.w,
-      height: 95.h,
+      image: Assets.imagesNewBuyer,
+      width: 91.w,
+      height: 102.h,
     ),
     RoleModel(
       role: "تاجر / شركة",
       description: "اعرض منتجاتك وابدأ البيع بعد موافقة الإدارة",
-      image: Assets.imagesTager,
-      width: 98.w,
-      height: 74.h,
+      image: Assets.imagesNewMerchant,
+      width: 91.w,
+      height: 102.h,
     ),
     RoleModel(
       role: "مروج ",
       description: "انضم كمروج وساعدنا في الترويج للمعارض",
-      image: Assets.imagesMorweg,
-      width: 85.w,
+      image: Assets.imagesNewMoraweg,
+      width: 91.w,
       height: 100.h,
     ),
     RoleModel(
       role: "شركة شحن",
       description: "قدم خدمات الشحن والتوصيل بعد الموافقة",
-      image: Assets.imagesDeliveryCompany,
-      width: 160.w,
-      height: 84.h,
+      image: Assets.imagesNewDeliveryCompany,
+      width: 91.w,
+      height: 100.h,
     ),
     RoleModel(
       role: "مشهور",
       description: "سجل كمؤثر وشارك في الحملات التسويقية",
-      image: Assets.imagesGroup82,
-      width: 101.01.w,
-      height: 83.4.h,
+      image: Assets.imagesNewFamous,
+      width: 91.w,
+      height: 100.h,
     ),
   ];
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
 
   void _selectRole(int index) {
     setState(() {
       selectedRoleIndex = index;
     });
-    _animationController.forward().then((_) {
-      _animationController.reverse();
-    });
   }
 
-  Widget _buildSocialMediaIcons() {
-    return AnimatedOpacity(
-      opacity:
-          selectedRoleIndex == roles.length - 1 ||
-              selectedRoleIndex == roles.length - 2
-          ? 0.8
-          : 1.0,
-      duration: const Duration(milliseconds: 300),
-      child: Image.asset(
-        Assets.imagesSocialMediaOnBoaring,
-        width: 40.w,
-        height: 120.h,
-      ),
-    );
-  }
+  // Widget _buildSocialMediaIcons() {
+  //   return AnimatedOpacity(
+  //     opacity:
+  //         selectedRoleIndex == roles.length - 1 ||
+  //             selectedRoleIndex == roles.length - 2
+  //         ? 0.8
+  //         : 1.0,
+  //     duration: const Duration(milliseconds: 300),
+  //     child: Image.asset(
+  //       Assets.imagesSocialMediaOnBoaring,
+  //       width: 40.w,
+  //       height: 120.h,
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +95,7 @@ class _SelectingRoleScreenState extends State<SelectingRoleScreen>
                   child: Image.asset(
                     width: 40.w,
                     height: 70.h,
-                    Assets.imagesLogoPng,
+                    Assets.imagesColoredLogo,
                   ),
                 ),
 
@@ -164,7 +146,7 @@ class _SelectingRoleScreenState extends State<SelectingRoleScreen>
                               ),
                               padding: EdgeInsets.symmetric(
                                 horizontal: 10.w,
-                                vertical: 10.h,
+                                vertical: 5.h,
                               ),
                               decoration: BoxDecoration(
                                 color: isSelected
@@ -251,6 +233,8 @@ class _SelectingRoleScreenState extends State<SelectingRoleScreen>
                                       ],
                                     ),
                                   ),
+
+                                  SizedBox(width: 50.w),
                                   Image.asset(
                                     width: roles[index].width,
                                     height: roles[index].height,
@@ -263,23 +247,23 @@ class _SelectingRoleScreenState extends State<SelectingRoleScreen>
                         }),
                       ),
 
-                      Positioned(
-                        left: 100.w,
-                        top:
-                            (12.h * 2 + // margins
-                            (10.h * 2) +
-                            // paddings
-                            85.h +
-                            74.h +
-                            100.h +
-                            95.h + // estimated height of third item
-                            (12.h * 2) + // margins
-                            (10.h * 2) + // paddings
-                            (MediaQuery.sizeOf(context).width > 1000
-                                ? 80.h
-                                : 40.h)), // estimated height of fourth item / 2
-                        child: _buildSocialMediaIcons(),
-                      ),
+                      // Positioned(
+                      //   left: 100.w,
+                      //   top:
+                      //       (12.h * 2 + // margins
+                      //       (10.h * 2) +
+                      //       // paddings
+                      //       85.h +
+                      //       74.h +
+                      //       100.h +
+                      //       95.h + // estimated height of third item
+                      //       (12.h * 2) + // margins
+                      //       (10.h * 2) + // paddings
+                      //       (MediaQuery.sizeOf(context).width > 1000
+                      //           ? 80.h
+                      //           : 40.h)), // estimated height of fourth item / 2
+                      //   child: _buildSocialMediaIcons(),
+                      // ),
                     ],
                   ),
                 ),

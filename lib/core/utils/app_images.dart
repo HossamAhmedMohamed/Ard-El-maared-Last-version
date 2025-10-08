@@ -42,6 +42,10 @@ class Assets {
   /// assets/images/auction_icon.svg
   static const String imagesAuctionIcon = "assets/images/auction_icon.svg";
 
+  /// Assets for imagesBostaCompany
+  /// assets/images/bosta_company.png
+  static const String imagesBostaCompany = "assets/images/bosta_company.png";
+
   /// Assets for imagesCart
   /// assets/images/cart.svg
   static const String imagesCart = "assets/images/cart.svg";
@@ -286,6 +290,26 @@ class Assets {
   /// assets/images/nakdy.png
   static const String imagesNakdy = "assets/images/nakdy.png";
 
+  /// Assets for imagesNewBuyer
+  /// assets/images/new_buyer.png
+  static const String imagesNewBuyer = "assets/images/new_buyer.png";
+
+  /// Assets for imagesNewDeliveryCompany
+  /// assets/images/new_delivery_company.png
+  static const String imagesNewDeliveryCompany = "assets/images/new_delivery_company.png";
+
+  /// Assets for imagesNewFamous
+  /// assets/images/new_famous.png
+  static const String imagesNewFamous = "assets/images/new_famous.png";
+
+  /// Assets for imagesNewMerchant
+  /// assets/images/new_merchant.png
+  static const String imagesNewMerchant = "assets/images/new_merchant.png";
+
+  /// Assets for imagesNewMoraweg
+  /// assets/images/new_moraweg.png
+  static const String imagesNewMoraweg = "assets/images/new_moraweg.png";
+
   /// Assets for imagesNewwwActiveHeart
   /// assets/images/newww_active_heart.svg
   static const String imagesNewwwActiveHeart = "assets/images/newww_active_heart.svg";
@@ -457,6 +481,14 @@ class Assets {
   /// Assets for imagesTiktokIcon
   /// assets/images/tiktok_icon.svg
   static const String imagesTiktokIcon = "assets/images/tiktok_icon.svg";
+
+  /// Assets for imagesTruckCompany
+  /// assets/images/truck_company.png
+  static const String imagesTruckCompany = "assets/images/truck_company.png";
+
+  /// Assets for imagesTurboCompany
+  /// assets/images/turbo_company.png
+  static const String imagesTurboCompany = "assets/images/turbo_company.png";
 
   /// Assets for imagesUploadPhoto
   /// assets/images/upload_photo.svg

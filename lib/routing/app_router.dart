@@ -30,4 +30,5 @@ class AppRouter {
   static const String editMerchantProductScreen = '/editMerchantProductScreen';
   static const String orderDetailsMerchantScreen = '/orderDetailsMerchantScreen';
   static const String merchantNotificationScreen = '/merchantNotificationScreen';
+  static const String chooseDeliveryCompanyScreen = '/chooseDeliveryCompanyScreen';
 }
