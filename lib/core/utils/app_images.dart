@@ -50,6 +50,10 @@ class Assets {
   /// assets/images/bosta_company.png
   static const String imagesBostaCompany = "assets/images/bosta_company.png";
 
+  /// Assets for imagesCalender
+  /// assets/images/calender.svg
+  static const String imagesCalender = "assets/images/calender.svg";
+
   /// Assets for imagesCart
   /// assets/images/cart.svg
   static const String imagesCart = "assets/images/cart.svg";
@@ -65,6 +69,10 @@ class Assets {
   /// Assets for imagesChineseProducts
   /// assets/images/chinese_products.svg
   static const String imagesChineseProducts = "assets/images/chinese_products.svg";
+
+  /// Assets for imagesClipboard
+  /// assets/images/clipboard.svg
+  static const String imagesClipboard = "assets/images/clipboard.svg";
 
   /// Assets for imagesClock
   /// assets/images/clock.svg
@@ -105,6 +113,10 @@ class Assets {
   /// Assets for imagesDevices
   /// assets/images/devices.svg
   static const String imagesDevices = "assets/images/devices.svg";
+
+  /// Assets for imagesDocument
+  /// assets/images/document.svg
+  static const String imagesDocument = "assets/images/document.svg";
 
   /// Assets for imagesEdit
   /// assets/images/edit.svg
@@ -545,5 +557,9 @@ class Assets {
   /// Assets for imagesWhatsAppImage
   /// assets/images/WhatsApp_image.png
   static const String imagesWhatsAppImage = "assets/images/WhatsApp_image.png";
+
+  /// Assets for imagesWithdrawIcon
+  /// assets/images/withdraw_icon.svg
+  static const String imagesWithdrawIcon = "assets/images/withdraw_icon.svg";
 }
 

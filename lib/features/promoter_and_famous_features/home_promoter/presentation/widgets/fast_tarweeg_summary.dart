@@ -6,10 +6,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class FastTarweegSummary extends StatelessWidget {
-  const FastTarweegSummary({super.key, required this.screenWidth});
+  const FastTarweegSummary({super.key, required this.screenWidth, this.widget});
 
   final double screenWidth;
-
+  final Widget? widget;
   @override
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
@@ -19,33 +19,46 @@ class FastTarweegSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(
-                  Assets.imagesTarweeg,
-                  width: 26.w,
-                  height: 26.h,
-                  fit: BoxFit.contain,
-                  color: AppColors.accentBlue,
-                ),
-                SizedBox(width: 4.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          Assets.imagesTarweeg,
+                          width: 26.w,
+                          height: 26.h,
+                          fit: BoxFit.contain,
+                          color: AppColors.accentBlue,
+                        ),
+                        SizedBox(width: 10.w),
 
-                Text(
-                  "إدارة الترويج",
-                  style: AppStyle.styleSemiBold20(
-                    context,
-                  ).copyWith(color: Colors.black, fontWeight: FontWeight.w500),
+                        Text(
+                          "إدارة الترويج",
+                          style: AppStyle.styleSemiBold20(context).copyWith(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 8.h),
+
+                    Text(
+                      " ملخص سريع لهذا الشهر",
+                      style: AppStyle.styleRegular15(context).copyWith(
+                        color: const Color(0xFF6C6C89),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ),
+
+                if (widget != null) widget!,
               ],
-            ),
-
-            SizedBox(height: 8.h),
-
-            Text(
-              " ملخص سريع لهذا الشهر",
-              style: AppStyle.styleRegular15(context).copyWith(
-                color: const Color(0xFF6C6C89),
-                fontWeight: FontWeight.w500,
-              ),
             ),
 
             SizedBox(height: 20.h),
