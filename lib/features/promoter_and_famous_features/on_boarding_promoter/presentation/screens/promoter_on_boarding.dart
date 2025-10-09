@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding/data/models/promoter_on_boarding_model.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding/presentation/widgets/on_boarding_page_widget.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/data/models/promoter_on_boarding_model.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/presentation/widgets/on_boarding_page_widget.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

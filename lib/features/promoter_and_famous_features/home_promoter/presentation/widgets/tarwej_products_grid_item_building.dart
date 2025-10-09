@@ -1,0 +1,278 @@
+import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_gradient.dart';
+import 'package:ardualmuearid/core/utils/app_images.dart';
+import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+
+class TarwejProductsGridItemBuilding extends StatelessWidget {
+  final String imageUrl;
+  final String productName;
+  final String originalPrice;
+  final String averageRating;
+  final String outPrice;
+  final String productId;
+  final VoidCallback onAddtoCartTap;
+  final VoidCallback onWishListTap;
+  final String currencyCode;
+  final String currencySymbol;
+  final bool isInWishList;
+  const TarwejProductsGridItemBuilding({
+    super.key,
+    required this.imageUrl,
+    required this.productName,
+    required this.originalPrice,
+    required this.onAddtoCartTap,
+    required this.onWishListTap,
+    required this.averageRating,
+    required this.outPrice,
+    required this.productId,
+    required this.currencyCode,
+    required this.currencySymbol,
+    required this.isInWishList,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Product image and discount badge
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: const Color(0xFFDEDEDE), width: 1.w),
+          ),
+          child: AspectRatio(
+            aspectRatio: 1.0,
+            child: Stack(
+              children: [
+                Image.asset(imageUrl, fit: BoxFit.cover),
+
+                Positioned(
+                  left: 10.w,
+                  top: 8.h,
+                  child: InkWell(
+                    onTap: onWishListTap,
+                    child: Container(
+                      width: 31.w,
+                      height: 31.h,
+                      padding: EdgeInsets.all(3.r),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: const Color(0xFFD1D1DB),
+                          width: 1.w,
+                        ),
+                      ),
+                      child: Center(
+                        child: SvgPicture.asset(
+                          isInWishList
+                              ? Assets.imagesNewwwActiveHeart
+                              : Assets.imagesNewwwInactiveHeart,
+                          width: 20.w,
+                          height: 20.h,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                Positioned(
+                  right: 10.w,
+                  top: 12.h,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 4.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1851D5),
+
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      "New",
+                      style: AppStyle.styleBold12(
+                        context,
+                      ).copyWith(color: Colors.white),
+                    ),
+                  ),
+                ),
+
+                // CachedNetworkImage(
+                //   fit: BoxFit.cover,
+                //   imageUrl: imageUrl,
+                //   imageBuilder: (context, imageProvider) => Container(
+                //     decoration: BoxDecoration(
+                //       borderRadius: BorderRadius.circular(8.0),
+                //       image: DecorationImage(
+                //         image: imageProvider,
+                //         fit: BoxFit.cover,
+                //       ),
+                //     ),
+                //   ),
+                //   placeholder: (context, url) => Skeletonizer(
+                //     enabled: true,
+                //     child: AspectRatio(
+                //       aspectRatio: 1.0,
+                //       child: Image.asset(Assets.imagesPerfuiemOrange, fit: BoxFit.cover),
+                //     ),
+                //   ),
+                //   errorWidget: (context, url, error) => const Center(child: Icon(Icons.error)),
+                // ),
+              ],
+            ),
+          ),
+        ),
+
+        // Product details
+        Padding(
+          padding: EdgeInsets.all(8.r),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Product name
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          productName,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppStyle.styleRegular14(context).copyWith(
+                            color: const Color(0xFF3F3D56),
+                            fontWeight: FontWeight.w500,
+                          ),
+                          // textDirection: TextDirection.ltr,
+                        ),
+
+                        SizedBox(height: 6.h),
+
+                        // Price information
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      "RS",
+                                      style: AppStyle.styleRegular14(context)
+                                          .copyWith(
+                                            color: const Color(0xFF3F3D56),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                    ),
+                                    SizedBox(width: 5.w),
+                                    Text(
+                                      originalPrice,
+                                      style: AppStyle.styleRegular14(context)
+                                          .copyWith(
+                                            color: const Color(0xFF3F3D56),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+
+                        // SizedBox(height: 6.h),
+                      ],
+                    ),
+                  ),
+
+                  GestureDetector(
+                    onTap: () {
+                      // GoRouter.of(
+                      //   context,
+                      // ).push(AppRouter.productDetails, extra: productId);
+                    },
+                    child: SvgPicture.asset(
+                      Assets.imagesAddToCart,
+                      width: 30.w,
+                      height: 30.h,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: 6.h),
+
+              Row(
+                children: [
+                  Text(
+                    averageRating,
+                    style: AppStyle.styleRegular12(
+                      context,
+                    ).copyWith(color: const Color(0xFF484C52)),
+                  ),
+                  SizedBox(width: 2.w),
+                  Icon(Icons.star, color: Colors.amber, size: 14.sp),
+
+                  SizedBox(width: 4.w),
+                  Text(
+                    "(50  تقييم)",
+                    style: AppStyle.styleRegular12(
+                      context,
+                    ).copyWith(color: const Color(0xFFF9B023)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+
+        SizedBox(height: 6.h),
+
+        const Row(
+          children: [
+            Expanded(child: Divider(color: Color(0xFFDEDEDE), thickness: 1)),
+          ],
+        ),
+
+        SizedBox(height: 6.h),
+
+        CustomElevatedButtonWithoutGradient(
+          verticalPadding: 10.h,
+          backgroundColor: const Color(0xFF008000),
+          elevation: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "ترويج",
+                style: AppStyle.styleRegular16(
+                  context,
+                ).copyWith(color: Colors.white, fontWeight: FontWeight.w500),
+              ),
+
+              SizedBox(width: 6.w),
+
+              SvgPicture.asset(
+                width: 24.w,
+                height: 24.h,
+                fit: BoxFit.contain,
+                Assets.imagesActiveTarweeg,
+              ),
+            ],
+          ),
+          onPressed: () {},
+        ),
+      ],
+    );
+  }
+}

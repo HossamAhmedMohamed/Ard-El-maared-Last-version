@@ -1,4 +1,5 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/config/widgets/promoter_selecting_from_bottom_nav_bar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
@@ -8,9 +9,9 @@ import 'package:ardualmuearid/features/merchant_features/orders_merchant/present
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/auth/presentation/screens/pending_promoter_screen.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/auth/presentation/screens/promoter_register_screen.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding/presentation/screens/merchant_on_boarding.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/pending_promoter_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/promoter_register_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/presentation/screens/promoter_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
@@ -37,7 +38,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.onBoading,
+    initialLocation: AppRouter.promoterSelectingFromBottomNavBar,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -264,6 +265,13 @@ class RouterGenerator {
         path: AppRouter.promoterPendingRegister,
         name: AppRouter.promoterPendingRegister,
         builder: (context, state) => const PendingPromoterRegisterScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.promoterSelectingFromBottomNavBar,
+        name: AppRouter.promoterSelectingFromBottomNavBar,
+        builder: (context, state) => const PromoterSelectingFromBottomNavBar(),
       ),
     ],
   );

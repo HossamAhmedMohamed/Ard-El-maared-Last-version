@@ -30,6 +30,10 @@ class Assets {
   /// assets/images/active_profile_nav_bar.svg
   static const String imagesActiveProfileNavBar = "assets/images/active_profile_nav_bar.svg";
 
+  /// Assets for imagesActiveTarweeg
+  /// assets/images/active_tarweeg.svg
+  static const String imagesActiveTarweeg = "assets/images/active_tarweeg.svg";
+
   /// Assets for imagesAddOffer
   /// assets/images/add_offer.svg
   static const String imagesAddOffer = "assets/images/add_offer.svg";
@@ -489,6 +493,10 @@ class Assets {
   /// Assets for imagesTager
   /// assets/images/tager.png
   static const String imagesTager = "assets/images/tager.png";
+
+  /// Assets for imagesTarweeg
+  /// assets/images/tarweeg.svg
+  static const String imagesTarweeg = "assets/images/tarweeg.svg";
 
   /// Assets for imagesTiktokIcon
   /// assets/images/tiktok_icon.svg

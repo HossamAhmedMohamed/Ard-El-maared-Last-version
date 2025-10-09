@@ -499,7 +499,7 @@ class _ChooseDeliveryCompanyScreenState
                                           ? () {
                                               GoRouter.of(context).push(
                                                 AppRouter
-                                                    .pendingMerchantRegisterScreen,
+                                                    .merchantSelectingFromBottomNavBar,
                                               );
                                             }
                                           : () {},
