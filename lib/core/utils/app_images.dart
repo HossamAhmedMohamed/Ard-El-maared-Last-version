@@ -158,6 +158,10 @@ class Assets {
   /// assets/images/famoussss.png
   static const String imagesFamoussss = "assets/images/famoussss.png";
 
+  /// Assets for imagesFavoriteBlue
+  /// assets/images/favorite_blue.svg
+  static const String imagesFavoriteBlue = "assets/images/favorite_blue.svg";
+
   /// Assets for imagesFavoriteGray
   /// assets/images/favorite_gray.svg
   static const String imagesFavoriteGray = "assets/images/favorite_gray.svg";
