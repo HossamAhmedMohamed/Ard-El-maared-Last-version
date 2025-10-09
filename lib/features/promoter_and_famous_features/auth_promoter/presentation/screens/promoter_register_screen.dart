@@ -182,10 +182,11 @@ class PromoterRegisterScreen extends StatelessWidget {
                                                 ),
                                               ],
                                             ),
+                                            
                                             onPressed: () {
                                               GoRouter.of(context).push(
                                                 AppRouter
-                                                    .promoterPendingRegister,
+                                                    .promoterSelectingFromBottomNavBar,
                                               );
                                             },
                                           ),

@@ -46,4 +46,5 @@ class AppRouter {
   static const String promoterOnBoarding = '/promoterOnBoarding';
   static const String promoterRegister = '/promoterRegister';
   static const String promoterPendingRegister = '/promoterPendingRegister';
+  static const String promoterSelectingFromBottomNavBar = '/promoterSelectingFromBottomNavBar';
 }
