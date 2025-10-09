@@ -59,7 +59,7 @@ class SliverGridViewProductsTarweejBuilding extends StatelessWidget {
         final product = products[index];
         return GestureDetector(
           onTap: () {
-            GoRouter.of(context).push(AppRouter.productDetailsScreen);
+            GoRouter.of(context).push(AppRouter.promoterProductDetailsScreen);
           },
           child: TarwejProductsGridItemBuilding(
             averageRating: product.rating,
