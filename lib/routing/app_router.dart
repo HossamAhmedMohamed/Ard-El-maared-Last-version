@@ -8,7 +8,8 @@ class AppRouter {
   static const String merchantRegisterSecondPage =
       '/merchantRegisterSecondPage';
   static const String merchantRegisterThirdPage = '/merchantRegisterThirdPage';
-  static const String pendingMerchantRegisterScreen = '/pendingMerchantregister';
+  static const String pendingMerchantRegisterScreen =
+      '/pendingMerchantregister';
   static const String selectingFromBottomNavBar = '/selectingFromBottomNavBar';
   static const String productDetailsScreen = '/productDetailsScreen';
   static const String platformDetailsScreen = '/platformDetailsScreen';
@@ -39,12 +40,13 @@ class AppRouter {
   static const String chooseDeliveryCompanyScreen =
       '/chooseDeliveryCompanyScreen';
 
-
-
   //Promoter&Famous
 
   static const String promoterOnBoarding = '/promoterOnBoarding';
   static const String promoterRegister = '/promoterRegister';
   static const String promoterPendingRegister = '/promoterPendingRegister';
-  static const String promoterSelectingFromBottomNavBar = '/promoterSelectingFromBottomNavBar';
+  static const String promoterSelectingFromBottomNavBar =
+      '/promoterSelectingFromBottomNavBar';
+  static const String promoterProductDetailsScreen =
+      '/promoterProductDetailsScreen';
 }

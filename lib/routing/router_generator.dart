@@ -11,6 +11,7 @@ import 'package:ardualmuearid/features/merchant_features/products_merchant/prese
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/pending_promoter_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/promoter_register_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/screens/promoter_product_details.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/presentation/screens/promoter_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
@@ -232,27 +233,23 @@ class RouterGenerator {
         },
       ),
 
-
       GoRoute(
         path: AppRouter.merchantNotificationScreen,
         name: AppRouter.merchantNotificationScreen,
         builder: (context, state) => const MerchantNotificationScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.chooseDeliveryCompanyScreen,
         name: AppRouter.chooseDeliveryCompanyScreen,
         builder: (context, state) => const ChooseDeliveryCompanyScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.promoterOnBoarding,
         name: AppRouter.promoterOnBoarding,
         builder: (context, state) => const PromoterOnBoarding(),
       ),
-
 
       GoRoute(
         path: AppRouter.promoterRegister,
@@ -260,18 +257,22 @@ class RouterGenerator {
         builder: (context, state) => const PromoterRegisterScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.promoterPendingRegister,
         name: AppRouter.promoterPendingRegister,
         builder: (context, state) => const PendingPromoterRegisterScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.promoterSelectingFromBottomNavBar,
         name: AppRouter.promoterSelectingFromBottomNavBar,
         builder: (context, state) => const PromoterSelectingFromBottomNavBar(),
+      ),
+
+      GoRoute(
+        path: AppRouter.promoterProductDetailsScreen,
+        name: AppRouter.promoterProductDetailsScreen,
+        builder: (context, state) => const PromoterProductDetails(),
       ),
     ],
   );
