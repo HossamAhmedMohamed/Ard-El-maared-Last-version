@@ -49,4 +49,11 @@ class AppRouter {
       '/promoterSelectingFromBottomNavBar';
   static const String promoterProductDetailsScreen =
       '/promoterProductDetailsScreen';
+
+
+      static const String productForPromotingScreen =
+      '/productForPromotingScreen';
+
+      static const String createCodeForPromoting =
+      '/createCodeForPromoting';
 }
