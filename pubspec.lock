@@ -1642,6 +1642,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  syncfusion_flutter_calendar:
+    dependency: "direct main"
+    description:
+      name: syncfusion_flutter_calendar
+      sha256: "6c76e7ef6b6beeb3d628543143db26115f050f8340f31dc9898e38625af7cc30"
+      url: "https://pub.dev"
+    source: hosted
+    version: "31.1.23"
   syncfusion_flutter_charts:
     dependency: "direct main"
     description:
@@ -1655,6 +1663,22 @@ packages:
     description:
       name: syncfusion_flutter_core
       sha256: "3135dc6b427686cdda1546bdeab3a4a45372f5bb3d95369e007776b605f863ac"
+      url: "https://pub.dev"
+    source: hosted
+    version: "31.1.23"
+  syncfusion_flutter_datepicker:
+    dependency: transitive
+    description:
+      name: syncfusion_flutter_datepicker
+      sha256: a68ab02632eaa29b37d5a469839aae3f072d20e01ea7636f24216221ba19eb7c
+      url: "https://pub.dev"
+    source: hosted
+    version: "31.1.23"
+  syncfusion_localizations:
+    dependency: transitive
+    description:
+      name: syncfusion_localizations
+      sha256: cc6a1fd9bab5c44994642327491b1b36467a3bf1399d94155ba3405de331396b
       url: "https://pub.dev"
     source: hosted
     version: "31.1.23"
@@ -1682,6 +1706,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.6"
+  timezone:
+    dependency: transitive
+    description:
+      name: timezone
+      sha256: dd14a3b83cfd7cb19e7888f1cbc20f258b8d71b54c06f79ac585f14093a287d1
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.10.1"
   translator:
     dependency: "direct main"
     description:

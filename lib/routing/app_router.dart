@@ -56,4 +56,10 @@ class AppRouter {
 
       static const String createCodeForPromoting =
       '/createCodeForPromoting';
+
+      static const String promoterPlatformDetailsScreen =
+      '/promoterPlatformDetailsScreen';
+
+      static const String platformForPromotingScreen =
+      '/platformForPromotingScreen';
 }

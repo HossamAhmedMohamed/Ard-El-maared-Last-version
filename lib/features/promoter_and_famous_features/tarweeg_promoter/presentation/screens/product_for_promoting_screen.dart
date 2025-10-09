@@ -66,25 +66,30 @@ class ProductForPromotingScreen extends StatelessWidget {
 
                       Padding(
                         padding: EdgeInsets.only(top: 10.h),
-                        child: Row(
-                          children: [
-                            Text(
-                              "تفاصيل المنتج",
-                              style: AppStyle.styleRegular14(
-                                context,
-                              ).copyWith(color: const Color(0xFF6C6C89)),
-                            ),
-
-                            SizedBox(width: 4.w),
-                            Padding(
-                              padding: EdgeInsets.only(top: 5.h),
-                              child: Icon(
-                                Icons.arrow_forward,
-                                color: const Color(0xFF6C6C89),
-                                size: 15.sp,
+                        child: GestureDetector(
+                          onTap: () {
+                              GoRouter.of(context).pop();
+                          },
+                          child: Row(
+                            children: [
+                              Text(
+                                "تفاصيل المنتج",
+                                style: AppStyle.styleRegular14(
+                                  context,
+                                ).copyWith(color: const Color(0xFF6C6C89)),
                               ),
-                            ),
-                          ],
+                          
+                              SizedBox(width: 4.w),
+                              Padding(
+                                padding: EdgeInsets.only(top: 5.h),
+                                child: Icon(
+                                  Icons.arrow_forward,
+                                  color: const Color(0xFF6C6C89),
+                                  size: 15.sp,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],

@@ -13,7 +13,9 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promote
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/promoter_register_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/screens/promoter_product_details.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/presentation/screens/promoter_on_boarding.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/platforms_promoter/presentation/screens/promoter_platform_details_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/create_code_for_promoting_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/platform_for_promoting_sharing.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/product_for_promoting_screen.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
@@ -288,6 +290,19 @@ class RouterGenerator {
         path: AppRouter.createCodeForPromoting,
         name: AppRouter.createCodeForPromoting,
         builder: (context, state) => const CreateCodeForPromotingScreen(),
+      ),
+
+
+      GoRoute(
+        path: AppRouter.promoterPlatformDetailsScreen,
+        name: AppRouter.promoterPlatformDetailsScreen,
+        builder: (context, state) => const PromoterPlatformDetailsScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.platformForPromotingScreen,
+        name: AppRouter.platformForPromotingScreen,
+        builder: (context, state) => const PlatformForPromotingSharing(),
       ),
     ],
   );
