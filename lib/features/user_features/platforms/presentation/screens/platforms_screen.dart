@@ -188,11 +188,19 @@ class PlatformsScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SizedBox(height: 6.h),
-                                  Text(
-                                    'مثقال للعود',
-                                    style: AppStyle.styleSemiBold16(
-                                      context,
-                                    ).copyWith(color: Colors.black),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          'مثقال للعود',
+                                          style: AppStyle.styleSemiBold16(
+                                            context,
+                                          ).copyWith(color: Colors.black),
+                                        ),
+                                      ),
+
+                                      SizedBox(width: 50.w),
+                                    ],
                                   ),
 
                                   Text(
@@ -263,7 +271,7 @@ class PlatformsScreen extends StatelessWidget {
                               child: CustomElevatedButton(
                                 verticalPadding: 0.h,
                                 horizontalPadding: 4.w,
-                                height: screenWidth >=800 ? 60.h : 29.h,
+                                height: screenWidth >= 800 ? 60.h : 29.h,
                                 child: Text(
                                   "عرض المنصة",
                                   style: AppStyle.styleRegular12(context)
@@ -272,7 +280,10 @@ class PlatformsScreen extends StatelessWidget {
                                         fontWeight: FontWeight.w700,
                                       ),
                                 ),
-                                onPressed: () {},
+                                onPressed: () {
+                                  GoRouter.of(context)
+                                      .push(AppRouter.platformDetailsScreen);
+                                },
                               ),
                             ),
                             SizedBox(width: 15.w),

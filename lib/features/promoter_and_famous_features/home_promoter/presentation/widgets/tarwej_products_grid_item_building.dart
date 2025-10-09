@@ -1,9 +1,11 @@
 import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_gradient.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class TarwejProductsGridItemBuilding extends StatelessWidget {
   final String imageUrl;
@@ -270,7 +272,9 @@ class TarwejProductsGridItemBuilding extends StatelessWidget {
               ),
             ],
           ),
-          onPressed: () {},
+          onPressed: () {
+            GoRouter.of(context).push(AppRouter.productForPromotingScreen);
+          },
         ),
       ],
     );
