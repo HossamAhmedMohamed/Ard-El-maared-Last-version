@@ -1,6 +1,10 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/promoter_selecting_from_bottom_nav_bar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_first.dart';
+import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_second.dart';
+import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/pending_register_screen.dart';
+import 'package:ardualmuearid/features/delivery_company_features/on_boarding_delivery/presentation/screens/delivery_on_boarding.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
@@ -43,7 +47,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.promoterSelectingFromBottomNavBar,
+    initialLocation: AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -303,6 +307,33 @@ class RouterGenerator {
         path: AppRouter.platformForPromotingScreen,
         name: AppRouter.platformForPromotingScreen,
         builder: (context, state) => const PlatformForPromotingSharing(),
+      ),
+
+
+      GoRoute(
+        path: AppRouter.deliveryOnBoarding,
+        name: AppRouter.deliveryOnBoarding,
+        builder: (context, state) => const DeliveryOnBoarding(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.deliveryRegisterFirstPage,
+        name: AppRouter.deliveryRegisterFirstPage,
+        builder: (context, state) => const DeliveryRegisterFirstPage(),
+      ),
+
+        GoRoute(
+        path: AppRouter.deliveryRegisterSecondPage,
+        name: AppRouter.deliveryRegisterSecondPage,
+        builder: (context, state) => const DeliveryRegisterSecondPage(),
+      ),
+
+
+      GoRoute(
+        path: AppRouter.deliveryPendingRegister,
+        name: AppRouter.deliveryPendingRegister,
+        builder: (context, state) => const PendingDeliveryRegisterScreen(),
       ),
     ],
   );

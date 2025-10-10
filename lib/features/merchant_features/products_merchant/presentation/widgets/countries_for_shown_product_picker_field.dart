@@ -4,13 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CountriesForShownProductPickerField extends StatefulWidget {
-  const CountriesForShownProductPickerField({super.key});
-
+  const CountriesForShownProductPickerField({super.key, this.label});
+  final String? label;
   @override
-  State<CountriesForShownProductPickerField> createState() => _CountriesForShownProductPickerFieldState();
+  State<CountriesForShownProductPickerField> createState() =>
+      _CountriesForShownProductPickerFieldState();
 }
 
-class _CountriesForShownProductPickerFieldState extends State<CountriesForShownProductPickerField> {
+class _CountriesForShownProductPickerFieldState
+    extends State<CountriesForShownProductPickerField> {
   final List<Map<String, String>> availableCountries = [
     {'name': 'الأردن', 'code': '+962', 'flag': '🇯🇴'},
     {'name': 'الإمارات', 'code': '+971', 'flag': '🇦🇪'},
@@ -45,7 +47,7 @@ class _CountriesForShownProductPickerFieldState extends State<CountriesForShownP
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "اختر الدول التي تريد ان يظهر المنتج بها",
+          widget.label ?? "اختر الدول التي تريد ان يظهر المنتج بها",
           style: AppStyle.styleRegular14(
             context,
           ).copyWith(fontWeight: FontWeight.w500, color: Colors.black),
@@ -100,7 +102,11 @@ class _CountriesForShownProductPickerFieldState extends State<CountriesForShownP
                                       selectedCountries.remove(country);
                                     });
                                   },
-                                  child: Icon(Icons.close, size: 16.sp , color: const Color(0xFF8A8AA3)),
+                                  child: Icon(
+                                    Icons.close,
+                                    size: 16.sp,
+                                    color: const Color(0xFF8A8AA3),
+                                  ),
                                 ),
                               ],
                             ),
@@ -113,7 +119,7 @@ class _CountriesForShownProductPickerFieldState extends State<CountriesForShownP
                         ),
                       ],
                       Text(
-                         'اختر الدول'  ,
+                        'اختر الدول',
                         style: AppStyle.styleRegular14(
                           context,
                         ).copyWith(color: Colors.black),
@@ -138,10 +144,7 @@ class _CountriesForShownProductPickerFieldState extends State<CountriesForShownP
                   value: country,
                   child: Row(
                     children: [
-                      Text(
-                        country['flag']!,
-                        style: TextStyle(fontSize: 20.sp),
-                      ),
+                      Text(country['flag']!, style: TextStyle(fontSize: 20.sp)),
                       SizedBox(width: 12.w),
                       Expanded(
                         child: Text(
@@ -154,9 +157,9 @@ class _CountriesForShownProductPickerFieldState extends State<CountriesForShownP
                       const SizedBox(width: 8),
                       if (isSelected)
                         Icon(
-                          Icons.check, 
-                          color: AppColors.accentBlue, 
-                          size: 20.sp
+                          Icons.check,
+                          color: AppColors.accentBlue,
+                          size: 20.sp,
                         ),
                     ],
                   ),

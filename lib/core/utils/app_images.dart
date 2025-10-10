@@ -110,6 +110,14 @@ class Assets {
   /// assets/images/delivery_merchant_profile.svg
   static const String imagesDeliveryMerchantProfile = "assets/images/delivery_merchant_profile.svg";
 
+  /// Assets for imagesDeliveryOnBoarding1
+  /// assets/images/delivery_on_boarding_1.png
+  static const String imagesDeliveryOnBoarding1 = "assets/images/delivery_on_boarding_1.png";
+
+  /// Assets for imagesDeliveryOnBoarding2
+  /// assets/images/delivery_on_boarding_2.png
+  static const String imagesDeliveryOnBoarding2 = "assets/images/delivery_on_boarding_2.png";
+
   /// Assets for imagesDevices
   /// assets/images/devices.svg
   static const String imagesDevices = "assets/images/devices.svg";

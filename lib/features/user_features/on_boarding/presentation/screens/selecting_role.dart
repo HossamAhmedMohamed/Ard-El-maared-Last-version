@@ -309,6 +309,12 @@ class _SelectingRoleScreenState extends State<SelectingRoleScreen>
                                   context,
                                 ).push(AppRouter.promoterOnBoarding);
 
+
+                              case 3:
+                               GoRouter.of(
+                                  context,
+                                ).push(AppRouter.deliveryOnBoarding);
+
                               case 4:
                                 GoRouter.of(
                                   context,
