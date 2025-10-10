@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StoreAddressForm extends StatefulWidget {
-  const StoreAddressForm({super.key});
+  const StoreAddressForm({super.key, this.label, this.hintText});
 
+  final String? label;
+  final String? hintText;
   @override
   State<StoreAddressForm> createState() => _StoreAddressFormState();
 }
@@ -44,8 +46,8 @@ class _StoreAddressFormState extends State<StoreAddressForm> {
     return Column(
       children: [
         BuildFormLabeled(
-          label: "عنوان المتجر",
-          hintText: "ادخل عنوان المتجر",
+          label: widget.label ?? "عنوان المتجر",
+          hintText: widget.hintText ?? "ادخل عنوان المتجر",
           controller: _addressController,
         ),
 

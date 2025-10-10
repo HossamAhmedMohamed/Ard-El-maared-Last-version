@@ -1,7 +1,6 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/merchant_features/profile_merchant/presentation/widgets/center_of_help_widget.dart';
-import 'package:ardualmuearid/features/merchant_features/profile_merchant/presentation/widgets/my_profile_merchant_info.dart';
 import 'package:ardualmuearid/features/merchant_features/profile_merchant/presentation/widgets/settings_info.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/profile_promoter/presentation/widgets/my_profile_promoter_info.dart';
 import 'package:flutter/material.dart';

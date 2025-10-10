@@ -62,4 +62,15 @@ class AppRouter {
 
       static const String platformForPromotingScreen =
       '/platformForPromotingScreen';
+
+
+
+      //Delivery company
+
+
+  static const String deliveryOnBoarding = '/deliveryOnBoarding';
+  static const String deliveryRegisterFirstPage = '/deliveryRegisterFirstPage';
+  static const String deliveryRegisterSecondPage =
+      '/deliveryRegisterSecondPage';
+  static const String deliveryPendingRegister = '/deliveryPendingRegister';
 }
