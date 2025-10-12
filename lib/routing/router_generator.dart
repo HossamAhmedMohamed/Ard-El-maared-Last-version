@@ -4,6 +4,8 @@ import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_first.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_second.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/pending_register_screen.dart';
+import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/all_orders_delivery_screen.dart';
+import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/home_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/on_boarding_delivery/presentation/screens/delivery_on_boarding.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
@@ -47,7 +49,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.onBoading,
+    initialLocation: AppRouter.homeDeliveryScreen,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -334,6 +336,19 @@ class RouterGenerator {
         path: AppRouter.deliveryPendingRegister,
         name: AppRouter.deliveryPendingRegister,
         builder: (context, state) => const PendingDeliveryRegisterScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.homeDeliveryScreen,
+        name: AppRouter.homeDeliveryScreen,
+        builder: (context, state) => const HomeDeliveryScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.allOrdersDeliveryScreen,
+        name: AppRouter.allOrdersDeliveryScreen,
+        builder: (context, state) => const AllOrdersDeliveryScreen(),
       ),
     ],
   );
