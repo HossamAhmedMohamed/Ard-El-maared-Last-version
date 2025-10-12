@@ -73,4 +73,6 @@ class AppRouter {
   static const String deliveryRegisterSecondPage =
       '/deliveryRegisterSecondPage';
   static const String deliveryPendingRegister = '/deliveryPendingRegister';
+  static const String homeDeliveryScreen = '/homeDeliveryScreen';
+  static const String allOrdersDeliveryScreen = '/allOrdersDeliveryScreen';
 }

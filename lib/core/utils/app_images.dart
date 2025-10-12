@@ -50,6 +50,10 @@ class Assets {
   /// assets/images/bosta_company.png
   static const String imagesBostaCompany = "assets/images/bosta_company.png";
 
+  /// Assets for imagesBox
+  /// assets/images/box.svg
+  static const String imagesBox = "assets/images/box.svg";
+
   /// Assets for imagesCalender
   /// assets/images/calender.svg
   static const String imagesCalender = "assets/images/calender.svg";
@@ -398,6 +402,10 @@ class Assets {
   /// assets/images/platform.png
   static const String imagesPlatform = "assets/images/platform.png";
 
+  /// Assets for imagesPlatform3od
+  /// assets/images/platform_3od.png
+  static const String imagesPlatform3od = "assets/images/platform_3od.png";
+
   /// Assets for imagesPriceAuction
   /// assets/images/price_auction.svg
   static const String imagesPriceAuction = "assets/images/price_auction.svg";
@@ -533,6 +541,10 @@ class Assets {
   /// Assets for imagesTurboCompany
   /// assets/images/turbo_company.png
   static const String imagesTurboCompany = "assets/images/turbo_company.png";
+
+  /// Assets for imagesTurboDelivery
+  /// assets/images/turbo_delivery.png
+  static const String imagesTurboDelivery = "assets/images/turbo_delivery.png";
 
   /// Assets for imagesUploadPhoto
   /// assets/images/upload_photo.svg

@@ -1,16 +1,12 @@
-import 'dart:developer';
+
 import 'dart:io';
 
 import 'package:ardualmuearid/config/widgets/build_form_labeled.dart';
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/config/widgets/custom_text_form_field.dart';
-import 'package:ardualmuearid/config/widgets/phone_form_field.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/store_address_form.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/upload_photo.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/uploading_caption.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/countries_for_shown_product_picker_field.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -271,7 +267,7 @@ class _MerchantRegisterSecondPageState
                                             onPressed: () {
                                               GoRouter.of(context).push(
                                                 AppRouter
-                                                    .deliveryPendingRegister,
+                                                    .homeDeliveryScreen,
                                               );
                                             },
                                           ),
