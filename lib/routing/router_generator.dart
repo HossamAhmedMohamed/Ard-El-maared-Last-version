@@ -4,6 +4,7 @@ import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_first.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_second.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/pending_register_screen.dart';
+import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/all_order_tracking_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/all_orders_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/home_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/on_boarding_delivery/presentation/screens/delivery_on_boarding.dart';
@@ -349,6 +350,13 @@ class RouterGenerator {
         path: AppRouter.allOrdersDeliveryScreen,
         name: AppRouter.allOrdersDeliveryScreen,
         builder: (context, state) => const AllOrdersDeliveryScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.allOrderTrackingDeliveryScreen,
+        name: AppRouter.allOrderTrackingDeliveryScreen,
+        builder: (context, state) => const AllOrderTrackingScreen(),
       ),
     ],
   );

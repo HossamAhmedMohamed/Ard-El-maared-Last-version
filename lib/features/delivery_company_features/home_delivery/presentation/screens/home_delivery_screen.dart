@@ -94,7 +94,7 @@ class HomeDeliveryScreen extends StatelessWidget {
               
                       GestureDetector(
                         onTap: () {
-                           
+                           GoRouter.of(context).push(AppRouter.allOrderTrackingDeliveryScreen);
                         },
                         child: Text("عرض الكل", style: AppStyle.styleRegular13(context).copyWith(
                           fontWeight: FontWeight.w500,

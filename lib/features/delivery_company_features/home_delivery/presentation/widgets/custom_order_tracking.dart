@@ -122,7 +122,7 @@ class CustomOrderTracking extends StatelessWidget {
               
               children: [
                 Expanded(
-                  flex: 2,
+                  flex: 3,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -133,9 +133,9 @@ class CustomOrderTracking extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-
+                  
                       SizedBox(height: 6.h),
-
+                  
                       Row(
                         children: [
                           Image.asset(
@@ -144,11 +144,13 @@ class CustomOrderTracking extends StatelessWidget {
                             height: 40.h,
                             fit: BoxFit.contain,
                           ),
-
+                  
                           SizedBox(width: 10.w),
-
+                  
                           Expanded(
                             child: Text(
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               "مثقال للعطور",
                               style: AppStyle.styleRegular15(context).copyWith(
                                 color: const Color(0xFF3F3D56),
@@ -163,8 +165,10 @@ class CustomOrderTracking extends StatelessWidget {
                 ),
 
 
+ SizedBox(width: 10.w),
 
-                const Expanded(child: SizedBox()),
+// Spacer(),
+                 
 
                 Expanded(
                   flex: 2,
@@ -178,9 +182,9 @@ class CustomOrderTracking extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-
+                  
                       SizedBox(height: 6.h),
-
+                  
                       Row(
                         children: [
                           SizedBox(
@@ -193,11 +197,13 @@ class CustomOrderTracking extends StatelessWidget {
                               fit: BoxFit.contain,
                             ),
                           ),
-
+                  
                           SizedBox(width: 10.w),
-
+                  
                           Expanded(
                             child: Text(
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               "رحمة شهاب",
                               style: AppStyle.styleRegular15(context).copyWith(
                                 color: const Color(0xFF3F3D56),

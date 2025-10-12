@@ -3,9 +3,11 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomOrderDelivery extends StatelessWidget {
   const CustomOrderDelivery({super.key});
@@ -202,7 +204,9 @@ class CustomOrderDelivery extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                             color: const Color(0xFF7A7A7A)),
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          GoRouter.of(context).pushNamed(AppRouter.platformDetailsScreen);
+                        },
                       ),
                     ),
                   ],
