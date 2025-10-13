@@ -16,22 +16,37 @@ class PromoterHomeScreen extends StatelessWidget {
 
   static List<CategoriesModel> categories = [
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),

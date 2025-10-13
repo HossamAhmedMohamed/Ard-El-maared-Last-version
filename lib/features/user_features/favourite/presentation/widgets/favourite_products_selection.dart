@@ -23,13 +23,11 @@ class FavouriteProductsSelection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Image.asset(
-                      width: 101.w,
-                      height: 101.h,
-                      fit: BoxFit.fill,
-                      Assets.imagesPerfuiemOrange,
-                    ),
+                  Image.asset(
+                    width: 101.w,
+                    height: 101.h,
+                    fit: BoxFit.fill,
+                    Assets.imagesPerfuiemOrange,
                   ),
 
                   SizedBox(width: 12.w),

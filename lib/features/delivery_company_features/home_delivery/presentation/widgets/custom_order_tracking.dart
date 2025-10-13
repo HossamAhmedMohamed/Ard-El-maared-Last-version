@@ -1,5 +1,4 @@
 import 'package:ardualmuearid/config/widgets/custom_box_decoration.dart';
-import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_gradient.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';

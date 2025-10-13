@@ -1,4 +1,8 @@
 class AppRouter {
+
+
+  //User
+
   static const String onBoading = '/onboarding';
   static const String selectingRole = '/selectingRole';
   static const String login = '/login';
@@ -24,6 +28,10 @@ class AppRouter {
   static const String auctionScreen = '/auctionScreen';
   static const String auctionDetailsScreen = '/auctionDetailsScreen';
   static const String notificationScreen = '/notificationScreen';
+  static const String realEstateScreen = '/realEstateScreen';
+  static const String realEstateDetailsScreen = '/realEstateDetailsScreen';
+  static const String realStateSearchScreen = '/realEstateSearchScreen';
+  static const String realEstateFilterScreen = '/realEstateFilterScreen';
 
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';

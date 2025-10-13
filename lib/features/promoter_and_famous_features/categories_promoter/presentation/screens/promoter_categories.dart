@@ -13,39 +13,66 @@ class PromoterCategories extends StatelessWidget {
 
   List<CategoriesModel> get categories => [
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
 
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "الأجهزة الإلكترونية والمنزلية",
       image: Assets.imagesDevices,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesShaperDrawer,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "اللوحات التشكيلية",
       image: Assets.imagesChineseProducts,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesShaperDrawer,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
     CategoriesModel(
+        onTap: () {
+        
+      },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
