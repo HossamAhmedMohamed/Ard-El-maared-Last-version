@@ -33,6 +33,9 @@ import 'package:ardualmuearid/features/user_features/auth/features/normal_login_
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_filter_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
@@ -50,7 +53,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.homeDeliveryScreen,
+    initialLocation: AppRouter.selectingFromBottomNavBar,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -357,6 +360,26 @@ class RouterGenerator {
         path: AppRouter.allOrderTrackingDeliveryScreen,
         name: AppRouter.allOrderTrackingDeliveryScreen,
         builder: (context, state) => const AllOrderTrackingScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.realEstateScreen,
+        name: AppRouter.realEstateScreen,
+        builder: (context, state) => const RealEstateCategoryScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.realEstateDetailsScreen,
+        name: AppRouter.realEstateDetailsScreen,
+        builder: (context, state) => const RealStateDetailsScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.realEstateFilterScreen,
+        name: AppRouter.realEstateFilterScreen,
+        builder: (context, state) => const RealStateFilterScreen(),
       ),
     ],
   );

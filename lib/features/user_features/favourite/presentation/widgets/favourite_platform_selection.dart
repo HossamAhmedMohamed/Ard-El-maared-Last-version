@@ -23,15 +23,13 @@ class FavouritePlatformSelection extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
               child: Row(
                 children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8.r),
-                      child: Image.asset(
-                        width: 101.w,
-                        height: 101.h,
-                        fit: BoxFit.cover,
-                        Assets.imagesPlatform,
-                      ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: Image.asset(
+                      width: 101.w,
+                      height: 101.h,
+                      fit: BoxFit.cover,
+                      Assets.imagesPlatform,
                     ),
                   ),
 

@@ -8,36 +8,78 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/s
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static List<CategoriesModel> categories = [
-    CategoriesModel(
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    CategoriesModel(
-      title: "اللوحات التشكيلية",
-      image: Assets.imagesShaperDrawer,
-    ),
-    CategoriesModel(
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    CategoriesModel(
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    CategoriesModel(
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-  ];
+   
   @override
   Widget build(BuildContext context) {
+    List<CategoriesModel> categories = [
+    CategoriesModel(
+        onTap: () {
+        GoRouter.of(context).push(AppRouter.realEstateDetailsScreen);
+      },
+      title: "عقارات", image: Assets.imagesRealEstates),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "المنتجات الصينية",
+      image: Assets.imagesChineseCategoriesss,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "المجوهرات", image: Assets.imagesJewels),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "اللوحات التشكيلية",
+      image: Assets.imagesDrawingShapesCategories,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "كاتب وكتاب", image: Assets.imagesBooks),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "الكترونيات",
+      image: Assets.imagesDevicesCategoriesss,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "منصات اون لاين",
+      image: Assets.imagesOnlinePlatforms,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "مستحضرات تجميل",
+      image: Assets.imagesBeautifullAccessories,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "المشاهير",
+      image: Assets.imagesPromotersCategoriesss,
+    ),
+    CategoriesModel(
+        onTap: () {
+        
+      },
+      title: "الماركات", image: Assets.imagesBrands),
+  ];
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
     return CustomScrollView(
@@ -85,70 +127,69 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
+            ],
+          ),
+        ),
 
-              SizedBox(height: 15.h),
+        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-
-                child: SizedBox(
-                  height: screenWidth >= 800 ? 170.h : 140.h,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: List.generate(
-                      categories.length,
-                      (index) => Padding(
-                        padding: EdgeInsets.only(
-                          right: index == 0 ? 10.w : 0.w,
-                          left: index == categories.length - 1 ? 4.w : screenWidth >= 800 ? 20.w : 10.w,
+        SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: 15.w),
+          sliver: SliverGrid(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount:  4,
+              childAspectRatio: screenWidth >= 480
+                  ? (0.23.w / 0.3.h).clamp(0.5, 1)
+                  : (0.23.w / 0.36.h).clamp(0.5, 1),
+              crossAxisSpacing: 0.w,
+              mainAxisSpacing: 0.h,
+            ),
+            delegate: SliverChildBuilderDelegate((context, index) {
+              return GestureDetector(
+                onTap: categories[index].onTap,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: screenWidth >= 800 ? 150.w : 73.w,
+                      height: screenWidth >= 800 ? 150.h : 71.h,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: const Color(0xFFD1D1DB),
+                          width: 1.w,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 73.w,
-                              height: 71.h,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                border: Border.all(
-                                  color: const Color(0xFFD1D1DB),
-                                  width: 1.w,
-                                ),
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  categories[index].image,
-
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-                            Center(
-                              child: SizedBox(
-                                width: screenWidth >= 800 ? 130.w : 100.w,
-                                child: Text(
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  categories[index].title,
-                                  style: AppStyle.styleRegular13(context)
-                                      .copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: AppColors.accentBlue,
-                                      ),
-                                ),
-                              ),
-                            ),
-                          ],
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Center(
+                        child: Image.asset(
+                          categories[index].image,
+                         width: 60.w,
+                          height: 60.h,
+                          fit: BoxFit.contain,
                         ),
                       ),
                     ),
-                  ),
+                    SizedBox(height: 8.h),
+                    Center(
+                      child: SizedBox(
+                        width: screenWidth >= 800 ? 150.w : null,
+                        child: Text(
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          categories[index].title,
+                          style: AppStyle.styleRegular13(context).copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.accentBlue,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+              );
+            }, childCount: categories.length),
           ),
         ),
 
@@ -166,7 +207,7 @@ class HomeScreen extends StatelessWidget {
                       // height: 80.h,
                       decoration: BoxDecoration(
                         color: const Color(0xFF00B548),
-                    
+
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Stack(
@@ -182,7 +223,7 @@ class HomeScreen extends StatelessWidget {
                                     height: 30.h,
                                     fit: BoxFit.contain,
                                   ),
-                    
+
                                   // SizedBox(width: 12.w),
                                   Expanded(
                                     child: Padding(
@@ -208,7 +249,7 @@ class HomeScreen extends StatelessWidget {
                                                   color: Colors.white,
                                                 ),
                                           ),
-                    
+
                                           Text(
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -229,7 +270,7 @@ class HomeScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                    
+
                           Positioned(
                             bottom: -45.w,
                             left: 0.w,
@@ -273,7 +314,6 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                 ),
 
-                                 
                                 Padding(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 12.w,

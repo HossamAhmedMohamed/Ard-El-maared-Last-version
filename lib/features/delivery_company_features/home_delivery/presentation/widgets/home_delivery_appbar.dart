@@ -4,7 +4,6 @@ import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class HomeDeliveryAppBar extends StatelessWidget {
   const HomeDeliveryAppBar({
@@ -24,23 +23,25 @@ class HomeDeliveryAppBar extends StatelessWidget {
         fit: BoxFit.contain,
       ),
     
-      actions: [
-        Padding(
-          padding: EdgeInsets.only(left: 10.w),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              GestureDetector(
-                onTap: () {},
-                child: SvgPicture.asset(
-                  Assets.imagesNotifications,
-                  width: 28.w,
-                  height: 28.h,
-                ),
-              ),
-            ],
-          ),
-        ),
+      actions: const [
+        // Padding(
+        //   padding: EdgeInsets.only(left: 10.w),
+        //   child: Row(
+        //     mainAxisSize: MainAxisSize.min,
+        //     children: [
+        //       GestureDetector(
+        //         onTap: () {
+        //           GoRouter.of(context).push(AppRouter.notificationScreen);
+        //         },
+        //         child: SvgPicture.asset(
+        //           Assets.imagesNotifications,
+        //           width: 28.w,
+        //           height: 28.h,
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
       ],
       flexibleSpace: FlexibleSpaceBar(
         centerTitle: true,
