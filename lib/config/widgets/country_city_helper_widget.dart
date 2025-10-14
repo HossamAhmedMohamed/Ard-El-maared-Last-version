@@ -10,11 +10,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class CountryStateCityWidget extends StatefulWidget {
   final TextEditingController countryController;
   final TextEditingController stateController;
+  final String? countryLabel;
+  final String? stateLabel;
+  final String? stateHint;
+  final String? stateValidator;
+  final TextStyle? labelStyle;
+  final TextStyle? hintStyle;
 
   const CountryStateCityWidget({
     super.key,
     required this.countryController,
     required this.stateController,
+    this.countryLabel,
+    this.stateLabel,
+    this.stateHint,
+    this.labelStyle,
+    this.hintStyle,
+    this.stateValidator,
   });
 
   @override
@@ -41,7 +53,6 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
       return countries.containsKey(country.isoCode);
     }).toList();
 
-   
     availableCountries.sort(
       (a, b) => countries[a.isoCode]!.compareTo(countries[b.isoCode]!),
     );
@@ -50,10 +61,9 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
   }
 
   void _loadStates(String countryCode) {
-   
     if (arabicStates.containsKey(countryCode)) {
       availableStates = arabicStates[countryCode]!.entries.toList();
-     
+
       availableStates.sort((a, b) => a.value.compareTo(b.value));
     } else {
       availableStates = [];
@@ -70,16 +80,17 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Country Dropdown
-
         Row(
           children: [
             Text(
-              "اختر الدولة",
-              style: AppStyle.styleRegular14(context).copyWith(
-                fontWeight: FontWeight.w500,
-                fontFamily: "IBM Plex Sans Arabic",
-                color: AppColors.black,
-              ),
+              widget.countryLabel ?? "اختر الدولة",
+              style:
+                  widget.labelStyle ??
+                  AppStyle.styleRegular14(context).copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontFamily: "IBM Plex Sans Arabic",
+                    color: AppColors.black,
+                  ),
             ),
             SizedBox(width: 5.w),
             Text(
@@ -96,9 +107,9 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
         DropdownButtonFormField<String>(
           icon: const Icon(Icons.keyboard_arrow_down),
           initialValue: selectedCountry,
-          style: AppStyle.styleRegular14(
-            context,
-          ).copyWith(color: AppColors.black),
+          style:
+              widget.hintStyle ??
+              AppStyle.styleRegular14(context).copyWith(color: AppColors.black),
           decoration: InputDecoration(
             hintText: "اختر الدولة",
             border: OutlineInputBorder(
@@ -178,16 +189,17 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
         SizedBox(height: 25.h),
 
         // State/City Dropdown
-
         Row(
           children: [
             Text(
-              "اختر المدينة",
-              style: AppStyle.styleRegular14(context).copyWith(
-                fontWeight: FontWeight.w500,
-                fontFamily: "IBM Plex Sans Arabic",
-                color: AppColors.black,
-              ),
+              widget.stateLabel ?? "اختر المدينة",
+              style:
+                  widget.labelStyle ??
+                  AppStyle.styleRegular14(context).copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontFamily: "IBM Plex Sans Arabic",
+                    color: AppColors.black,
+                  ),
             ),
             SizedBox(width: 5.w),
             Text(
@@ -203,13 +215,13 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
         SizedBox(height: 8.h),
         DropdownButtonFormField<String>(
           // padding: EdgeInsets.zero,
-          style: AppStyle.styleRegular14(
-            context,
-          ).copyWith(color: AppColors.black),
+          style:
+              widget.hintStyle ??
+              AppStyle.styleRegular14(context).copyWith(color: AppColors.black),
           icon: const Icon(Icons.keyboard_arrow_down),
           initialValue: selectedState,
           decoration: InputDecoration(
-            hintText: "اختر المدينة",
+            hintText: widget.stateHint ?? "اختر المدينة",
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.r),
               borderSide: BorderSide(color: Colors.grey.shade300, width: 1.w),
@@ -238,7 +250,7 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
           isExpanded: true,
           validator: (value) {
             if (selectedCountry != null && (value == null || value.isEmpty)) {
-              return "من فضلك اختر المدينة";
+              return widget.stateValidator ?? "من فضلك اختر المدينة";
             }
             return null;
           },
@@ -247,18 +259,15 @@ class _CountryStateCityWidgetState extends State<CountryStateCityWidget> {
               : (value) {
                   setState(() {
                     selectedState = value;
-                     
+
                     widget.stateController.text = value!;
                     log('State Code: ${widget.stateController.text}');
                   });
                 },
           items: availableStates.map((state) {
             return DropdownMenuItem(
-              value: state.key, 
-              child: Text(
-                state.value,
-                overflow: TextOverflow.ellipsis,
-              ), 
+              value: state.key,
+              child: Text(state.value, overflow: TextOverflow.ellipsis),
             );
           }).toList(),
         ),

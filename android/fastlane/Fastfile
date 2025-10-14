@@ -9,6 +9,7 @@ platform :android do
      firebase_app_distribution(
     app: "1:50371164127:android:4db4af6787f2775011f66a",
     firebase_cli_token: ENV["FIREBASE_CLI_TOKEN"],
+    upload_timeout: 1200,
     android_artifact_type: "APK",
     android_artifact_path: "../build/app/outputs/flutter-apk/app-production-release.apk",
     groups: "testers",

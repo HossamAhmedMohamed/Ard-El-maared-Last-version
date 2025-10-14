@@ -4,6 +4,7 @@ import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/advertisements_estates.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/filter_components_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -19,38 +20,43 @@ class RealStateFilterScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFFAFAFA),
       resizeToAvoidBottomInset: false,
       floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: Container(
-        padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 15.w),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.r),
-          color: AppColors.accentBlue,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 27.w,
-              height: 27.w,
-              padding: EdgeInsets.all(3.r),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
+      floatingActionButton: GestureDetector(
+          onTap: () {
+          GoRouter.of(context).push(AppRouter.addAdvertisementFirstPage);
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 15.w),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            color: AppColors.accentBlue,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 27.w,
+                height: 27.w,
+                padding: EdgeInsets.all(3.r),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.add, color: AppColors.accentBlue, size: 18.sp),
               ),
-              child: Icon(Icons.add, color: AppColors.accentBlue, size: 18.sp),
-            ),
-
-            SizedBox(width: 10.w),
-
-            Text(
-              "اضف اعلان",
-              style: AppStyle.styleRegular14(context).copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                fontFamily: "Almarai",
+        
+              SizedBox(width: 10.w),
+        
+              Text(
+                "اضف اعلان",
+                style: AppStyle.styleRegular14(context).copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: "Almarai",
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       body: CustomScrollView(

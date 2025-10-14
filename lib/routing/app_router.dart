@@ -32,6 +32,9 @@ class AppRouter {
   static const String realEstateDetailsScreen = '/realEstateDetailsScreen';
   static const String realStateSearchScreen = '/realEstateSearchScreen';
   static const String realEstateFilterScreen = '/realEstateFilterScreen';
+  static const String addAdvertisementFirstPage = '/addAdvertisementFirstPage';
+  static const String addAdvertisementSecondPage = '/addAdvertisementSecondPage';
+  static const String addAdvertisementThirdPage = '/addAdvertisementThirdPage';
 
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';

@@ -12,7 +12,10 @@ class BuildFormLabeled extends StatelessWidget {
     this.suffixIcon,
     this.controller,
     this.isShownIcon,
+    this.style
+
   });
+  final TextStyle? style;
   final String label;
   final String hintText;
   final Widget? suffixIcon;
@@ -28,7 +31,7 @@ class BuildFormLabeled extends StatelessWidget {
           children: [
             Text(
               label,
-              style: AppStyle.styleRegular14(context).copyWith(
+              style: style ?? AppStyle.styleRegular14(context).copyWith(
                 fontWeight: FontWeight.w500,
                 fontFamily: "IBM Plex Sans Arabic",
                 color: AppColors.black,
@@ -51,6 +54,7 @@ class BuildFormLabeled extends StatelessWidget {
           controller: controller,
           obscureText: false,
           hintText: hintText,
+          style: style,
         ),
       ],
     );

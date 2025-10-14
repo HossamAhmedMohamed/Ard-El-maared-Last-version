@@ -2,6 +2,10 @@
 class Assets {
   Assets._();
   
+  /// Assets for images3ood
+  /// assets/images/3ood.png
+  static const String images3ood = "assets/images/3ood.png";
+
   /// Assets for imagesActiveCart
   /// assets/images/active_cart.svg
   static const String imagesActiveCart = "assets/images/active_cart.svg";
@@ -29,6 +33,10 @@ class Assets {
   /// Assets for imagesActiveProfileNavBar
   /// assets/images/active_profile_nav_bar.svg
   static const String imagesActiveProfileNavBar = "assets/images/active_profile_nav_bar.svg";
+
+  /// Assets for imagesActiveShare
+  /// assets/images/active_share.svg
+  static const String imagesActiveShare = "assets/images/active_share.svg";
 
   /// Assets for imagesActiveTarweeg
   /// assets/images/active_tarweeg.svg
@@ -474,6 +482,10 @@ class Assets {
   /// assets/images/person_icon.svg
   static const String imagesPersonIcon = "assets/images/person_icon.svg";
 
+  /// Assets for imagesPhotoo
+  /// assets/images/photoo.svg
+  static const String imagesPhotoo = "assets/images/photoo.svg";
+
   /// Assets for imagesPlatform
   /// assets/images/platform.png
   static const String imagesPlatform = "assets/images/platform.png";
@@ -506,9 +518,17 @@ class Assets {
   /// assets/images/promoters_categoriesss.png
   static const String imagesPromotersCategoriesss = "assets/images/promoters_categoriesss.png";
 
+  /// Assets for imagesQrCodeProduct
+  /// assets/images/qr_code_product.png
+  static const String imagesQrCodeProduct = "assets/images/qr_code_product.png";
+
   /// Assets for imagesQrCodeSearch
   /// assets/images/qr_code_search.svg
   static const String imagesQrCodeSearch = "assets/images/qr_code_search.svg";
+
+  /// Assets for imagesQrSvg
+  /// assets/images/qr_svg.svg
+  static const String imagesQrSvg = "assets/images/qr_svg.svg";
 
   /// Assets for imagesRealEstateDetails1
   /// assets/images/real_estate_details_1.png
@@ -581,6 +601,10 @@ class Assets {
   /// Assets for imagesShareProduct
   /// assets/images/share_product.svg
   static const String imagesShareProduct = "assets/images/share_product.svg";
+
+  /// Assets for imagesShareSvg
+  /// assets/images/share_svg.svg
+  static const String imagesShareSvg = "assets/images/share_svg.svg";
 
   /// Assets for imagesShoes
   /// assets/images/shoes.png
@@ -657,6 +681,10 @@ class Assets {
   /// Assets for imagesUploadingSurprise
   /// assets/images/uploading_surprise.svg
   static const String imagesUploadingSurprise = "assets/images/uploading_surprise.svg";
+
+  /// Assets for imagesVideooo
+  /// assets/images/videooo.svg
+  static const String imagesVideooo = "assets/images/videooo.svg";
 
   /// Assets for imagesViewAuction
   /// assets/images/view_auction.svg

@@ -24,6 +24,9 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/platforms_pr
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/create_code_for_promoting_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/platform_for_promoting_sharing.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/product_for_promoting_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_second_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_third_screen.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
@@ -53,7 +56,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.selectingFromBottomNavBar,
+    initialLocation: AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -380,6 +383,24 @@ class RouterGenerator {
         path: AppRouter.realEstateFilterScreen,
         name: AppRouter.realEstateFilterScreen,
         builder: (context, state) => const RealStateFilterScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.addAdvertisementFirstPage,
+        name: AppRouter.addAdvertisementFirstPage,
+        builder: (context, state) => const AddAdvertisementFirstScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.addAdvertisementSecondPage,
+        name: AppRouter.addAdvertisementSecondPage,
+        builder: (context, state) => const AddAdvertisementSecondScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.addAdvertisementThirdPage,
+        name: AppRouter.addAdvertisementThirdPage,
+        builder: (context, state) => const AddAdvertisementThirdScreen(),
       ),
     ],
   );

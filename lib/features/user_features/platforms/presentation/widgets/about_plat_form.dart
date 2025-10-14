@@ -1,4 +1,5 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
+import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -111,7 +112,7 @@ class AboutPlatForm extends StatelessWidget {
             children: List.generate(
               3,
               (index) => Padding(
-                padding: EdgeInsets.only(right: 20.w, left: 5.w , bottom: 10.h),
+                padding: EdgeInsets.only(right: 20.w, left: 5.w, bottom: 10.h),
                 child: Row(
                   children: [
                     Container(
@@ -133,6 +134,56 @@ class AboutPlatForm extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+          ),
+
+          SizedBox(height: 20.h),
+
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "الموقع",
+                  style:  AppStyle.styleSemiBold20(
+                context,
+              ).copyWith(fontWeight: FontWeight.w500, color: Colors.black),
+                ),
+            
+                SizedBox(height: 10.h),
+            
+                Row(
+                  children: [
+                    Icon(
+                      Icons.place_outlined,
+                      color: AppColors.accentBlue,
+                      size: 20.sp,
+                    ),
+                    SizedBox(width: 8.w),
+            
+                    Text(
+                      "الجهراء جنوب المطلاع 9 قطعة 3",
+                      style: AppStyle.styleRegular16(context).copyWith(
+                        color: const Color(0xFF3F3D56),
+                         
+                      ),
+                    ),
+                  ],
+                ),
+            
+                SizedBox(height: 10.h),
+            
+                GestureDetector(
+                  onTap: () {},
+                  child: Image.asset(
+                    width: double.infinity,
+                    height: 160.h,
+                    fit: BoxFit.cover,
+                    Assets.imagesLocationOfAdvertisement,
+                  ),
+                ),
+              ],
             ),
           ),
 

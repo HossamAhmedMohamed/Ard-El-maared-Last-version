@@ -1,4 +1,5 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
+import 'package:ardualmuearid/config/widgets/show_qr_code_dialog.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
@@ -104,7 +105,6 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
           ),
 
           // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
           SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +169,7 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
                                     context,
                                   ).copyWith(color: Colors.black),
                                 ),
-                        
+
                                 // SizedBox(height: 8.h),
                                 Text(
                                   "لافخم العطور",
@@ -181,9 +181,9 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
                                 ),
                               ],
                             ),
-                        
+
                             const Spacer(),
-                        
+
                             InkWell(
                               onTap: () {
                                 GoRouter.of(context).push(AppRouter.chatScreen);
@@ -209,9 +209,37 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
                                 ),
                               ),
                             ),
-                        
+
                             SizedBox(width: 15.w),
-                        
+
+                            InkWell(
+                              onTap: () {
+                                showQRDialog(context);
+                              },
+                              child: Container(
+                                width: 40.w,
+                                height: 40.h,
+                                padding: EdgeInsets.all(3.r),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: const Color(0xFFD1D1DB),
+                                    width: 1.w,
+                                  ),
+                                ),
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    Assets.imagesQrSvg,
+                                    width: 28.w,
+                                    height: 28.h,
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            SizedBox(width: 15.w),
+
                             InkWell(
                               onTap: () {},
                               child: Container(
@@ -235,7 +263,7 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
                                 ),
                               ),
                             ),
-                        
+
                             SizedBox(width: 10.w),
                           ],
                         ),
@@ -309,8 +337,6 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
                     ],
                   ),
                 ),
-
-             
               ],
             ),
           ),
