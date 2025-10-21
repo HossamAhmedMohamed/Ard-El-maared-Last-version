@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextFormField extends StatelessWidget {
+  final TextStyle? style;
   final Color? fieldColor;
   final TextEditingController? controller;
   final String? hintText;
@@ -26,6 +27,7 @@ class CustomTextFormField extends StatelessWidget {
   final Function(String)? onFieldSubmitted;
   const CustomTextFormField({
     super.key,
+    this.style,
     this.fieldColor,
     this.hintText,
     this.focusNode,
@@ -62,7 +64,7 @@ class CustomTextFormField extends StatelessWidget {
       enabled: enabled,
       autofocus: autoFocus ?? false,
       onChanged: onChanged,
-      style: AppStyle.styleRegular14(context).copyWith(color: AppColors.black),
+      style: style ?? AppStyle.styleRegular14(context).copyWith(color: AppColors.black),
       onTap: onTap,
       readOnly: readOnly ?? false,
       controller: controller,

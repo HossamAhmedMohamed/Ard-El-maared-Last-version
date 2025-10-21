@@ -5,9 +5,11 @@ import 'package:ardualmuearid/config/widgets/custom_text_form_field.dart';
 import 'package:ardualmuearid/config/widgets/rating_data.dart';
 import 'package:ardualmuearid/config/widgets/rating_widget.dart';
 import 'package:ardualmuearid/config/widgets/review_container.dart';
+import 'package:ardualmuearid/config/widgets/show_qr_code_dialog.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -150,17 +152,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           ),
                         ),
                       ),
-
-                      Positioned(
-                        right: 16.w,
-                        bottom: 15.h,
-                        child: SvgPicture.asset(
-                          Assets.imagesShare,
-                          width: 60.w,
-                          height: 60.h,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -192,62 +183,143 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   child: Column(
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
-                            child: Text(
-                              "OUD ISPAHAN",
-                              style: AppStyle.styleSemiBold20(
-                                context,
-                              ).copyWith(color: const Color(0xFF3F3D56)),
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        "OUD ISPAHAN",
+                                        style: AppStyle.styleSemiBold20(context)
+                                            .copyWith(
+                                              color: const Color(0xFF3F3D56),
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                SizedBox(height: 8.h),
+
+                                Row(
+                                  children: [
+                                    Text(
+                                      "350",
+                                      style: AppStyle.styleBold20(
+                                        context,
+                                      ).copyWith(color: AppColors.accentBlue),
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Text(
+                                      '500',
+                                      style: AppStyle.styleRegular13(context)
+                                          .copyWith(
+                                            color: const Color(0xFFB0B0B0),
+                                            decoration:
+                                                TextDecoration.lineThrough,
+                                            decorationColor: const Color(
+                                              0xFFB0B0B0,
+                                            ),
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+
+                                SizedBox(height: 5.h),
+
+                                Row(
+                                  children: [
+                                    Text(
+                                      '4.5',
+                                      style: AppStyle.styleRegular12(context)
+                                          .copyWith(
+                                            color: const Color(0xFF484C52),
+                                          ),
+                                    ),
+
+                                    // SizedBox(width: 5.w),
+                                    Icon(
+                                      Icons.star,
+                                      color: Colors.amber,
+                                      size: 14.sp,
+                                    ),
+
+                                    SizedBox(width: 4.w),
+                                    Text(
+                                      "(50  تقييم)",
+                                      style: AppStyle.styleRegular12(context)
+                                          .copyWith(
+                                            color: const Color(0xFFF9B023),
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
 
-                      SizedBox(height: 8.h),
+                          Row(
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  showQRDialog(context);
+                                },
+                                child: Container(
+                                  width: 40.w,
+                                  height: 40.h,
+                                  padding: EdgeInsets.all(3.r),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: const Color(0xFFD1D1DB),
+                                      width: 1.w,
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: SvgPicture.asset(
+                                      Assets.imagesQrSvg,
+                                      width: 28.w,
+                                      height: 28.h,
+                                    ),
+                                  ),
+                                ),
+                              ),
 
-                      Row(
-                        children: [
-                          Text(
-                            "350",
-                            style: AppStyle.styleBold20(
-                              context,
-                            ).copyWith(color: AppColors.accentBlue),
-                          ),
-                          SizedBox(width: 8.w),
-                          Text(
-                            '500',
-                            style: AppStyle.styleRegular13(context).copyWith(
-                              color: const Color(0xFFB0B0B0),
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: const Color(0xFFB0B0B0),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+                              SizedBox(width: 15.w),
 
-                      SizedBox(height: 5.h),
+                              InkWell(
+                                onTap: () {},
+                                child: Container(
+                                  width: 40.w,
+                                  height: 40.h,
+                                  padding: EdgeInsets.all(3.r),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: const Color(0xFFD1D1DB),
+                                      width: 1.w,
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: SvgPicture.asset(
+                                      Assets.imagesShareSvg,
+                                      width: 24.w,
+                                      height: 24.h,
+                                    ),
+                                  ),
+                                ),
+                              ),
 
-                      Row(
-                        children: [
-                          Text(
-                            '4.5',
-                            style: AppStyle.styleRegular12(
-                              context,
-                            ).copyWith(color: const Color(0xFF484C52)),
-                          ),
-
-                          // SizedBox(width: 5.w),
-                          Icon(Icons.star, color: Colors.amber, size: 14.sp),
-
-                          SizedBox(width: 4.w),
-                          Text(
-                            "(50  تقييم)",
-                            style: AppStyle.styleRegular12(
-                              context,
-                            ).copyWith(color: const Color(0xFFF9B023)),
+                              SizedBox(width: 10.w),
+                            ],
                           ),
                         ],
                       ),
@@ -336,13 +408,67 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                       const SizedBox(height: 20),
 
-                      Align(
-                        alignment: Alignment.centerRight,
+                      Container(
+                        padding: EdgeInsets.only(
+                          left: 10.w,
+                          right: 10.w,
+                          top: 10.h,
+                          bottom: 20.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "الوصف",
+                                style: AppStyle.styleRegular15(context)
+                                    .copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black,
+                                    ),
+                              ),
+
+                              SizedBox(height: 15.h),
+
+                              Text(
+                                "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن",
+                                style: AppStyle.styleRegular14(context)
+                                    .copyWith(
+                                      color: const Color(0xFF6C6C89),
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "Cairo",
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(height: 20.h),
+
+                      Container(
+                        padding: EdgeInsets.only(
+                          left: 10.w,
+                          right: 10.w,
+                          top: 10.h,
+                          bottom: 20.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+
                           children: [
                             Text(
-                              "الوصف",
+                              "البائع",
                               style: AppStyle.styleRegular15(context).copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: Colors.black,
@@ -351,13 +477,133 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                             SizedBox(height: 10.h),
 
-                            Text(
-                              "هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن",
-                              style: AppStyle.styleRegular14(context).copyWith(
-                                color: const Color(0xFF6C6C89),
-                                fontWeight: FontWeight.w500,
-                                fontFamily: "Cairo",
-                              ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Image.asset(
+                                  width: 33.w,
+                                  height: 33.h,
+                                  Assets.images3ood,
+                                ),
+
+                                SizedBox(width: 10.w),
+
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "مثقال للعود",
+                                        style: AppStyle.styleRegular14(context)
+                                            .copyWith(
+                                              fontFamily: "Almarai",
+                                              color: AppColors.accentBlue,
+                                            ),
+                                      ),
+
+                                      SizedBox(height: 5.h),
+
+                                      Row(
+                                        children: [
+                                          Text(
+                                            '4.5',
+                                            style:
+                                                AppStyle.styleRegular12(
+                                                  context,
+                                                ).copyWith(
+                                                  color: const Color(
+                                                    0xFF484C52,
+                                                  ),
+                                                ),
+                                          ),
+
+                                          // SizedBox(width: 5.w),
+                                          Icon(
+                                            Icons.star,
+                                            color: Colors.amber,
+                                            size: 14.sp,
+                                          ),
+
+                                          SizedBox(width: 4.w),
+                                          Text(
+                                            "(50  تقييم)",
+                                            style:
+                                                AppStyle.styleRegular12(
+                                                  context,
+                                                ).copyWith(
+                                                  color: const Color(
+                                                    0xFFF9B023,
+                                                  ),
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
+                                SizedBox(width: 10.w),
+
+                                Row(
+                                  children: [
+                                    InkWell(
+                                      onTap: () {},
+                                      child: Container(
+                                        width: 40.w,
+                                        height: 40.h,
+                                        padding: EdgeInsets.all(3.r),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: const Color(0xFFD1D1DB),
+                                            width: 1.w,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: SvgPicture.asset(
+                                            Assets.imagesWhatsapp,
+                                            width: 28.w,
+                                            height: 28.h,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    SizedBox(width: 15.w),
+
+                                    InkWell(
+                                      onTap: () {
+                                        GoRouter.of(context)
+                                            .push(AppRouter.chatScreen);
+                                      },
+                                      child: Container(
+                                        width: 40.w,
+                                        height: 40.h,
+                                        padding: EdgeInsets.all(3.r),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: const Color(0xFFD1D1DB),
+                                            width: 1.w,
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: SvgPicture.asset(
+                                            Assets.imagesChat,
+                                            width: 24.w,
+                                            height: 24.h,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    SizedBox(width: 10.w),
+                                  ],
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -365,75 +611,81 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                       SizedBox(height: 20.h),
 
-                      const CustomExpansionTile(
-                        title: "طريقة الاستعمال",
-                        content:
-                            "هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة لا يمكن تغييرها هذه حقيقة مثبتة",
-                      ),
-
-                      SizedBox(height: 20.h),
-
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "التقييمات والاراء",
-                            style: AppStyle.styleSemiBold20(context).copyWith(
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black,
+                      Container(
+                        padding: EdgeInsets.only(
+                          left: 10.w,
+                          right: 10.w,
+                          top: 10.h,
+                          bottom: 20.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "التقييم والاراء",
+                              style: AppStyle.styleSemiBold20(context).copyWith(
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black,
+                              ),
                             ),
-                          ),
-                          const RatingWidget(
-                            averageRating: 4.5,
-                            totalReviews: 85,
-                            ratings: [
-                              RatingData(stars: 5, count: 45),
-                              RatingData(stars: 4, count: 25),
-                              RatingData(stars: 3, count: 10),
-                              RatingData(stars: 2, count: 3),
-                              RatingData(stars: 1, count: 2),
-                            ],
-                          ),
 
-                          SizedBox(height: 10.h),
+                            SizedBox(height: 15.h),
+                            const RatingWidget(
+                              averageRating: 4.5,
+                              totalReviews: 85,
+                              ratings: [
+                                RatingData(stars: 5, count: 45),
+                                RatingData(stars: 4, count: 25),
+                                RatingData(stars: 3, count: 10),
+                                RatingData(stars: 2, count: 3),
+                                RatingData(stars: 1, count: 2),
+                              ],
+                            ),
 
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: SizedBox(
-                              height: screenWidth > 800 ? 200.h :  150.h,
-                              child: Row(
-                                children: List.generate(
-                                  6,
-                                  (index) => Padding(
-                                    padding: EdgeInsets.only(
-                                      left: 10.w,
-                                      right: 0.w,
-                                      bottom: 10.h,
-                                    ),
-                                    child: ReviewContainer(
-                                      userName: "نهال",
-                                      reviewText:
-                                          "منتج رائع يستحق الشراء هناك حقيقة مثبتة منذ زمن طويل",
-                                      reviewDate: DateTime.now(),
-                                      rating: 4,
+                            SizedBox(height: 10.h),
+
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                                height: screenWidth > 800 ? 200.h : 150.h,
+                                child: Row(
+                                  children: List.generate(
+                                    6,
+                                    (index) => Padding(
+                                      padding: EdgeInsets.only(
+                                        left: 10.w,
+                                        right: 0.w,
+                                        bottom: 10.h,
+                                      ),
+                                      child: ReviewContainer(
+                                        userName: "نهال",
+                                        reviewText:
+                                            "منتج رائع يستحق الشراء هناك حقيقة مثبتة منذ زمن طويل",
+                                        reviewDate: DateTime.now(),
+                                        rating: 4,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-                          CustomTextFormField(
-                            hintText: "اضف تعليقا",
-                            suffixIcon: Padding(
-                              padding: EdgeInsets.all(13.r),
-                              child: SvgPicture.asset(
-                                Assets.imagesSendRate,
-                                width: 20.w,
-                                height: 20.h,
+                            CustomTextFormField(
+                              hintText: "اضف تعليقا",
+                              suffixIcon: Padding(
+                                padding: EdgeInsets.all(13.r),
+                                child: SvgPicture.asset(
+                                  Assets.imagesSendRate,
+                                  width: 20.w,
+                                  height: 20.h,
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
 
                       SizedBox(height: 20.h),

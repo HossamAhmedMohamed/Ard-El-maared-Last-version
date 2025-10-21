@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
     List<CategoriesModel> categories = [
     CategoriesModel(
         onTap: () {
-        GoRouter.of(context).push(AppRouter.realEstateDetailsScreen);
+        GoRouter.of(context).push(AppRouter.realEstateScreen);
       },
       title: "عقارات", image: Assets.imagesRealEstates),
     CategoriesModel(
