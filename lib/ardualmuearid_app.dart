@@ -10,9 +10,25 @@ class ArdualmuearidApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
+      builder: (context, child) {
+        return MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.noScaling),
+          child: child!,
+        );
+      },
       designSize: const Size(390, 844),
       minTextAdapt: true,
       child: MaterialApp.router(
+        builder: (context, child) {
+          return MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.noScaling),
+            child: child!,
+          );
+        },
         routerConfig: RouterGenerator.mainRouting,
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [
