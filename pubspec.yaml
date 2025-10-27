@@ -97,6 +97,7 @@ dependencies:
   flutter_switch: ^0.3.2
   syncfusion_flutter_charts: ^31.1.23
   syncfusion_flutter_calendar: ^31.1.23
+  pretty_dio_logger: ^1.4.0
   iconsax:
   flutter_localizations:
         sdk: flutter

@@ -1,25 +1,31 @@
+import 'package:ardualmuearid/core/api/end_points.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'api_consumer.dart';
-
 
 class DioConsumer extends ApiConsumer {
   final Dio dio;
 
   DioConsumer({required this.dio}) {
     dio.options
-      // ..baseUrl = EndPoints.baseUrl
+      ..baseUrl = EndPoints.baseUrl
       ..connectTimeout = const Duration(seconds: 60)
       ..receiveTimeout = const Duration(seconds: 60)
       ..sendTimeout = const Duration(seconds: 60);
     // dio.interceptors.add(ApiInterceptors());
-    dio.interceptors.add(LogInterceptor(
-      request: true,
-      requestHeader: true,
-      requestBody: true,
-      responseHeader: true,
-      responseBody: true,
-      error: true,
-    ));
+    dio.interceptors.add(
+      PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        error: true,
+        compact: true,
+        maxWidth: 90,
+        enabled: kDebugMode,
+      ),
+    );
   }
 
   @override

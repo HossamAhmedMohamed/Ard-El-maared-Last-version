@@ -3,6 +3,7 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/login_form_user.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/privacy_policy.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/social_selection.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
@@ -10,14 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
-
-class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -143,83 +139,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20.w,
                                     ),
-                                    child: Form(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          // Email Field
-                                          const BuildFormLabeled(
-                                            label: "البريد الالكتروني",
-                                            hintText: "ادخل البريد الالكتروني",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          // Phone Field
-
-                                          // Password Field
-                                          const BuildPasswordLabeled(),
-
-                                          SizedBox(height: 10.h),
-
-                                          GestureDetector(
-                                            onTap: () {
-                                              GoRouter.of(
-                                                context,
-                                              ).push(AppRouter.forgetPassword);
-                                            },
-                                            child: Text(
-                                              "نسيت كلمة المرور؟",
-                                              style:
-                                                  AppStyle.styleRegular14(
-                                                    context,
-                                                  ).copyWith(
-                                                    color: const Color(
-                                                      0xFF6C6C89,
-                                                    ),
-                                                  ),
-                                            ),
-                                          ),
-
-                                          // const Spacer(),
-                                          SizedBox(height: 25.h),
-                                          // Register Button
-                                          CustomElevatedButton(
-                                            verticalPadding: 12.h,
-                                            child: Text(
-                                              "تسجيل الدخول",
-                                              style:
-                                                  AppStyle.styleSemiBold20(
-                                                    context,
-                                                  ).copyWith(
-                                                    color: AppColors.white,
-                                                  ),
-                                            ),
-                                            onPressed: () {
-                                              GoRouter.of(context).push(
-                                                AppRouter
-                                                    .selectingFromBottomNavBar,
-                                              );
-                                            },
-                                          ),
-
-                                          SizedBox(height: 4.h),
-
-                                          const Center(
-                                            child: TermsAndPrivacyText(
-                                              text:
-                                                  'بالضغط على تسجيل الدخول فإنت توافق على ',
-                                            ),
-                                          ),
-
-                                          SizedBox(height: 50.h),
-
-                                          const SocialLoginSection(),
-
-                                          SizedBox(height: 20.h),
-                                        ],
-                                      ),
-                                    ),
+                                    child: const LoginFormUser(),
                                   ),
                                 ],
                               ),
@@ -244,3 +164,4 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+

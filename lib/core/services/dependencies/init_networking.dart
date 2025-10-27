@@ -1,10 +1,12 @@
- 
-
 import 'package:ardualmuearid/core/api/api_consumer.dart';
 import 'package:ardualmuearid/core/api/dio_consumer.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/data_source/login_and_register_remote_data_source.dart';
 
 Future<void> initNetworking() async {
   sl.registerSingleton<ApiConsumer>(DioConsumer(dio: sl()));
- 
+
+  sl.registerLazySingleton<LoginAndRegisterRemoteDataSource>(
+    () => LoginAndRegisterRemoteDataSource(apiConsumer: sl()),
+  );
 }

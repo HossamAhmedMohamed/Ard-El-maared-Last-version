@@ -1,29 +1,16 @@
-import 'dart:developer';
-import 'package:ardualmuearid/config/widgets/build_form_labeled.dart';
-import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
-import 'package:ardualmuearid/config/widgets/phone_form_field.dart';
+ 
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/privacy_policy.dart';
-import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/social_selection.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/register_form_user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../../../../routing/app_router.dart';
 
-class BuyerRegisterScreen extends StatefulWidget {
+class BuyerRegisterScreen extends StatelessWidget {
   const BuyerRegisterScreen({super.key});
 
-  @override
-  State<BuyerRegisterScreen> createState() => _BuyerRegisterScreenState();
-}
-
-class _BuyerRegisterScreenState extends State<BuyerRegisterScreen> {
-  final phoneController = TextEditingController();
-
-  bool isHidden = true;
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
@@ -148,75 +135,8 @@ class _BuyerRegisterScreenState extends State<BuyerRegisterScreen> {
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20.w,
                                     ),
-                                    child: Form(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          // Username Field
-                                          const BuildFormLabeled(
-                                            label: "اسم المستخدم",
-                                            hintText: "ادخل اسم المستخدم",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          // Email Field
-                                          const BuildFormLabeled(
-                                            label: "البريد الالكتروني",
-                                            hintText: "ادخل البريد الالكتروني",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          // Phone Field
-                                          PhoneFormField(
-                                            phoneController: phoneController,
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          // Password Field
-                                          const BuildPasswordLabeled(),
-
-                                          // const Spacer(),
-                                          SizedBox(height: 15.h),
-                                          // Register Button
-                                          CustomElevatedButton(
-                                            verticalPadding: 12.h,
-                                            child: Text(
-                                              "تسجيل مستخدم جديد",
-                                              style:
-                                                  AppStyle.styleSemiBold20(
-                                                    context,
-                                                  ).copyWith(
-                                                    color: AppColors.white,
-                                                  ),
-                                            ),
-                                            onPressed: () {
-                                              GoRouter.of(context).push(
-                                                AppRouter
-                                                    .selectingFromBottomNavBar,
-                                              );
-                                              log(
-                                                "phoneController.text ${phoneController.text}",
-                                              );
-                                            },
-                                          ),
-
-                                          SizedBox(height: 4.h),
-
-                                          const Center(
-                                            child: TermsAndPrivacyText(
-                                              text:
-                                                  'بالضغط على تسجيل مستخدم جديد، فإنت توافق على ',
-                                            ),
-                                          ),
-
-                                          SizedBox(height: 50.h),
-
-                                          const SocialLoginSection(),
-
-                                          SizedBox(height: 20.h),
-                                        ],
-                                      ),
+                                    child: const RegisterFormUser(
+                                     
                                     ),
                                   ),
                                 ],
@@ -242,3 +162,4 @@ class _BuyerRegisterScreenState extends State<BuyerRegisterScreen> {
     );
   }
 }
+
