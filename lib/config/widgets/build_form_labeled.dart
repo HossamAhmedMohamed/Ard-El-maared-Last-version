@@ -12,7 +12,7 @@ class BuildFormLabeled extends StatelessWidget {
     this.suffixIcon,
     this.controller,
     this.isShownIcon,
-    this.style,
+    this.style, this.validator,
   });
   final TextStyle? style;
   final String label;
@@ -20,6 +20,7 @@ class BuildFormLabeled extends StatelessWidget {
   final Widget? suffixIcon;
   final TextEditingController? controller;
   final bool? isShownIcon;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +59,7 @@ class BuildFormLabeled extends StatelessWidget {
           obscureText: false,
           hintText: hintText,
           style: style,
+          validator: validator ,
         ),
       ],
     );
@@ -65,12 +67,13 @@ class BuildFormLabeled extends StatelessWidget {
 }
 
 class BuildPasswordLabeled extends StatefulWidget {
-  const BuildPasswordLabeled({super.key, this.controller, this.style, this.hintstyle, this.text, this.hintText});
+  const BuildPasswordLabeled({super.key, this.controller, this.style, this.hintstyle, this.text, this.hintText, this.validator});
   final TextEditingController? controller;
   final TextStyle? style;
   final TextStyle? hintstyle;
   final String? text;
   final String? hintText;
+  final String? Function(String?)? validator;
   @override
   State<BuildPasswordLabeled> createState() => _BuildPasswordLabeledState();
 }
@@ -121,6 +124,7 @@ class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
               color: AppColors.grayA6,
             ),
           ),
+          validator: widget.validator,
         ),
       ],
     );

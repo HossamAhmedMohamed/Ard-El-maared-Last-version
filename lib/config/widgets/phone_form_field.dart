@@ -7,7 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class PhoneFormField extends StatefulWidget {
   final TextEditingController phoneController;
   final String? text;
-  const PhoneFormField({super.key, required this.phoneController, this.text});
+  final String? Function(String?)? validator;
+  const PhoneFormField({super.key, required this.phoneController, this.text, this.validator});
 
   @override
   State<PhoneFormField> createState() => _PhoneFormFieldState();
@@ -81,6 +82,7 @@ class _PhoneFormFieldState extends State<PhoneFormField> {
         ),
         SizedBox(height: 8.h),
         CustomTextFormField(
+          validator: widget.validator ,
           controller: controller,
           keyboardType: TextInputType.phone,
 

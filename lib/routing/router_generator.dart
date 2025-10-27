@@ -1,6 +1,7 @@
 import 'package:ardualmuearid/config/widgets/merchant_selecting_from_bottom_navbar.dart';
 import 'package:ardualmuearid/config/widgets/promoter_selecting_from_bottom_nav_bar.dart';
 import 'package:ardualmuearid/config/widgets/selecting_from_bottom_navbar.dart';
+import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_first.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/delivery_register_second.dart';
 import 'package:ardualmuearid/features/delivery_company_features/auth_delivery/presentation/screens/pending_register_screen.dart';
@@ -36,6 +37,9 @@ import 'package:ardualmuearid/features/user_features/auth/features/forget_passwo
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/reset_password_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/success_reset_password_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/verify_code_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/repository/login_and_register_repo.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/login_cubit/login_cubit.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/register_cubit/register_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
@@ -56,11 +60,12 @@ import 'package:ardualmuearid/features/user_features/profile/presentation/screen
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.successResetPassword,
+    initialLocation: AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -80,13 +85,21 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.buyerRegister,
         name: AppRouter.buyerRegister,
-        builder: (context, state) => const BuyerRegisterScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => RegisterCubit(sl<LoginAndRegisterRepo>()),
+          child: const BuyerRegisterScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.login,
         name: AppRouter.login,
-        builder: (context, state) => const LoginScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => LoginCubit(
+            sl<LoginAndRegisterRepo>(),
+          ),
+          child: const LoginScreen(),
+        ),
       ),
       GoRoute(
         path: AppRouter.forgetPassword,
