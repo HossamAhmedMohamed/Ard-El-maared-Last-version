@@ -32,6 +32,10 @@ import 'package:ardualmuearid/features/user_features/auctions/presentation/scree
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/forget_password_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/reset_password_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/success_reset_password_screen.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/verify_code_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
@@ -56,7 +60,7 @@ import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
-    initialLocation: AppRouter.onBoading,
+    initialLocation: AppRouter.successResetPassword,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -83,6 +87,29 @@ class RouterGenerator {
         path: AppRouter.login,
         name: AppRouter.login,
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRouter.forgetPassword,
+        name: AppRouter.forgetPassword,
+        builder: (context, state) => const ForgtePasswordScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.verifyCode,
+        name: AppRouter.verifyCode,
+        builder: (context, state) => const VerifyCodeScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.resetPassword,
+        name: AppRouter.resetPassword,
+        builder: (context, state) => const ResetPasswordScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.successResetPassword,
+        name: AppRouter.successResetPassword,
+        builder: (context, state) => const SuccessResetPasswordScreen(),
       ),
 
       GoRoute(
@@ -292,19 +319,17 @@ class RouterGenerator {
         builder: (context, state) => const PromoterProductDetails(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.productForPromotingScreen,
         name: AppRouter.productForPromotingScreen,
         builder: (context, state) => const ProductForPromotingScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.createCodeForPromoting,
         name: AppRouter.createCodeForPromoting,
         builder: (context, state) => const CreateCodeForPromotingScreen(),
       ),
-
 
       GoRoute(
         path: AppRouter.promoterPlatformDetailsScreen,
@@ -318,26 +343,23 @@ class RouterGenerator {
         builder: (context, state) => const PlatformForPromotingSharing(),
       ),
 
-
       GoRoute(
         path: AppRouter.deliveryOnBoarding,
         name: AppRouter.deliveryOnBoarding,
         builder: (context, state) => const DeliveryOnBoarding(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.deliveryRegisterFirstPage,
         name: AppRouter.deliveryRegisterFirstPage,
         builder: (context, state) => const DeliveryRegisterFirstPage(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.deliveryRegisterSecondPage,
         name: AppRouter.deliveryRegisterSecondPage,
         builder: (context, state) => const DeliveryRegisterSecondPage(),
       ),
-
 
       GoRoute(
         path: AppRouter.deliveryPendingRegister,
@@ -345,59 +367,55 @@ class RouterGenerator {
         builder: (context, state) => const PendingDeliveryRegisterScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.homeDeliveryScreen,
         name: AppRouter.homeDeliveryScreen,
         builder: (context, state) => const HomeDeliveryScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.allOrdersDeliveryScreen,
         name: AppRouter.allOrdersDeliveryScreen,
         builder: (context, state) => const AllOrdersDeliveryScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.allOrderTrackingDeliveryScreen,
         name: AppRouter.allOrderTrackingDeliveryScreen,
         builder: (context, state) => const AllOrderTrackingScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.realEstateScreen,
         name: AppRouter.realEstateScreen,
         builder: (context, state) => const RealEstateCategoryScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.realEstateDetailsScreen,
         name: AppRouter.realEstateDetailsScreen,
         builder: (context, state) => const RealStateDetailsScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.realEstateFilterScreen,
         name: AppRouter.realEstateFilterScreen,
         builder: (context, state) => const RealStateFilterScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.addAdvertisementFirstPage,
         name: AppRouter.addAdvertisementFirstPage,
         builder: (context, state) => const AddAdvertisementFirstScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.addAdvertisementSecondPage,
         name: AppRouter.addAdvertisementSecondPage,
         builder: (context, state) => const AddAdvertisementSecondScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.addAdvertisementThirdPage,
         name: AppRouter.addAdvertisementThirdPage,
         builder: (context, state) => const AddAdvertisementThirdScreen(),
