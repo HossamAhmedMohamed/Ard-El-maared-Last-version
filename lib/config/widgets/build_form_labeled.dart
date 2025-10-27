@@ -12,8 +12,7 @@ class BuildFormLabeled extends StatelessWidget {
     this.suffixIcon,
     this.controller,
     this.isShownIcon,
-    this.style
-
+    this.style,
   });
   final TextStyle? style;
   final String label;
@@ -31,22 +30,26 @@ class BuildFormLabeled extends StatelessWidget {
           children: [
             Text(
               label,
-              style: style ?? AppStyle.styleRegular14(context).copyWith(
-                fontWeight: FontWeight.w500,
-                fontFamily: "IBM Plex Sans Arabic",
-                color: AppColors.black,
-              ),
+              style:
+                  style ??
+                  AppStyle.styleRegular14(context).copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontFamily: "IBM Plex Sans Arabic",
+                    color: AppColors.black,
+                  ),
             ),
             (isShownIcon ?? true) ? SizedBox(width: 5.w) : const SizedBox(),
-            
-              (isShownIcon ?? true) ? Text(
-              "*",
-              style: AppStyle.styleRegular14(context).copyWith(
-                fontWeight: FontWeight.w500,
-                fontFamily: "IBM Plex Sans Arabic",
-                color: AppColors.primaryColor,
-              ),
-            ) : const SizedBox(),
+
+            (isShownIcon ?? true)
+                ? Text(
+                    "*",
+                    style: AppStyle.styleRegular14(context).copyWith(
+                      fontWeight: FontWeight.w500,
+                      fontFamily: "IBM Plex Sans Arabic",
+                      color: AppColors.primaryColor,
+                    ),
+                  )
+                : const SizedBox(),
           ],
         ),
         SizedBox(height: 8.h),
@@ -62,8 +65,12 @@ class BuildFormLabeled extends StatelessWidget {
 }
 
 class BuildPasswordLabeled extends StatefulWidget {
-  const BuildPasswordLabeled({super.key});
-
+  const BuildPasswordLabeled({super.key, this.controller, this.style, this.hintstyle, this.text, this.hintText});
+  final TextEditingController? controller;
+  final TextStyle? style;
+  final TextStyle? hintstyle;
+  final String? text;
+  final String? hintText;
   @override
   State<BuildPasswordLabeled> createState() => _BuildPasswordLabeledState();
 }
@@ -78,8 +85,8 @@ class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
         Row(
           children: [
             Text(
-              "كلمة المرور",
-              style: AppStyle.styleRegular14(context).copyWith(
+              widget.text ?? "كلمة المرور",
+              style: widget.style ?? AppStyle.styleRegular14(context).copyWith(
                 fontWeight: FontWeight.w500,
                 fontFamily: "IBM Plex Sans Arabic",
                 color: AppColors.black,
@@ -98,8 +105,10 @@ class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
         ),
         SizedBox(height: 8.h),
         CustomTextFormField(
+          style: widget.style,
+          controller: widget.controller,
           maxLines: 1,
-          hintText: "ادخل كلمة المرور",
+          hintText: widget.hintText ?? "ادخل كلمة المرور",
           obscureText: isHidden,
           suffixIcon: GestureDetector(
             onTap: () {
@@ -113,7 +122,6 @@ class _BuildPasswordLabeledState extends State<BuildPasswordLabeled> {
             ),
           ),
         ),
-        SizedBox(height: 16.h),
       ],
     );
   }

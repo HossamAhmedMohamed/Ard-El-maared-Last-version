@@ -1,5 +1,4 @@
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
-import 'package:ardualmuearid/config/widgets/custom_expansion_tile.dart';
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/config/widgets/custom_text_form_field.dart';
 import 'package:ardualmuearid/config/widgets/rating_data.dart';

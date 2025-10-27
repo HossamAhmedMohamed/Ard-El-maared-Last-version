@@ -7,6 +7,10 @@ class AppRouter {
   static const String selectingRole = '/selectingRole';
   static const String login = '/login';
   static const String buyerRegister = '/register';
+  static const String forgetPassword = '/forgetPassword';
+  static const String resetPassword = '/resetPassword';
+  static const String verifyCode = '/verifyCode';
+  static const String successResetPassword = '/successResetPassword';
   static const String merchantOnBoarding = '/merchantOnBoarding';
   static const String merchantRegisterFirstPage = '/merchantRegisterFirstPage';
   static const String merchantRegisterSecondPage =

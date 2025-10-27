@@ -160,8 +160,29 @@ class _LoginScreenState extends State<LoginScreen> {
                                           // Password Field
                                           const BuildPasswordLabeled(),
 
+                                          SizedBox(height: 10.h),
+
+                                          GestureDetector(
+                                            onTap: () {
+                                              GoRouter.of(
+                                                context,
+                                              ).push(AppRouter.forgetPassword);
+                                            },
+                                            child: Text(
+                                              "نسيت كلمة المرور؟",
+                                              style:
+                                                  AppStyle.styleRegular14(
+                                                    context,
+                                                  ).copyWith(
+                                                    color: const Color(
+                                                      0xFF6C6C89,
+                                                    ),
+                                                  ),
+                                            ),
+                                          ),
+
                                           // const Spacer(),
-                                          SizedBox(height: 15.h),
+                                          SizedBox(height: 25.h),
                                           // Register Button
                                           CustomElevatedButton(
                                             verticalPadding: 12.h,
