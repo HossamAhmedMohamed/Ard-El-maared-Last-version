@@ -62,6 +62,7 @@ import 'package:ardualmuearid/features/user_features/platforms/presentation/scre
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platform_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/edit_personal_information_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/privacy_policy_screen.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -138,6 +139,12 @@ class RouterGenerator {
         path: AppRouter.successResetPassword,
         name: AppRouter.successResetPassword,
         builder: (context, state) => const SuccessResetPasswordScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.privacyPolicyScreen,
+        name: AppRouter.privacyPolicyScreen,
+        builder: (context, state) => const PrivacyPolicyScreen(),
       ),
 
       GoRoute(
