@@ -52,7 +52,7 @@ class SliverGridViewBuilding extends StatelessWidget {
             // isLoadingMore
             //     ? (0.23.w / 0.45.h).clamp(0.5, 1)
             //     :
-            (0.23.w / 0.36.h).clamp(0.5, 1),
+            (0.22.w / 0.36.h).clamp(0.5, 1),
         crossAxisSpacing: 15.w,
         mainAxisSpacing: 10.h,
       ),

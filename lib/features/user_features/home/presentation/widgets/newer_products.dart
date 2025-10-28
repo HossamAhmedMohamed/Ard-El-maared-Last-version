@@ -41,7 +41,7 @@ class NewerProducts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double childAspectRatio = (0.23.w / 0.36.h).clamp(0.5, 1);
+    double childAspectRatio = (0.22.w / 0.36.h).clamp(0.5, 1);
     double itemWidth = screenWidth > 800
         ? (screenWidth / 3) - 30.w
         : (screenWidth / 2) - 30.w;

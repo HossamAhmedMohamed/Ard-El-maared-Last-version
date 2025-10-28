@@ -39,4 +39,15 @@ class LoginAndRegisterRemoteDataSource {
         }
     );
   }
+
+  Future<Response> signInWithGoogle(
+      {required String idToken,}
+      ) async{
+    return await apiConsumer.post(
+        EndPoints.googleSignIn,
+        data: {
+          'idToken': idToken,
+        }
+    );
+  }
 }

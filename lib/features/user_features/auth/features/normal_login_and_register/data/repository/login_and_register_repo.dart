@@ -44,4 +44,17 @@ class LoginAndRegisterRepo {
       return Left(ApiErrorHandler.handle(e));
     }
   }
+
+  Future<Either<ApiErrorModel, LoginResponseModel>> signInWithGoogle(
+    final String idToken,
+  ) async {
+    try {
+      final response = await remoteDataSource.signInWithGoogle(
+        idToken: idToken,
+      );
+      return Right(LoginResponseModel.fromJson(response.data));
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
 }

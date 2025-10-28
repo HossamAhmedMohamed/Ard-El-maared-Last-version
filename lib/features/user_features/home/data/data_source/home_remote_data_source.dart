@@ -1,0 +1,17 @@
+import 'package:ardualmuearid/core/api/api_consumer.dart';
+import 'package:ardualmuearid/core/api/end_points.dart';
+import 'package:dio/dio.dart';
+
+
+class HomeRemoteDataSource {
+  final ApiConsumer apiConsumer;
+  HomeRemoteDataSource({required this.apiConsumer});
+
+  Future<Response> getAllCategories({required String token}) async {
+    final response = await apiConsumer.get(
+      EndPoints.homeCategories,
+      headers: {"Authorization": "Bearer $token"},
+    );
+    return response;
+  }
+}
