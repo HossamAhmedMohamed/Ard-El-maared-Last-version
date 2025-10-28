@@ -2,14 +2,32 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/verify_code_cubit/verify_code_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/widgets/verify_code_timer_widget.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
 
-class VerifyCodeScreen extends StatelessWidget {
+class VerifyCodeScreen extends StatefulWidget {
   const VerifyCodeScreen({super.key});
+
+  @override
+  State<VerifyCodeScreen> createState() => _VerifyCodeScreenState();
+}
+
+class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController pinController = TextEditingController();
+
+  @override
+  void dispose() {
+    pinController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +99,7 @@ class VerifyCodeScreen extends StatelessWidget {
 
           SliverToBoxAdapter(
             child: Form(
+              key: _formKey,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w),
                 child: Column(
@@ -89,10 +108,12 @@ class VerifyCodeScreen extends StatelessWidget {
                     Directionality(
                       textDirection: TextDirection.ltr,
                       child: Pinput(
-                      mainAxisAlignment: screenWidth >= 600 ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween,
-                        // controller: pinController,
+                        mainAxisAlignment: screenWidth >= 600
+                            ? MainAxisAlignment.center
+                            : MainAxisAlignment.spaceBetween,
+                        controller: pinController,
                         length: 4,
-                     
+
                         defaultPinTheme: PinTheme(
                           margin: screenWidth >= 600
                               ? EdgeInsets.symmetric(horizontal: 10.w)
@@ -114,7 +135,7 @@ class VerifyCodeScreen extends StatelessWidget {
                           ),
                         ),
                         focusedPinTheme: PinTheme(
-                            margin: screenWidth >= 600
+                          margin: screenWidth >= 600
                               ? EdgeInsets.symmetric(horizontal: 10.w)
                               : EdgeInsets.zero,
                           width: 79.w,
@@ -134,7 +155,7 @@ class VerifyCodeScreen extends StatelessWidget {
                           ),
                         ),
                         submittedPinTheme: PinTheme(
-                            margin: screenWidth >= 600
+                          margin: screenWidth >= 600
                               ? EdgeInsets.symmetric(horizontal: 10.w)
                               : EdgeInsets.zero,
                           width: 79.w,
@@ -154,23 +175,71 @@ class VerifyCodeScreen extends StatelessWidget {
                           ),
                         ),
                         onCompleted: (pin) {},
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'يرجى إدخال الكود';
+                          }
+                          return null;
+                        },
                       ),
                     ),
                     SizedBox(height: 30.h),
 
-                    CustomElevatedButtonWithoutGradient(
-                      backgroundColor: AppColors.accentBlue,
-                      verticalPadding: 13.h,
-                      elevation: 0,
-                      child: Text(
-                        "التحقق من الكود",
-                        style: AppStyle.styleBold16(context).copyWith(
-                          color: Colors.white,
-                          fontFamily: "Almarai",
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      onPressed: () {},
+                    BlocConsumer<VerifyCodeCubit, VerifyCodeState>(
+                      listener: (context, state) {
+                        if (state is VerifyCodeSuccess) {
+                          Fluttertoast.showToast(
+                            msg: state.message,
+                            gravity: ToastGravity.TOP,
+                            backgroundColor: Colors.green,
+                            textColor: Colors.white,
+                          );
+                          GoRouter.of(context).push(AppRouter.resetPassword);
+                        }
+
+                        if (state is VerifyCodeFailure) {
+                          Fluttertoast.showToast(
+                            msg: state.error.message,
+                            gravity: ToastGravity.TOP,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        return CustomElevatedButtonWithoutGradient(
+                          backgroundColor: AppColors.accentBlue,
+                          verticalPadding: 13.h,
+                          elevation: 0,
+                          onPressed:
+                           state is VerifyCodeLoading
+                              ? () {}
+                              : () {
+                                  if (!_formKey.currentState!.validate()) {
+                                    return;
+                                  }
+                                  context.read<VerifyCodeCubit>().verifyCode(
+                                    code: pinController.text,
+                                  );
+                                },
+                          child: state is VerifyCodeLoading
+                              ? SizedBox(
+                                  width: 20.w,
+                                  height: 20.h,
+                                  child: const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Text(
+                                  "التحقق من الكود",
+                                  style: AppStyle.styleBold16(context).copyWith(
+                                    color: Colors.white,
+                                    fontFamily: "Almarai",
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                        );
+                      },
                     ),
 
                     SizedBox(height: 20.h),

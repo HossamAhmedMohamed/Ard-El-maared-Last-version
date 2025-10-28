@@ -3,12 +3,30 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/forget_pass_cubit/forget_password_cubit.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 
-class ForgtePasswordScreen extends StatelessWidget {
+class ForgtePasswordScreen extends StatefulWidget {
   const ForgtePasswordScreen({super.key});
+
+  @override
+  State<ForgtePasswordScreen> createState() => _ForgtePasswordScreenState();
+}
+
+class _ForgtePasswordScreenState extends State<ForgtePasswordScreen> {
+  final TextEditingController emailController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,12 +97,14 @@ class ForgtePasswordScreen extends StatelessWidget {
 
           SliverToBoxAdapter(
             child: Form(
+              key: _formKey,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     BuildFormLabeled(
+                      controller: emailController,
                       label: "البريد الالكتروني",
                       hintText: "ادخل البريد الالكتروني",
                       style: AppStyle.styleRegular14(context).copyWith(
@@ -92,22 +112,76 @@ class ForgtePasswordScreen extends StatelessWidget {
                         fontFamily: "Almarai",
                         fontWeight: FontWeight.w400,
                       ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'يرجى إدخال البريد الإلكتروني';
+                        }
+                        // Simple email validation
+                        if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                          return 'يرجى إدخال بريد إلكتروني صالح';
+                        }
+                        return null;
+                      },
                     ),
                     SizedBox(height: 30.h),
 
-                    CustomElevatedButtonWithoutGradient(
-                      backgroundColor: AppColors.accentBlue,
-                      verticalPadding: 13.h,
-                      elevation: 0,
-                      child: Text(
-                        "إعادة تعيين كلمة المرور",
-                        style: AppStyle.styleBold16(context).copyWith(
-                          color: Colors.white,
-                          fontFamily: "Almarai",
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      onPressed: () {},
+                    BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
+                      listener: (context, state) {
+                        if (state is ForgetPasswordFailure) {
+                          Fluttertoast.showToast(
+                            msg: state.error.message,
+                            gravity: ToastGravity.TOP,
+                            backgroundColor: Colors.red,
+                            textColor: Colors.white,
+                          );
+                        }
+
+                        if (state is ForgetPasswordSuccess) {
+                          Fluttertoast.showToast(
+                            msg: state.message,
+                            gravity: ToastGravity.TOP,
+                            backgroundColor: Colors.green,
+                            textColor: Colors.white,
+                          );
+
+                          GoRouter.of(context).push(AppRouter.verifyCode);
+                        }
+                      },
+                      builder: (context, state) {
+                        return CustomElevatedButtonWithoutGradient(
+                          backgroundColor: AppColors.accentBlue,
+                          verticalPadding: 13.h,
+                          elevation: 0,
+                          onPressed: state is ForgetPasswordLoading
+                              ? () {}
+                              : () {
+                                  if (!_formKey.currentState!.validate()) {
+                                    return;
+                                  }
+                                  context
+                                      .read<ForgetPasswordCubit>()
+                                      .sendForgetPasswordEmail(
+                                        email: emailController.text,
+                                      );
+                                },
+                          child: state is ForgetPasswordLoading
+                              ? SizedBox(
+                                  width: 20.w,
+                                  height: 20.h,
+                                  child: const CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Text(
+                                  "إعادة تعيين كلمة المرور",
+                                  style: AppStyle.styleBold16(context).copyWith(
+                                    color: Colors.white,
+                                    fontFamily: "Almarai",
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                        );
+                      },
                     ),
                   ],
                 ),
