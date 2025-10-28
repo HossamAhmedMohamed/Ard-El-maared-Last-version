@@ -35,7 +35,7 @@ Future<void> main() async {
 bool isLoggedInUser = false;
 
 checkIfUserIsLoggedIn() async {
-  final token = await sl<SecureCacheHelper>().getData(key: 'token');
+  final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
   if (token != null && token.isNotEmpty) {
     isLoggedInUser = true;
   } else {

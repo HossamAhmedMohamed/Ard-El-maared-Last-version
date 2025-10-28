@@ -1,6 +1,7 @@
 import 'package:ardualmuearid/core/api/api_consumer.dart';
 import 'package:ardualmuearid/core/api/dio_consumer.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/data_source/forget_password_user_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/data_source/login_and_register_remote_data_source.dart';
 
 Future<void> initNetworking() async {
@@ -8,5 +9,9 @@ Future<void> initNetworking() async {
 
   sl.registerLazySingleton<LoginAndRegisterRemoteDataSource>(
     () => LoginAndRegisterRemoteDataSource(apiConsumer: sl()),
+  );
+
+  sl.registerLazySingleton<ForgetPasswordUserRemoteDataSource>(
+    () => ForgetPasswordUserRemoteDataSource(apiConsumer: sl()),
   );
 }

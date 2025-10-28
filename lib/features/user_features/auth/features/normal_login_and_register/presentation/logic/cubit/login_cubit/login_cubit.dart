@@ -16,10 +16,17 @@ class LoginCubit extends Cubit<LoginState> {
     final result = await loginAndRegisterRepo.login(email, password);
     if (isClosed) return;
     result.fold((error) => emit(LoginFailure(error: error)), (data) async {
-      await sl<SecureCacheHelper>().saveData(
-        key: "accessToken",
-        value: data.accessToken,
-      );
+      Future.wait([
+        sl<SecureCacheHelper>().saveData(
+          key: "accessToken",
+          value: data.accessToken,
+        ),
+        sl<SecureCacheHelper>().saveData(key: "role", value: data.role),
+        sl<SecureCacheHelper>().saveData(
+          key: "accountType",
+          value: data.accountType,
+        ),
+      ]);
       emit(LoginSuccess(data: data));
     });
   }

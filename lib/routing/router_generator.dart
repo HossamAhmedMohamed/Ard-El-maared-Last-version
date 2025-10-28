@@ -33,6 +33,10 @@ import 'package:ardualmuearid/features/user_features/auctions/presentation/scree
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/repository/forget_password_user_repo.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/forget_pass_cubit/forget_password_cubit.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/reset_pass_cubit/reset_password_cubit.dart';
+import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/verify_code_cubit/verify_code_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/forget_password_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/reset_password_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/screens/success_reset_password_screen.dart';
@@ -95,28 +99,39 @@ class RouterGenerator {
         path: AppRouter.login,
         name: AppRouter.login,
         builder: (context, state) => BlocProvider(
-          create: (context) => LoginCubit(
-            sl<LoginAndRegisterRepo>(),
-          ),
+          create: (context) => LoginCubit(sl<LoginAndRegisterRepo>()),
           child: const LoginScreen(),
         ),
       ),
       GoRoute(
         path: AppRouter.forgetPassword,
         name: AppRouter.forgetPassword,
-        builder: (context, state) => const ForgtePasswordScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              ForgetPasswordCubit(sl<ForgetPasswordUserRepository>()),
+          child: const ForgtePasswordScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.verifyCode,
         name: AppRouter.verifyCode,
-        builder: (context, state) => const VerifyCodeScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              VerifyCodeCubit(sl<ForgetPasswordUserRepository>()),
+          child: const VerifyCodeScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.resetPassword,
         name: AppRouter.resetPassword,
-        builder: (context, state) => const ResetPasswordScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => ResetPasswordCubit(
+              sl<ForgetPasswordUserRepository>()
+          ),
+          child: const ResetPasswordScreen(),
+        ),
       ),
 
       GoRoute(
