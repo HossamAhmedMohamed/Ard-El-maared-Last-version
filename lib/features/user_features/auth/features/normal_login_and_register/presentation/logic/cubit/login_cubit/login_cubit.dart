@@ -21,10 +21,10 @@ class LoginCubit extends Cubit<LoginState> {
           key: "accessToken",
           value: data.accessToken,
         ),
-        sl<SecureCacheHelper>().saveData(key: "role", value: data.role),
+        sl<SecureCacheHelper>().saveData(key: "role", value: data.role!),
         sl<SecureCacheHelper>().saveData(
           key: "accountType",
-          value: data.accountType,
+          value: data.accountType!,
         ),
       ]);
       emit(LoginSuccess(data: data));

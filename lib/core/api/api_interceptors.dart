@@ -1,26 +1,38 @@
-// import 'package:dio/dio.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
+import 'package:ardualmuearid/routing/router_generator.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:go_router/go_router.dart';
 
+class ApiInterceptors extends Interceptor {
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    // ... نفس منطق إضافة التوكن
+    super.onRequest(options, handler);
+  }
 
-// class ApiInterceptors extends Interceptor {
-//   @override
-//   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-//     // options.headers[ApiKeys.token] = CacheHelper().getData(key: ApiKeys.token) != null
-//     //     ? 'FOODAPI ${CacheHelper().getData(key: ApiKeys.token)}'
-//     //     : null;
-//     super.onRequest(options, handler);
-//   }
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.response?.statusCode == 401) {
+      Fluttertoast.showToast(
+        msg: "يجب عليك تسجيل الدخول أولاً للمتابعة",
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+        fontSize: 16.0,
+      );
 
-//   @override
+      final context = navigatorKey.currentContext;
 
+      if (context != null) {
+        context.go(AppRouter.login);
+      }
 
-//   void onResponse(Response response, ResponseInterceptorHandler handler) {
-//     // TODO: implement onResponse
-//     super.onResponse(response, handler);
-//   }
+      return super.onError(err, handler);
+    }
 
-//   @override
-//   void onError(DioException err, ErrorInterceptorHandler handler) {
-//     // TODO: implement onError
-//     super.onError(err, handler);
-//   }
-// }
+    super.onError(err, handler);
+  }
+}

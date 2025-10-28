@@ -143,7 +143,7 @@ class OnBoardingScreen extends StatelessWidget {
 
                           GestureDetector(
                             onTap: () {
-                              
+                              GoRouter.of(context).push(AppRouter.selectingFromBottomNavBar);
                             },
                             child: Center(
                               child: Text("الدخول كزائر", style: AppStyle.styleBold20(context).copyWith(

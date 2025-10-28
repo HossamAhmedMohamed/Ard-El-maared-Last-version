@@ -1,3 +1,4 @@
+import 'package:ardualmuearid/core/api/api_interceptors.dart';
 import 'package:ardualmuearid/core/api/end_points.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -13,7 +14,7 @@ class DioConsumer extends ApiConsumer {
       ..connectTimeout = const Duration(seconds: 60)
       ..receiveTimeout = const Duration(seconds: 60)
       ..sendTimeout = const Duration(seconds: 60);
-    // dio.interceptors.add(ApiInterceptors());
+    dio.interceptors.add(ApiInterceptors());
     dio.interceptors.add(
       PrettyDioLogger(
         requestHeader: true,

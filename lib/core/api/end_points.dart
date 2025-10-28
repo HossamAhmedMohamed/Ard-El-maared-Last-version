@@ -7,5 +7,7 @@ class EndPoints {
   static String get forgetPassword => 'auth/forgot-password';
   static String get resetPassword => 'auth/reset-password';
   static String get verifyCode => 'auth/verify-reset-code';
+  static String get googleSignIn => 'auth/google';
+  static String get homeCategories => 'categories';
    
 }
