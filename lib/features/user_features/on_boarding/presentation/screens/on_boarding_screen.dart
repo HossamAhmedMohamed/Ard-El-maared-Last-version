@@ -30,7 +30,7 @@ class OnBoardingScreen extends StatelessWidget {
             Positioned(
               left: 0.w,
               right: 0.w,
-              top: screenHeight * 0.5 - 58.h,
+              top: screenHeight * 0.5 - 120.h,
               child: Padding(
                 padding: EdgeInsetsGeometry.symmetric(horizontal: 18.w),
                 child: Image.asset(
@@ -44,7 +44,7 @@ class OnBoardingScreen extends StatelessWidget {
             Positioned(
               left: 0.w,
               right: 0.w,
-              top: screenHeight * 0.5 - 40.h,
+              top: screenHeight * 0.5 - 100.h,
               child: Container(
                 height: screenHeight,
 
@@ -79,7 +79,7 @@ class OnBoardingScreen extends StatelessWidget {
 
                     SizedBox(height: 8.h),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      padding: EdgeInsets.symmetric(horizontal: 40.w),
                       child: Text(
                         "تسوق بسهولة، اطلب منتجاتك، وتابع شحنتك خطوة بخطوة لحد ما توصلك.",
                         style: AppStyle.styleRegular14(context).copyWith(
@@ -137,6 +137,23 @@ class OnBoardingScreen extends StatelessWidget {
                               },
                             ),
                           ),
+
+
+                          SizedBox(height: 30.h),
+
+                          GestureDetector(
+                            onTap: () {
+                              
+                            },
+                            child: Center(
+                              child: Text("الدخول كزائر", style: AppStyle.styleBold20(context).copyWith(
+                                fontWeight: FontWeight.w400,
+                                color: const Color(0xFF6C6C89)
+                              ),),
+                            ),
+                          ),
+
+                 
                         ],
                       ),
                     ),
