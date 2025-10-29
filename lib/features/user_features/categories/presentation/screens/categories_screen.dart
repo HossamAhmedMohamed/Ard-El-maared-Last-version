@@ -100,6 +100,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                           Container(
                             width: screenWidth >= 800 ? 150.w : 73.w,
                             height: screenWidth >= 800 ? 150.h : 71.h,
+                            padding: EdgeInsets.all(3.r),
                             decoration: BoxDecoration(
                               color: Colors.white,
                               border: Border.all(

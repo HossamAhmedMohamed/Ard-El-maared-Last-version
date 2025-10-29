@@ -16,14 +16,14 @@ Widget buildItem({
   return GestureDetector(
     onTap: onTap,
     child: SizedBox(
-      height: screenWidth >= 800 ? 250.h : 120.h,
+      height: screenWidth >= 800 ? 260.h : 130.h,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: screenWidth >= 800 ? 150.w : 73.w,
-            height: screenWidth >= 800 ? 150.h : 71.h,
+            width: screenWidth >= 800 ? 150.w : 90.w,
+            height: screenWidth >= 800 ? 150.h : 80.h,
             decoration: BoxDecoration(
               color: Colors.white,
               border: Border.all(color: const Color(0xFFD1D1DB), width: 1.w),

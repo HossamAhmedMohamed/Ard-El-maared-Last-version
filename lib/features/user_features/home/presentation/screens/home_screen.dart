@@ -2,28 +2,33 @@ import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/categories_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/auctions_and_competetions_widget.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/build_item_category.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/brands_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/sliver_grid_view_building.dart';
-import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => HomeCategoriesCubit(sl<HomeRepository>()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => HomeCategoriesCubit(sl<HomeRepository>()),
+        ),
+        BlocProvider(
+          create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+        ),
+      ],
       child: const HomeScreenBody(),
     );
   }
@@ -40,6 +45,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
   @override
   void initState() {
     context.read<HomeCategoriesCubit>().getCategories();
+    context.read<HomeBrandsCubit>().fetchAllBrands();
     super.initState();
   }
 
@@ -98,11 +104,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
 
         SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-        
-CategoriesHomeWidget(
-          screenWidth: screenWidth,
-         
-        ),
+        CategoriesHomeWidget(screenWidth: screenWidth),
 
         SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
@@ -175,6 +177,37 @@ CategoriesHomeWidget(
         SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
         NewerProducts(screenWidth: screenWidth, screenHeight: screenHeight),
+
+        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "أفضل الماركات",
+                  style: AppStyle.styleSemiBold20(
+                    context,
+                  ).copyWith(color: AppColors.black),
+                ),
+
+                Text(
+                  "عرض الكل",
+                  style: AppStyle.styleRegular13(context).copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF989898),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+        BrandsWidget(screenWidth: screenWidth, screenHeight: screenHeight),
 
         SliverToBoxAdapter(
           child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),

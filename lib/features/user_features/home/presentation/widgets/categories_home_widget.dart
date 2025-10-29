@@ -53,7 +53,8 @@ class CategoriesHomeWidget extends StatelessWidget {
                               screenWidth: screenWidth,
                             ),
 
-                          SizedBox(height: 30.h),
+                            
+                          secondRow.isEmpty ?  const SizedBox(): SizedBox(height: 30.h),
 
                           if (index < secondRow.length)
                             buildItem(

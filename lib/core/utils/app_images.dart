@@ -318,6 +318,10 @@ class Assets {
   /// assets/images/jewels.png
   static const String imagesJewels = "assets/images/jewels.png";
 
+  /// Assets for imagesJustToDo
+  /// assets/images/just_to_do.png
+  static const String imagesJustToDo = "assets/images/just_to_do.png";
+
   /// Assets for imagesLocation
   /// assets/images/location.svg
   static const String imagesLocation = "assets/images/location.svg";

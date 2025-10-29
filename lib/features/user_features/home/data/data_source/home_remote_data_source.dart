@@ -14,4 +14,13 @@ class HomeRemoteDataSource {
     );
     return response;
   }
+
+
+  Future<Response> getAllBrands({required String token}) async {
+    final response = await apiConsumer.get(
+      EndPoints.homeBrands,
+      headers: {"Authorization": "Bearer $token"},
+    );
+    return response;
+  }
 }
