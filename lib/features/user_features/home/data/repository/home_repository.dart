@@ -1,6 +1,7 @@
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/data_source/home_remote_data_source.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/brands_home/brands_home_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/categories_home_model/categories_home_model.dart';
 import 'package:dartz/dartz.dart';
 
@@ -18,6 +19,21 @@ class HomeRepository {
           .map((categoryJson) => CategoryHomeModel.fromJson(categoryJson))
           .toList();
       return Right(categories);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, List<BrandResponseModel>>> getAllBrands({
+    required String token,
+  }) async {
+    try {
+      final response = await remoteDataSource.getAllBrands(token: token);
+
+      final List<BrandResponseModel> brands = (response.data["data"] as List)
+          .map((brand) => BrandResponseModel.fromJson(brand))
+          .toList();
+      return Right(brands);
     } catch (e) {
       return Left(ApiErrorHandler.handle(e));
     }

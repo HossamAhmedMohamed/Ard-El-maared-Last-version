@@ -9,5 +9,6 @@ class EndPoints {
   static String get verifyCode => 'auth/verify-reset-code';
   static String get googleSignIn => 'auth/google';
   static String get homeCategories => 'categories';
+  static String get homeBrands => 'brands';
    
 }

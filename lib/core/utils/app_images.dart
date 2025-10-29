@@ -170,6 +170,10 @@ class Assets {
   /// assets/images/devices_categoriesss.png
   static const String imagesDevicesCategoriesss = "assets/images/devices_categoriesss.png";
 
+  /// Assets for imagesDiscountsHome
+  /// assets/images/discounts_home.png
+  static const String imagesDiscountsHome = "assets/images/discounts_home.png";
+
   /// Assets for imagesDocument
   /// assets/images/document.svg
   static const String imagesDocument = "assets/images/document.svg";
@@ -246,6 +250,10 @@ class Assets {
   /// assets/images/filter.svg
   static const String imagesFilter = "assets/images/filter.svg";
 
+  /// Assets for imagesGiftCompetionsPhotoHome
+  /// assets/images/gift_competions_photo_home.png
+  static const String imagesGiftCompetionsPhotoHome = "assets/images/gift_competions_photo_home.png";
+
   /// Assets for imagesGlobal
   /// assets/images/global.svg
   static const String imagesGlobal = "assets/images/global.svg";
@@ -317,6 +325,10 @@ class Assets {
   /// Assets for imagesJewels
   /// assets/images/jewels.png
   static const String imagesJewels = "assets/images/jewels.png";
+
+  /// Assets for imagesJustToDo
+  /// assets/images/just_to_do.png
+  static const String imagesJustToDo = "assets/images/just_to_do.png";
 
   /// Assets for imagesLocation
   /// assets/images/location.svg
@@ -413,6 +425,10 @@ class Assets {
   /// Assets for imagesNakdy
   /// assets/images/nakdy.png
   static const String imagesNakdy = "assets/images/nakdy.png";
+
+  /// Assets for imagesNewAuctionsHome
+  /// assets/images/new_auctions_home.png
+  static const String imagesNewAuctionsHome = "assets/images/new_auctions_home.png";
 
   /// Assets for imagesNewBuyer
   /// assets/images/new_buyer.png
@@ -581,6 +597,10 @@ class Assets {
   /// Assets for imagesShadowOnboardingRectangle
   /// assets/images/shadow_onboarding_rectangle.png
   static const String imagesShadowOnboardingRectangle = "assets/images/shadow_onboarding_rectangle.png";
+
+  /// Assets for imagesShadowPhotoAuctionsAndCompetions
+  /// assets/images/shadow_photo_auctions_and_competions.png
+  static const String imagesShadowPhotoAuctionsAndCompetions = "assets/images/shadow_photo_auctions_and_competions.png";
 
   /// Assets for imagesShaperDrawer
   /// assets/images/shaper_drawer.svg
