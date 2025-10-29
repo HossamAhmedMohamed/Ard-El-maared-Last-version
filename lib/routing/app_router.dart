@@ -41,6 +41,7 @@ class AppRouter {
   static const String addAdvertisementThirdPage = '/addAdvertisementThirdPage';
 
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
+  static const String competitionsScreen = '/competitionsScreen';
 
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';

@@ -51,6 +51,7 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/screens/c
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_filter_screen.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
@@ -148,6 +149,13 @@ class RouterGenerator {
         path: AppRouter.privacyPolicyScreen,
         name: AppRouter.privacyPolicyScreen,
         builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.competitionsScreen,
+        name: AppRouter.competitionsScreen,
+        builder: (context, state) => const CompetitionsScreen(),
       ),
 
       GoRoute(

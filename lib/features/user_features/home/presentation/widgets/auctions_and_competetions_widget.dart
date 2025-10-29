@@ -280,7 +280,7 @@ class AuctionsAndCompetetionsWidget extends StatelessWidget {
                                     onTap: () {
                                       GoRouter.of(
                                         context,
-                                      ).push(AppRouter.auctionScreen);
+                                      ).push(AppRouter.competitionsScreen);
                                     },
                                     child: Container(
                                       padding: EdgeInsets.symmetric(
