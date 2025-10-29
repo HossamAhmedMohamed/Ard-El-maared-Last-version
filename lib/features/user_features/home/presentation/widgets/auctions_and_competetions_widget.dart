@@ -6,10 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class AuctionsAndCompetetionsWidget extends StatelessWidget {
-  const AuctionsAndCompetetionsWidget({
-    super.key,
-  });
-
+  const AuctionsAndCompetetionsWidget({super.key, required this.screenWidth});
+  final double screenWidth;
   @override
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
@@ -18,167 +16,323 @@ class AuctionsAndCompetetionsWidget extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: GestureDetector(
-                onTap: () {
-                  GoRouter.of(context).push(AppRouter.auctionScreen);
-                },
-                child: Container(
-                  // height: 80.h,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF00B548),
-    
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Stack(
-                    children: [
-                      Center(
-                        child: Padding(
-                          padding: EdgeInsets.only(right: 12.w),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                Assets.imagesHammer,
-                                width: 30.w,
-                                height: 30.h,
-                                fit: BoxFit.contain,
-                              ),
-    
-                              // SizedBox(width: 12.w),
-                              Expanded(
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 12.w,
-                                    vertical: 20.h,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        "مزادات ومسابقات",
-                                        style:
-                                            AppStyle.styleRegular13(
-                                              context,
-                                            ).copyWith(
-                                              fontWeight: FontWeight.w500,
-                                              color: Colors.white,
-                                            ),
-                                      ),
-    
-                                      Text(
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        " أرض المعارض",
-                                        style:
-                                            AppStyle.styleRegular13(
-                                              context,
-                                            ).copyWith(
-                                              fontWeight: FontWeight.w500,
-                                              color: Colors.white,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-    
-                      Positioned(
-                        bottom: -45.w,
-                        left: 0.w,
-                        top: 0,
-                        child: Image.asset(
-                          fit: BoxFit.cover,
-                          width: 63.w,
-                          height: 114.h,
-                          Assets.imagesShadowLogoMazadat,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-    
-            SizedBox(width: 10.w),
-            Expanded(
               child: Container(
-                // height: 80.h,
+                // height: screenWidth >= 800 ? 150.h : 120.h,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCAA307),
-    
+                  color: const Color(0xFF00A08A),
+
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Stack(
                   children: [
-                    Center(
-                      child: Padding(
-                        padding: EdgeInsets.only(right: 12.w),
-                        child: Row(
-                          children: [
-                            Align(
-                              alignment: Alignment.topRight,
-                              child: Image.asset(
-                                Assets.imagesStar,
-                                width: 30.w,
-                                height: 30.h,
-                                fit: BoxFit.contain,
-                              ),
+                    Positioned(
+                      top: 10.h,
+                      bottom: 0,
+                      right: 0,
+                      left: screenWidth >= 800 ? 190.w : 80.w,
+                      child: Image.asset(
+                        Assets.imagesShadowPhotoAuctionsAndCompetions,
+                        fit: BoxFit.fill,
+                        width: 138.w,
+                        height: 138.h,
+                      ),
+                    ),
+
+                    // Positioned(
+                    //   bottom: 0,
+                    //   right: 15.w,
+                    //   child: Image.asset(
+                    //     Assets.imagesNewAuctionsHome,
+                    //     width: 90.w,
+                    //     height: 92.h,
+                    //     fit: BoxFit.contain,
+                    //   ),
+                    // ),
+                    Padding(
+                      padding: EdgeInsets.only(right: 12.w , left: 12.w),
+                      child: Row(
+                        // mainAxisSize: MainAxisSize.min,
+                    
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Image.asset(
+                              Assets.imagesNewAuctionsHome,
+                              width: 90.w,
+                              height: 92.h,
+                              fit: BoxFit.contain,
                             ),
-    
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 20.h,
-                              ),
+                          ),
+                    
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 6.w),
                               child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  Text(
-                                    "معرض",
-                                    style: AppStyle.styleRegular13(context)
-                                        .copyWith(
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.white,
+                                  SizedBox(height: 20.h),
+                                  Column(
+                                    // mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "مزادات",
+                                          style:
+                                              AppStyle.styleRegular14(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                              ),
                                         ),
-                                  ),
-    
-                                  Text(
-                                    "المشاهير",
-                                    style: AppStyle.styleRegular13(context)
-                                        .copyWith(
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.white,
+                                      ),
+                    
+                                      FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "مباشرة",
+                                          style:
+                                              AppStyle.styleRegular14(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                              ),
                                         ),
+                                      ),
+                                    ],
                                   ),
+                    
+                                  SizedBox(height: 15.h),
+                    
+                                  GestureDetector(
+                                    onTap: () {
+                                      GoRouter.of(
+                                        context,
+                                      ).push(AppRouter.auctionScreen);
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.w,
+                                        vertical: 4.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "ابدأ الان",
+                                          style:
+                                              AppStyle.styleRegular12(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w400,
+                                                color: const Color(
+                                                  0xFF3F3D56,
+                                                ),
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                    
+                                  SizedBox(height: 10.h),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-    
+
+                    // Positioned(
+                    //   bottom: -45.w,
+                    //   left: 0.w,
+                    //   top: 0,
+                    //   child: Image.asset(
+                    //     fit: BoxFit.cover,
+                    //     width: 63.w,
+                    //     height: 114.h,
+                    //     Assets.imagesShadowLogoMazadat,
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+            ),
+
+            SizedBox(width: 10.w),
+            Expanded(
+              child: Container(
+                // height: screenWidth >= 800 ? 150.h : 120.h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFA00028),
+
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Stack(
+                  children: [
                     Positioned(
-                      bottom: -45.w,
-                      left: 10,
-                      top: 0,
+                      top: 10,
+                      bottom: 0,
+                      right: 0,
+                      left: screenWidth >= 800 ? 190.w : 85.w,
                       child: Image.asset(
-                        fit: BoxFit.cover,
-                        width: 63.w,
-                        height: 114.h,
-                        Assets.imagesShadowLogoMazadat,
+                        Assets.imagesShadowPhotoAuctionsAndCompetions,
+                        fit: BoxFit.fill,
+                        width: 138.w,
+                        height: 138.h,
                       ),
                     ),
+
+                    // Positioned(
+                    //   bottom: 0,
+                    //   right: 15.w,
+                    //   child: Image.asset(
+                    //     Assets.imagesNewAuctionsHome,
+                    //     width: 90.w,
+                    //     height: 92.h,
+                    //     fit: BoxFit.contain,
+                    //   ),
+                    // ),
+                    Padding(
+                      padding: EdgeInsets.only(right: 12.w , left: 12.w),
+                      child: Row(
+                        // mainAxisSize: MainAxisSize.min,
+                    
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Image.asset(
+                              Assets.imagesGiftCompetionsPhotoHome,
+                              width: 100.w,
+                              height: 100.h,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                    
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(left: 6.w),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  SizedBox(height: 20.h),
+                                  Column(
+                                    // mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "مسابقات",
+                                          style:
+                                              AppStyle.styleRegular14(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                              ),
+                                        ),
+                                      ),
+                                                
+                                      FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "وفعاليات",
+                                          style:
+                                              AppStyle.styleRegular14(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                                
+                                  SizedBox(height: 15.h),
+                                                
+                                  GestureDetector(
+                                    onTap: () {
+                                      GoRouter.of(
+                                        context,
+                                      ).push(AppRouter.auctionScreen);
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8.w,
+                                        vertical: 4.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      child: FittedBox(
+                                        child: Text(
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          "ابدأ الان",
+                                          style:
+                                              AppStyle.styleRegular12(
+                                                context,
+                                              ).copyWith(
+                                                fontFamily: "Almarai",
+                                                fontWeight: FontWeight.w400,
+                                                color: const Color(
+                                                  0xFF3F3D56,
+                                                ),
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                                
+                                  SizedBox(height: 10.h),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // Positioned(
+                    //   bottom: -45.w,
+                    //   left: 0.w,
+                    //   top: 0,
+                    //   child: Image.asset(
+                    //     fit: BoxFit.cover,
+                    //     width: 63.w,
+                    //     height: 114.h,
+                    //     Assets.imagesShadowLogoMazadat,
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

@@ -80,26 +80,59 @@ class GridItemBuilding extends StatelessWidget {
                 ),
 
                 Positioned(
-                  right: 10.w,
-                  top: 12.h,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF1851D5),
-
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Text(
-                      "New",
-                      style: AppStyle.styleBold12(
-                        context,
-                      ).copyWith(color: Colors.white),
+                  left: 10.w,
+                  bottom: 12.h,
+                  child: GestureDetector(
+                    onTap: () {
+                      // GoRouter.of(
+                      //   context,
+                      // ).push(AppRouter.productDetails, extra: productId);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withAlpha(70),
+                            spreadRadius: 1,
+                            blurRadius: 1,
+                            offset: Offset(0, 2.h),
+                          ),
+                        ],
+                      ),
+                      child: SvgPicture.asset(
+                        Assets.imagesAddToCart,
+                        width: 30.w,
+                        height: 30.h,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                 ),
+
+                // Positioned(
+                //   right: 10.w,
+                //   top: 12.h,
+                //   child: Container(
+                //     padding: EdgeInsets.symmetric(
+                //       horizontal: 10.w,
+                //       vertical: 4.h,
+                //     ),
+                //     decoration: BoxDecoration(
+                //       color: const Color(0xFF1851D5),
+
+                //       borderRadius: BorderRadius.circular(8.r),
+                //     ),
+                //     child: Text(
+                //       "New",
+                //       style: AppStyle.styleBold12(
+                //         context,
+                //       ).copyWith(color: Colors.white),
+                //     ),
+                //   ),
+                // ),
 
                 // CachedNetworkImage(
                 //   fit: BoxFit.cover,
@@ -153,9 +186,9 @@ class GridItemBuilding extends StatelessWidget {
                             ),
                             // textDirection: TextDirection.ltr,
                           ),
-                      
+
                           SizedBox(height: 6.h),
-                      
+
                           // Price information
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -188,56 +221,68 @@ class GridItemBuilding extends StatelessWidget {
                               ),
                             ],
                           ),
-                      
+
                           // SizedBox(height: 6.h),
                         ],
                       ),
                     ),
 
-                    GestureDetector(
-                      onTap: () {
-                        // GoRouter.of(
-                        //   context,
-                        // ).push(AppRouter.productDetails, extra: productId);
-                      },
-                      child: SvgPicture.asset(
-                        Assets.imagesAddToCart,
-                        width: 30.w,
-                        height: 30.h,
-                        fit: BoxFit.cover,
+                    // GestureDetector(
+                    //   onTap: () {
+                    //     // GoRouter.of(
+                    //     //   context,
+                    //     // ).push(AppRouter.productDetails, extra: productId);
+                    //   },
+                    //   child: SvgPicture.asset(
+                    //     Assets.imagesAddToCart,
+                    //     width: 30.w,
+                    //     height: 30.h,
+                    //     fit: BoxFit.cover,
+                    //   ),
+                    // ),
+                  ],
+                ),
+
+                SizedBox(height: 6.h),
+
+                // const Row(
+                //   children: [
+                //     Expanded(
+                //       child: Divider(color: Color(0xFFDEDEDE), thickness: 1),
+                //     ),
+                //   ],
+                // ),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 4.h,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6.r),
+                    color: const Color(0xFFFFF4DD),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        averageRating,
+                        style: AppStyle.styleRegular12(
+                          context,
+                        ).copyWith(color: const Color(0xFF484C52)),
                       ),
-                    ),
-                  ],
-                ),
+                      SizedBox(width: 2.w),
+                      Icon(Icons.star, color: Colors.amber, size: 14.sp),
 
-                // SizedBox(height: 6.h),
-                const Row(
-                  children: [
-                    Expanded(
-                      child: Divider(color: Color(0xFFDEDEDE), thickness: 1),
-                    ),
-                  ],
-                ),
-
-                Row(
-                  children: [
-                    Text(
-                      averageRating,
-                      style: AppStyle.styleRegular12(
-                        context,
-                      ).copyWith(color: const Color(0xFF484C52)),
-                    ),
-                    SizedBox(width: 2.w),
-                    Icon(Icons.star, color: Colors.amber, size: 14.sp),
-
-                    SizedBox(width: 4.w),
-                    Text(
-                      "(50  تقييم)",
-                      style: AppStyle.styleRegular12(
-                        context,
-                      ).copyWith(color: const Color(0xFFF9B023)),
-                    ),
-                  ],
+                      SizedBox(width: 4.w),
+                      Text(
+                        "(50  تقييم)",
+                        style: AppStyle.styleRegular12(context).copyWith(
+                          fontFamily: "Almarai",
+                          color: const Color(0xFF6C6C89),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

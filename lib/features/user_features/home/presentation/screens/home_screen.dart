@@ -14,6 +14,7 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/s
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:marquee/marquee.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -63,11 +64,43 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
           readOnly: true,
         ),
 
-        SliverToBoxAdapter(child: SizedBox(height: 35.h)),
+        SliverToBoxAdapter(child: SizedBox(height: 10.h)),
         SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Image.asset(Assets.imagesHomeDiscount, fit: BoxFit.cover),
+          child: Column(
+            children: [
+              Image.asset(Assets.imagesDiscountsHome, fit: BoxFit.cover),
+              Container(
+                height: 50, 
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                       Color(0xFF3546D7),
+                       Color(0xFF345A93)
+                 
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  )
+                ),  
+                child: Marquee(
+                 
+                  text:
+                      '   اعرض اعلاناتك الان                ✨           ',
+                  style: AppStyle.styleRegular16(context).copyWith(
+                    color: Colors.white,
+                    fontFamily: "Almarai",
+                  ),
+                   
+                  velocity: 50.0,
+                 
+                  blankSpace: 0.w,
+                 
+                  pauseAfterRound: const Duration(seconds: 0),
+               
+                  textDirection: TextDirection.rtl,
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -108,8 +141,44 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
 
         SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-        const AuctionsAndCompetetionsWidget(),
+        AuctionsAndCompetetionsWidget(screenWidth: screenWidth),
 
+        // SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+
+        // SliverToBoxAdapter(
+        //   child: Padding(
+        //     padding: EdgeInsets.symmetric(horizontal: 15.w),
+        //     child: Row(
+        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //       children: [
+        //         Text(
+        //           "احدث المنتجات",
+        //           style: AppStyle.styleSemiBold20(
+        //             context,
+        //           ).copyWith(color: AppColors.black),
+        //         ),
+
+        //         Text(
+        //           "عرض الكل",
+        //           style: AppStyle.styleRegular13(context).copyWith(
+        //             fontWeight: FontWeight.w500,
+        //             color: const Color(0xFF989898),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
+
+        // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+        // SliverPadding(
+        //   padding: EdgeInsets.symmetric(horizontal: 15.w),
+        //   sliver: SliverGridViewBuilding(
+        //     screenWidth: screenWidth,
+        //     screenHeight: screenHeight,
+        //   ),
+        // ),
         SliverToBoxAdapter(child: SizedBox(height: 30.h)),
 
         SliverToBoxAdapter(
@@ -120,43 +189,6 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
               children: [
                 Text(
                   "احدث المنتجات",
-                  style: AppStyle.styleSemiBold20(
-                    context,
-                  ).copyWith(color: AppColors.black),
-                ),
-
-                Text(
-                  "عرض الكل",
-                  style: AppStyle.styleRegular13(context).copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF989898),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: 15.w),
-          sliver: SliverGridViewBuilding(
-            screenWidth: screenWidth,
-            screenHeight: screenHeight,
-          ),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "منتجات مميزة",
                   style: AppStyle.styleSemiBold20(
                     context,
                   ).copyWith(color: AppColors.black),
