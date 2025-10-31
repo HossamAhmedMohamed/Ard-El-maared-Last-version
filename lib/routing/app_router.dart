@@ -42,6 +42,11 @@ class AppRouter {
 
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
   static const String competitionsScreen = '/competitionsScreen';
+  static const String aboutCompetitionsScreen = '/aboutCompetitionsScreen';
+
+
+  static const String competitionsQuestions = '/competitionsQuestions';
+  static const String rightQuestion = '/rightQuestion';
 
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';

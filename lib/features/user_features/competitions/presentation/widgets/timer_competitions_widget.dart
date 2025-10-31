@@ -2,7 +2,6 @@ import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:async';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class TimerCompetitionsWidget extends StatefulWidget {
   final Duration initialDuration;

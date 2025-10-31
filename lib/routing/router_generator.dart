@@ -51,7 +51,10 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/screens/c
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_filter_screen.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/about_competitions_screen.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_questions.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_screen.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/right_answer_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
@@ -69,8 +72,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
@@ -132,9 +135,8 @@ class RouterGenerator {
         path: AppRouter.resetPassword,
         name: AppRouter.resetPassword,
         builder: (context, state) => BlocProvider(
-          create: (context) => ResetPasswordCubit(
-              sl<ForgetPasswordUserRepository>()
-          ),
+          create: (context) =>
+              ResetPasswordCubit(sl<ForgetPasswordUserRepository>()),
           child: const ResetPasswordScreen(),
         ),
       ),
@@ -145,17 +147,34 @@ class RouterGenerator {
         builder: (context, state) => const SuccessResetPasswordScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.privacyPolicyScreen,
         name: AppRouter.privacyPolicyScreen,
         builder: (context, state) => const PrivacyPolicyScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.competitionsScreen,
         name: AppRouter.competitionsScreen,
         builder: (context, state) => const CompetitionsScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.aboutCompetitionsScreen,
+        name: AppRouter.aboutCompetitionsScreen,
+        builder: (context, state) => const AboutCompetitionsScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.competitionsQuestions,
+        name: AppRouter.competitionsQuestions,
+        builder: (context, state) => const CompetitionsQuestions(),
+      ),
+
+        GoRoute(
+        path: AppRouter.rightQuestion,
+        name: AppRouter.rightQuestion,
+        builder: (context, state) => const RightAnswerScreen(),
       ),
 
       GoRoute(
