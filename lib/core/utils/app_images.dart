@@ -126,6 +126,10 @@ class Assets {
   /// assets/images/common_questions.svg
   static const String imagesCommonQuestions = "assets/images/common_questions.svg";
 
+  /// Assets for imagesCompetitionsFeature
+  /// assets/images/competitions_feature.png
+  static const String imagesCompetitionsFeature = "assets/images/competitions_feature.png";
+
   /// Assets for imagesContactUs
   /// assets/images/contact_us.svg
   static const String imagesContactUs = "assets/images/contact_us.svg";
@@ -249,6 +253,10 @@ class Assets {
   /// Assets for imagesFilter
   /// assets/images/filter.svg
   static const String imagesFilter = "assets/images/filter.svg";
+
+  /// Assets for imagesFirstCompetitions
+  /// assets/images/first_competitions.png
+  static const String imagesFirstCompetitions = "assets/images/first_competitions.png";
 
   /// Assets for imagesGiftCompetionsPhotoHome
   /// assets/images/gift_competions_photo_home.png

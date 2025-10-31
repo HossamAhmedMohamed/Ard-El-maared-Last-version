@@ -10,7 +10,6 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/b
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/sliver_grid_view_building.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
