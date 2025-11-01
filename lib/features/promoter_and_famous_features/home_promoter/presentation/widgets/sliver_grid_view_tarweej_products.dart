@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/tarwej_products_grid_item_building.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_model/product_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_products_model/product_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,26 +16,26 @@ class SliverGridViewProductsTarweejBuilding extends StatelessWidget {
   final double screenWidth;
   final double screenHeight;
 
-  static List<ProductModel> products = [
-    ProductModel(
+  static List<FakeProductModel> products = [
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesPerfuiemOrange,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesShoes,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesPerfuiemOrange,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesShoes,
       title: 'OUD ISPAHAN',

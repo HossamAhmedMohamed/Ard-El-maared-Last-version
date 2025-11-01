@@ -1,13 +1,33 @@
+
+
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/data_source/home_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/brands_home/brands_home_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/categories_home_model/categories_home_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
 import 'package:dartz/dartz.dart';
 
 class HomeRepository {
   final HomeRemoteDataSource remoteDataSource;
   HomeRepository({required this.remoteDataSource});
+
+
+  Future<Either<ApiErrorModel, List<ProductResponseModel>>> getProducts({
+    required String token,
+    required int page,
+    required int limit
+  }) async{
+    try {
+      final response = await remoteDataSource.getProducts(token: token , page: page , limit: limit);
+      final List<ProductResponseModel> products = (response.data["data"] as List)
+          .map((productJson) => ProductResponseModel.fromJson(productJson))
+          .toList();
+      return Right(products);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
 
   Future<Either<ApiErrorModel, List<CategoryHomeModel>>> getAllCategories({
     required String token,

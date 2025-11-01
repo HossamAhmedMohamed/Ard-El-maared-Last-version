@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class CategoriesModel {
+class FakeCategoriesModel {
   final String title;
   final String image;
   final VoidCallback onTap;
 
-  CategoriesModel({
+  FakeCategoriesModel({
     required this.title,
     required this.image,
     required this.onTap,

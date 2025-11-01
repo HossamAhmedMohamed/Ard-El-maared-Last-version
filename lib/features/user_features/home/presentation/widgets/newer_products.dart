@@ -1,10 +1,11 @@
-import 'package:ardualmuearid/core/utils/app_images.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_model/product_model.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products_skeletonizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class NewerProducts extends StatelessWidget {
+class NewerProducts extends StatefulWidget {
   const NewerProducts({
     super.key,
     required this.screenWidth,
@@ -12,87 +13,182 @@ class NewerProducts extends StatelessWidget {
   });
   final double screenWidth;
   final double screenHeight;
-  static List<ProductModel> products = [
-    ProductModel(
-      price: "100",
-      imageUrl: Assets.imagesPerfuiemOrange,
-      title: 'OUD ISPAHAN',
-      rating: '4.5',
-    ),
-    ProductModel(
-      price: "350",
-      imageUrl: Assets.imagesPerfuiemBlack,
-      title: 'OUD ISPAHAN',
-      rating: '4.5',
-    ),
-    ProductModel(
-      price: "100",
-      imageUrl: Assets.imagesPerfuiemOrange,
-      title: 'OUD ISPAHAN',
-      rating: '4.5',
-    ),
-    ProductModel(
-      price: "350",
-      imageUrl: Assets.imagesPerfuiemBlack,
-      title: 'OUD ISPAHAN',
-      rating: '4.5',
-    ),
-  ];
+
+  @override
+  State<NewerProducts> createState() => _NewerProductsState();
+}
+
+class _NewerProductsState extends State<NewerProducts> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    _scrollController.addListener(_onScroll);
+    super.initState();
+  }
+
+  void _onScroll() {
+    final cubit = context.read<ProductsHomeCubit>();
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent) {
+      if (cubit.hasMore && !cubit.isLoadingMore && !cubit.hasLoadMoreError) {
+        cubit.getProducts(isLoadMore: true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     double childAspectRatio = (0.22.w / 0.36.h).clamp(0.5, 1);
-    double itemWidth = screenWidth > 800
-        ? (screenWidth / 3) - 30.w
-        : (screenWidth / 2) - 30.w;
+    double itemWidth = widget.screenWidth > 800
+        ? (widget.screenWidth / 3) - 30.w
+        : (widget.screenWidth / 2) - 30.w;
     double itemHeight = itemWidth / childAspectRatio;
 
     return SliverToBoxAdapter(
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: SizedBox(
-          height: itemHeight,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: List.generate(products.length, (index) {
-              final product = products[index];
-              return Padding(
-                padding: EdgeInsets.only(
-                  right: 15.w,
-                  left: index == products.length - 1 ? 15.w : 0,
+      child: BlocBuilder<ProductsHomeCubit, ProductsHomeState>(
+        builder: (context, state) {
+          if (state is ProductsHomeLoading) {
+            return NewerProductsSkeletonizer(
+              screenWidth: widget.screenWidth,
+              screenHeight: widget.screenHeight,
+            );
+          }
+          if (state is ProductsHomeSuccess) {
+            final cubit = context.watch<ProductsHomeCubit>();
+            final bool isLoadingMore = cubit.isLoadingMore;
+            final bool hasLoadMoreError = cubit.hasLoadMoreError;
+            final products = state.productsList;
+
+            int extraItems = 0;
+            if (isLoadingMore) {
+              extraItems = 2;
+            } else if (hasLoadMoreError) {
+              extraItems = 1;
+            }
+            return SingleChildScrollView(
+              controller: _scrollController,
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+                height: itemHeight,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: List.generate(products.length + extraItems, (
+                    index,
+                  ) {
+                    if (index < products.length) {
+                      final product = products[index];
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          right: 15.w,
+                          left: index == products.length - 1 ? 15.w : 0,
+                        ),
+
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: SizedBox(
+                            height: itemHeight,
+                            width: itemWidth,
+                            child: GridItemBuilding(
+                              reviewCount: product.reviewCount,
+                              averageRating: product.avgRating,
+                              productId: product.id,
+                              currencyCode: "EGP",
+                              currencySymbol: "EGP",
+                              imageUrl: product.mainImage ?? '',
+                              productName: product.nameAr,
+                              originalPrice: product.price,
+                              outPrice: product.discountedPrice,
+                              onAddtoCartTap: () {
+                                // context.read<AddCartCubit>().addToCart(
+                                //   productId: product.id.toString(),
+                                //   title: product.name,
+                                //   price: product.prices.price,
+                                //   image: product.images[0].thumbnail,
+                                //   quantity: 1,
+                                // );
+                              },
+                              onWishListTap: () {},
+                              isInWishList: false,
+                            ),
+                          ),
+                        ),
+                      );
+                    } else if (isLoadingMore) {
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          right: 15.w,
+                          left: index == products.length - 1 ? 15.w : 0,
+                        ),
+                        child: NewerProductsSkeletonizer(
+                          screenWidth: widget.screenWidth,
+                          screenHeight: widget.screenHeight,
+                        ),
+                      );
+                    } else if (hasLoadMoreError) {
+                      return Padding(
+                        padding: EdgeInsets.only(right: 15.w),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.error, color: Colors.red),
+                            TextButton(
+                              onPressed: () {
+                                context.read<ProductsHomeCubit>().getProducts(
+                                  isLoadMore: true,
+                                );
+                              },
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    return const SizedBox();
+                  }),
                 ),
-                child: GestureDetector(
-                  onTap: () {},
-                  child: SizedBox(
-                    height: itemHeight,
-                    width: itemWidth,
-                    child: GridItemBuilding(
-                      averageRating: product.rating,
-                      productId: "123",
-                      currencyCode: "RS",
-                      currencySymbol: "RS",
-                      imageUrl: product.imageUrl,
-                      productName: product.title,
-                      originalPrice: product.price,
-                      outPrice: product.price,
-                      onAddtoCartTap: () {
-                        // context.read<AddCartCubit>().addToCart(
-                        //   productId: product.id.toString(),
-                        //   title: product.name,
-                        //   price: product.prices.price,
-                        //   image: product.images[0].thumbnail,
-                        //   quantity: 1,
-                        // );
-                      },
-                      onWishListTap: () {},
-                      isInWishList: false,
-                    ),
+              ),
+            );
+          }
+
+          if (state is ProductsHomeError) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(state.error.icon, color: Colors.red, size: 50),
+
+                  SizedBox(height: 20.h),
+                  Text(
+                    state.error.message,
+                    style: TextStyle(fontSize: 16.sp, color: Colors.red),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              );
-            }),
-          ),
-        ),
+
+                  SizedBox(height: 10.h),
+
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<ProductsHomeCubit>().getProducts(
+                        isLoadMore: true,
+                      );
+                    },
+                    child: Text('Retry', style: TextStyle(fontSize: 16.sp)),
+                  ),
+                ],
+              ),
+            );
+          }
+          return const SizedBox();
+        },
       ),
     );
   }

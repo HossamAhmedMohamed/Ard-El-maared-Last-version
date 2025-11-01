@@ -3,7 +3,7 @@ import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/fast_tarweeg_summary.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/sliver_grid_view_tarweej_products.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/categories_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_categories_model.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -14,36 +14,36 @@ import 'package:go_router/go_router.dart';
 class PromoterHomeScreen extends StatelessWidget {
   const PromoterHomeScreen({super.key});
 
-  static List<CategoriesModel> categories = [
-    CategoriesModel(
+  static List<FakeCategoriesModel> categories = [
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },

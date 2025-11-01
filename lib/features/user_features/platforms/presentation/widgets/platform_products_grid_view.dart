@@ -1,5 +1,5 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_model/product_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_products_model/product_model.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 
@@ -17,26 +17,26 @@ class PlatFormProductsGridView extends StatelessWidget {
   final double screenWidth;
   final double screenHeight;
 
-  static List<ProductModel> products = [
-    ProductModel(
+  static List<FakeProductModel> products = [
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesPerfuiemOrange,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesPerfuiemBlack,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesPerfuiemOrange,
       title: 'OUD ISPAHAN',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesPerfuiemBlack,
       title: 'OUD ISPAHAN',
@@ -66,6 +66,7 @@ class PlatFormProductsGridView extends StatelessWidget {
             GoRouter.of(context).push(AppRouter.productDetailsScreen);
           },
           child: GridItemBuilding(
+            reviewCount: 0,
             averageRating: product.rating,
             productId: "123",
             currencyCode: "RS",

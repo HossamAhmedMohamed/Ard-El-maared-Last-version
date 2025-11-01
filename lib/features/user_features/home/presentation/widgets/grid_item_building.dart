@@ -1,14 +1,18 @@
+import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class GridItemBuilding extends StatelessWidget {
   final String imageUrl;
   final String productName;
   final String originalPrice;
   final String averageRating;
+  final num reviewCount;
   final String outPrice;
   final String productId;
   final VoidCallback onAddtoCartTap;
@@ -29,6 +33,7 @@ class GridItemBuilding extends StatelessWidget {
     required this.currencyCode,
     required this.currencySymbol,
     required this.isInWishList,
+    required this.reviewCount,
   });
 
   @override
@@ -47,7 +52,31 @@ class GridItemBuilding extends StatelessWidget {
             aspectRatio: 1.0,
             child: Stack(
               children: [
-                Image.asset(imageUrl, fit: BoxFit.cover),
+                CachedNetworkImage(
+                  fit: BoxFit.cover,
+                  imageUrl: imageUrl,
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8.0),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => Skeletonizer(
+                    enabled: true,
+                    child: AspectRatio(
+                      aspectRatio: 1.0,
+                      child: Image.asset(
+                        Assets.imagesPerfuiemOrange,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
+                      const Center(child: Icon(Icons.error)),
+                ),
 
                 Positioned(
                   left: 10.w,
@@ -133,28 +162,6 @@ class GridItemBuilding extends StatelessWidget {
                 //     ),
                 //   ),
                 // ),
-
-                // CachedNetworkImage(
-                //   fit: BoxFit.cover,
-                //   imageUrl: imageUrl,
-                //   imageBuilder: (context, imageProvider) => Container(
-                //     decoration: BoxDecoration(
-                //       borderRadius: BorderRadius.circular(8.0),
-                //       image: DecorationImage(
-                //         image: imageProvider,
-                //         fit: BoxFit.cover,
-                //       ),
-                //     ),
-                //   ),
-                //   placeholder: (context, url) => Skeletonizer(
-                //     enabled: true,
-                //     child: AspectRatio(
-                //       aspectRatio: 1.0,
-                //       child: Image.asset(Assets.imagesPerfuiemOrange, fit: BoxFit.cover),
-                //     ),
-                //   ),
-                //   errorWidget: (context, url, error) => const Center(child: Icon(Icons.error)),
-                // ),
               ],
             ),
           ),
@@ -199,20 +206,22 @@ class GridItemBuilding extends StatelessWidget {
                                   Row(
                                     children: [
                                       Text(
-                                        "RS",
-                                        style: AppStyle.styleRegular14(context)
+                                        currencyCode,
+                                        style: AppStyle.styleRegular16(context)
                                             .copyWith(
-                                              color: const Color(0xFF3F3D56),
-                                              fontWeight: FontWeight.w500,
+                                              fontFamily: "Almarai",
+                                              color: AppColors.accentBlue,
+                                              fontWeight: FontWeight.w400,
                                             ),
                                       ),
                                       SizedBox(width: 5.w),
                                       Text(
                                         originalPrice,
-                                        style: AppStyle.styleRegular14(context)
+                                        style: AppStyle.styleRegular16(context)
                                             .copyWith(
-                                              color: const Color(0xFF3F3D56),
-                                              fontWeight: FontWeight.w500,
+                                              fontFamily: "Almarai",
+                                              color: AppColors.accentBlue,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                       ),
                                     ],
@@ -266,16 +275,18 @@ class GridItemBuilding extends StatelessWidget {
                     children: [
                       Text(
                         averageRating,
-                        style: AppStyle.styleRegular12(
+                        style: AppStyle.styleRegular14(
                           context,
-                        ).copyWith(color: const Color(0xFF484C52)),
+                        ).copyWith(
+                          fontFamily: "Almarai",
+                          color: const Color(0xFF484C52)),
                       ),
                       SizedBox(width: 2.w),
-                      Icon(Icons.star, color: Colors.amber, size: 14.sp),
+                      Icon(Icons.star, color: Colors.amber, size: 17.sp),
 
                       SizedBox(width: 4.w),
                       Text(
-                        "(50  تقييم)",
+                         "$reviewCount",
                         style: AppStyle.styleRegular12(context).copyWith(
                           fontFamily: "Almarai",
                           color: const Color(0xFF6C6C89),

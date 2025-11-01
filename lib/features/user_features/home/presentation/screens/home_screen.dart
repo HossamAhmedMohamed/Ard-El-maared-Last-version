@@ -1,19 +1,19 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
-import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/auctions_and_competetions_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/brands_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/show_your_advertisement_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:marquee/marquee.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -27,6 +27,10 @@ class HomeScreen extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) => ProductsHomeCubit(sl<HomeRepository>()),
         ),
       ],
       child: const HomeScreenBody(),
@@ -46,6 +50,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
   void initState() {
     context.read<HomeCategoriesCubit>().getCategories();
     context.read<HomeBrandsCubit>().fetchAllBrands();
+    context.read<ProductsHomeCubit>().getProducts();
     super.initState();
   }
 
@@ -64,44 +69,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
         ),
 
         SliverToBoxAdapter(child: SizedBox(height: 10.h)),
-        SliverToBoxAdapter(
-          child: Column(
-            children: [
-              Image.asset(Assets.imagesDiscountsHome, fit: BoxFit.cover),
-              Container(
-                height: 50, 
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                       Color(0xFF3546D7),
-                       Color(0xFF345A93)
-                 
-                    ],
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                  )
-                ),  
-                child: Marquee(
-                 
-                  text:
-                      '   اعرض اعلاناتك الان                ✨           ',
-                  style: AppStyle.styleRegular16(context).copyWith(
-                    color: Colors.white,
-                    fontFamily: "Almarai",
-                  ),
-                   
-                  velocity: 50.0,
-                 
-                  blankSpace: 0.w,
-                 
-                  pauseAfterRound: const Duration(seconds: 0),
-               
-                  textDirection: TextDirection.rtl,
-                ),
-              ),
-            ],
-          ),
-        ),
+        const ShowYourAdvertisementWidget(),
 
         SliverToBoxAdapter(child: SizedBox(height: 25.h)),
         SliverToBoxAdapter(
@@ -247,3 +215,4 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
     );
   }
 }
+
