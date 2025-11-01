@@ -11,5 +11,8 @@ class EndPoints {
   static String get homeCategories => 'categories';
   static String get homeBrands => 'brands';
   static String get homeProducts => 'products';
+  static String get addToWishList => 'wishlist/add';
+  static String get removeFromWishList => 'wishlist/';
+  static String get checkWishList => 'wishlist/check';
    
 }

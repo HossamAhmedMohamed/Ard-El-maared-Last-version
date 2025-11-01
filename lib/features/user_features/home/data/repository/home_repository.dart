@@ -78,4 +78,56 @@ class HomeRepository {
       return Left(ApiErrorHandler.handle(e));
     }
   }
+
+
+  Future<Either<ApiErrorModel, dynamic>> addToWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    try {
+      final response = await remoteDataSource.addToWishList(
+        token: token,
+        productId: productId,
+        type: type,
+      );
+      return Right(response.data);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, dynamic>> removeFromWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    try {
+      final response = await remoteDataSource.removeFromWishList(
+        token: token,
+        productId: productId,
+        type: type
+      );
+      return Right(response.data);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, bool>> checkIsInWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    try {
+      final response = await remoteDataSource.checkIsInWishList(
+        token: token,
+        productId: productId,
+        type: type
+      );
+      return Right(response.data["isInWishlist"]);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
 }
