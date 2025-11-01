@@ -77,26 +77,26 @@ class ProductResponseModel {
   factory ProductResponseModel.fromJson(Map<String, dynamic> json) {
     return ProductResponseModel(
       id: json['id'] ?? '',
-      merchantId: json['merchantId'],
+      merchantId: json['merchantId'] ?? '',
       nameEn: json['name_en'] ?? '',
       nameAr: json['name_ar'] ?? '',
       descriptionAr: json['description_ar'] ?? '',
       descriptionEn: json['description_en'] ?? '',
       categoryId: json['categoryId'] ?? '',
-      category:Category.fromJson(json['category']),
+      category:Category.fromJson(json['category'] ?? {}),
          
       subCategoryId: json['subCategoryId'] ?? '',
-      subCategory:   SubCategory.fromJson(json['subCategory']),
+      subCategory:   SubCategory.fromJson(json['subCategory'] ?? {}),
          
       brandId: json['brandId'] ?? '',
-      brand:  Brand.fromJson(json['brand']),
+      brand:  Brand.fromJson(json['brand'] ?? {}),
          
       price: json['price']?.toString() ?? '0.0',
       discountedPrice: json['discountedPrice']?.toString() ?? '0.0',
       quantity: json['quantity'] ?? 0,
       weightKg: json['weight_kg']?.toString() ?? '0.0',
-      mainImage: json['mainImage'],
-      mainImagePublicId: json['mainImagePublicId'],
+      mainImage: json['mainImage'] ?? '',
+      mainImagePublicId: json['mainImagePublicId'] ?? '',
       galleryImages: List<String>.from(json['galleryImages'] ?? []),
       galleryImagesPublicIds:
           List<String>.from(json['galleryImagesPublicIds'] ?? []),

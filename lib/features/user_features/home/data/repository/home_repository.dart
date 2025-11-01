@@ -1,4 +1,4 @@
-
+import 'dart:developer';
 
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
@@ -12,19 +12,39 @@ class HomeRepository {
   final HomeRemoteDataSource remoteDataSource;
   HomeRepository({required this.remoteDataSource});
 
-
   Future<Either<ApiErrorModel, List<ProductResponseModel>>> getProducts({
     required String token,
     required int page,
-    required int limit
-  }) async{
+    required int limit,
+  }) async {
     try {
-      final response = await remoteDataSource.getProducts(token: token , page: page , limit: limit);
-      final List<ProductResponseModel> products = (response.data["data"] as List)
-          .map((productJson) => ProductResponseModel.fromJson(productJson))
-          .toList();
+      final response = await remoteDataSource.getProducts(
+        token: token,
+        page: page,
+        limit: limit,
+      );
+      final List<ProductResponseModel> products =
+          (response.data["data"] as List)
+              .map((productJson) => ProductResponseModel.fromJson(productJson))
+              .toList();
       return Right(products);
     } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, ProductResponseModel>> getProductById({
+    required String token,
+    required String id,
+  }) async {
+    try {
+      final response = await remoteDataSource.getProductById(
+        token: token,
+        id: id,
+      );
+      return Right(ProductResponseModel.fromJson(response.data));
+    } catch (e) {
+      log(e.toString());
       return Left(ApiErrorHandler.handle(e));
     }
   }

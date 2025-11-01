@@ -1,9 +1,11 @@
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products_skeletonizer.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class NewerProducts extends StatefulWidget {
   const NewerProducts({
@@ -91,7 +93,12 @@ class _NewerProductsState extends State<NewerProducts> {
                         ),
 
                         child: GestureDetector(
-                          onTap: () {},
+                          onTap: () {
+                            GoRouter.of(context).push(
+                              extra: product.id,
+                              AppRouter.productDetailsScreen,
+                            );
+                          },
                           child: SizedBox(
                             height: itemHeight,
                             width: itemWidth,
@@ -177,9 +184,7 @@ class _NewerProductsState extends State<NewerProducts> {
 
                   ElevatedButton(
                     onPressed: () {
-                      context.read<ProductsHomeCubit>().getProducts(
-                        isLoadMore: true,
-                      );
+                      context.read<ProductsHomeCubit>().getProducts();
                     },
                     child: Text('Retry', style: TextStyle(fontSize: 16.sp)),
                   ),

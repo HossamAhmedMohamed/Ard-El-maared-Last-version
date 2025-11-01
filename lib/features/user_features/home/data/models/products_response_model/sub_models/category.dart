@@ -23,15 +23,15 @@ class Category {
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
-      id: json['id'],
-      name: json['name'],
-      slug: json['slug'],
-      isActive: json['isActive'],
-      isHidden: json['isHidden'],
-      imageUrl: json['imageUrl'],
-      imagePublicId: json['imagePublicId'],
-      createdAt: json['createdAt'],
-      updatedAt: json['updatedAt'],
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      slug: json['slug'] ?? '',
+      isActive: json['isActive'] ?? false,
+      isHidden: json['isHidden'] ?? false,
+      imageUrl: json['imageUrl'] ?? '',
+      imagePublicId: json['imagePublicId'] ?? '',
+      createdAt: json['createdAt'] ?? '',
+      updatedAt: json['updatedAt'] ?? '',
     );
   }
 }

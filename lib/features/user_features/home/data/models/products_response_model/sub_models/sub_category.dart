@@ -21,14 +21,14 @@ class SubCategory {
 
   factory SubCategory.fromJson(Map<String, dynamic> json) {
     return SubCategory(
-      id: json['id'],
-      name: json['name'],
-      slug: json['slug'],
-      isActive: json['isActive'],
-      isHidden: json['isHidden'],
-      categoryId: json['categoryId'],
-      createdAt: json['createdAt'],
-      updatedAt: json['updatedAt'],
+      id: json['id'] ?? '',
+      name: json['name'] ?? '',
+      slug: json['slug'] ?? '',
+      isActive: json['isActive'] ?? false,
+      isHidden: json['isHidden'] ?? false,
+      categoryId: json['categoryId'] ?? '',
+      createdAt: json['createdAt'] ?? '',
+      updatedAt: json['updatedAt'] ?? '',
     );
   }
 }

@@ -33,7 +33,7 @@ class CustomCachedNetworkImage extends StatelessWidget {
           child: Image.asset(Assets.imagesShoes, fit: BoxFit.fill),
         ),
       ),
-      errorWidget: (context, url, error) => const Icon(Icons.error),
+      errorWidget: (context, url, error) => const Center(child: Icon(Icons.error)),
     );
   }
 }

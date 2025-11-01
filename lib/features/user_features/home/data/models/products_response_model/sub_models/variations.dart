@@ -23,15 +23,15 @@ class Variation {
 
   factory Variation.fromJson(Map<String, dynamic> json) {
     return Variation(
-      id: json['id'],
-      productId: json['productId'],
-      type: json['type'],
-      value: json['value'],
-      price: json['price'],
-      quantity: json['quantity'],
-      image: json['image'],
-      colorCode: json['colorCode'],
-      isActive: json['isActive'],
+      id: json['id'] ?? '',
+      productId: json['productId'] ?? '',
+      type: json['type'] ?? '',
+      value: json['value'] ?? '',
+      price: json['price'] ?? '',
+      quantity: json['quantity'] ?? 0, 
+      image: json['image'] ?? '',
+      colorCode: json['colorCode'] ?? '',
+      isActive: json['isActive'] ?? false,
     );
   }
 }

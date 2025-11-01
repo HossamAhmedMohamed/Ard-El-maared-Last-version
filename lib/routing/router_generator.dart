@@ -56,6 +56,8 @@ import 'package:ardualmuearid/features/user_features/competitions/presentation/s
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_screen.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/right_answer_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
+import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/screens/merchant_on_boarding.dart';
@@ -171,7 +173,7 @@ class RouterGenerator {
         builder: (context, state) => const CompetitionsQuestions(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.rightQuestion,
         name: AppRouter.rightQuestion,
         builder: (context, state) => const RightAnswerScreen(),
@@ -216,7 +218,16 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.productDetailsScreen,
         name: AppRouter.productDetailsScreen,
-        builder: (context, state) => const ProductDetailsScreen(),
+        builder: (context, state) {
+          final extra = state.extra as String;
+          return
+          BlocProvider(
+            create: (context) => ProductByIdCubit(sl<HomeRepository>()),
+            child: ProductDetailsScreen(
+              productId: extra,
+            ),
+          );
+        },
       ),
 
       GoRoute(

@@ -6,14 +6,26 @@ class HomeRemoteDataSource {
   final ApiConsumer apiConsumer;
   HomeRemoteDataSource({required this.apiConsumer});
 
-  Future<Response> getProducts({required String token , required int page , required int limit}) async {
+  Future<Response> getProducts({
+    required String token,
+    required int page,
+    required int limit,
+  }) async {
     final response = await apiConsumer.get(
       EndPoints.homeProducts,
       headers: {"Authorization": "Bearer $token"},
-      queryParameters: {
-        "page": page,
-        "limit": limit,
-      },
+      queryParameters: {"page": page, "limit": limit},
+    );
+    return response;
+  }
+
+  Future<Response> getProductById({
+    required String token,
+    required String id,
+  }) async {
+    final response = await apiConsumer.get(
+      "${EndPoints.homeProducts}/$id",
+      headers: {"Authorization": "Bearer $token"},
     );
     return response;
   }
