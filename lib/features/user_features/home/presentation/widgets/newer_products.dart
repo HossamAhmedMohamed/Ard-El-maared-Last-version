@@ -1,5 +1,8 @@
+import 'package:ardualmuearid/core/services/service_locator.dart';
+import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building_home.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products_skeletonizer.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -102,27 +105,28 @@ class _NewerProductsState extends State<NewerProducts> {
                           child: SizedBox(
                             height: itemHeight,
                             width: itemWidth,
-                            child: GridItemBuilding(
-                              reviewCount: product.reviewCount,
-                              averageRating: product.avgRating,
-                              productId: product.id,
-                              currencyCode: "EGP",
-                              currencySymbol: "EGP",
-                              imageUrl: product.mainImage ?? '',
-                              productName: product.nameAr,
-                              originalPrice: product.price,
-                              outPrice: product.discountedPrice,
-                              onAddtoCartTap: () {
-                                // context.read<AddCartCubit>().addToCart(
-                                //   productId: product.id.toString(),
-                                //   title: product.name,
-                                //   price: product.prices.price,
-                                //   image: product.images[0].thumbnail,
-                                //   quantity: 1,
-                                // );
-                              },
-                              onWishListTap: () {},
-                              isInWishList: false,
+                            child: BlocProvider(
+                              create: (context) => AddOrRemoveFromWishlistCubit(sl<HomeRepository>())..checkIsInWishList(product.id, "product"),
+                              child: GridItemBuildingHome(
+                                reviewCount: product.reviewCount,
+                                averageRating: product.avgRating,
+                                productId: product.id,
+                                currencyCode: "EGP",
+                                currencySymbol: "EGP",
+                                imageUrl: product.mainImage ?? '',
+                                productName: product.nameAr,
+                                originalPrice: product.price,
+                                outPrice: product.discountedPrice,
+                                onAddtoCartTap: () {
+                                  // context.read<AddCartCubit>().addToCart(
+                                  //   productId: product.id.toString(),
+                                  //   title: product.name,
+                                  //   price: product.prices.price,
+                                  //   image: product.images[0].thumbnail,
+                                  //   quantity: 1,
+                                  // );
+                                },
+                              ),
                             ),
                           ),
                         ),

@@ -2,6 +2,7 @@ import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
@@ -31,6 +32,10 @@ class HomeScreen extends StatelessWidget {
 
         BlocProvider(
           create: (context) => ProductsHomeCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) => AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
         ),
       ],
       child: const HomeScreenBody(),
@@ -215,4 +220,3 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
     );
   }
 }
-

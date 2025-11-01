@@ -45,4 +45,47 @@ class HomeRemoteDataSource {
     );
     return response;
   }
+
+  Future<Response> addToWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    final response = await apiConsumer.post(
+      EndPoints.addToWishList,
+      headers: {"Authorization": "Bearer $token"},
+      data: {"type": type, "productId": productId},
+    );
+    return response;
+  }
+
+  Future<Response> removeFromWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    final response = await apiConsumer.delete(
+      "${EndPoints.removeFromWishList}$type/$productId",
+      headers: {"Authorization": "Bearer $token"},
+    );
+    return response;
+  }
+
+
+
+  Future<Response> checkIsInWishList({
+    required String token,
+    required String productId,
+    required String type,
+  }) async {
+    final response = await apiConsumer.get(
+      EndPoints.checkWishList,
+      headers: {"Authorization": "Bearer $token"},
+      queryParameters: {
+        "type": type,
+        "id": productId
+      }
+    );
+    return response;
+  }
 }
