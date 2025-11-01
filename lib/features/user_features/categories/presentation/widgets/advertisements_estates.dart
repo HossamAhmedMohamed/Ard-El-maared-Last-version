@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_grid_item_building.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_model/product_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_products_model/product_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,26 +14,26 @@ class AdvertisementsEstates extends StatelessWidget {
   });
   final double screenWidth;
   final double screenHeight;
-  static List<ProductModel> products = [
-    ProductModel(
+  static List<FakeProductModel> products = [
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesEstate1,
       title: 'للبيع بيت في صباح السالم 300 متر زاويه داخليه',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesEstate2,
       title: 'بيت سكني للبيع في العاصمة, كيفان, قطعة 4',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesEstate1,
       title: 'للبيع بيت في صباح السالم 300 متر زاويه داخليه',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesEstate2,
       title: 'بيت سكني للبيع في العاصمة, كيفان, قطعة 4',

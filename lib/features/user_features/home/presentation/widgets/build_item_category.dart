@@ -3,7 +3,7 @@ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/categories_home_model/categories_home_model.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/categories_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_categories_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -57,7 +57,7 @@ Widget buildItem({
 }
 
 Widget buildSkeletonItem(
-  CategoriesModel item,
+  FakeCategoriesModel item,
   BuildContext context,
   double screenWidth,
 ) {

@@ -2,7 +2,7 @@ import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/categories_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_categories_model.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,15 +11,15 @@ import 'package:flutter_svg/svg.dart';
 class PromoterCategories extends StatelessWidget {
   const PromoterCategories({super.key});
 
-  List<CategoriesModel> get categories => [
-    CategoriesModel(
+  List<FakeCategoriesModel> get categories => [
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
@@ -27,49 +27,49 @@ class PromoterCategories extends StatelessWidget {
       image: Assets.imagesChineseProducts,
     ),
 
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "الأجهزة الإلكترونية والمنزلية",
       image: Assets.imagesDevices,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesShaperDrawer,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "اللوحات التشكيلية",
       image: Assets.imagesChineseProducts,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesShaperDrawer,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "المنتجات الصينية",
       image: Assets.imagesChineseProducts,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },
       title: "اللوحات التشكيلية",
       image: Assets.imagesShaperDrawer,
     ),
-    CategoriesModel(
+    FakeCategoriesModel(
         onTap: () {
         
       },

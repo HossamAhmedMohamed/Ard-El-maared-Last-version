@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/widgets/auction_grid_items_building.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_model/product_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_products_model/product_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,26 +18,26 @@ class AuctionSliverGridViewBuilding extends StatelessWidget {
   final double screenHeight;
   final Color? containerTimerColor;
 
-  static List<ProductModel> products = [
-    ProductModel(
+  static List<FakeProductModel> products = [
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesSmartWatch,
       title: 'Apple Watch Series 2',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesShoes,
       title: 'Apple Watch Series 2',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "100",
       imageUrl: Assets.imagesSmartWatch,
       title: 'Apple Watch Series 2',
       rating: '4.5',
     ),
-    ProductModel(
+    FakeProductModel(
       price: "350",
       imageUrl: Assets.imagesShoes,
       title: 'Apple Watch Series 2',

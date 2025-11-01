@@ -10,5 +10,6 @@ class EndPoints {
   static String get googleSignIn => 'auth/google';
   static String get homeCategories => 'categories';
   static String get homeBrands => 'brands';
+  static String get homeProducts => 'products';
    
 }

@@ -1,5 +1,5 @@
 import 'package:ardualmuearid/core/utils/app_images.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/categories_model.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/fake_categories_model.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/build_item_category.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,53 +10,53 @@ class CategoriesHomeSkeletonizer extends StatelessWidget {
   final double screenWidth;
   @override
   Widget build(BuildContext context) {
-    List<CategoriesModel> categories = [
-      CategoriesModel(
+    List<FakeCategoriesModel> categories = [
+      FakeCategoriesModel(
         onTap: () {},
         title: "عقارات",
         image: Assets.imagesRealEstates,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "المنتجات الصينية",
         image: Assets.imagesChineseCategoriesss,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "المجوهرات",
         image: Assets.imagesJewels,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "اللوحات التشكيلية",
         image: Assets.imagesDrawingShapesCategories,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "كاتب وكتاب",
         image: Assets.imagesBooks,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "الكترونيات",
         image: Assets.imagesDevicesCategoriesss,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "منصات اون لاين",
         image: Assets.imagesOnlinePlatforms,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "مستحضرات تجميل",
         image: Assets.imagesBeautifullAccessories,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "المشاهير",
         image: Assets.imagesPromotersCategoriesss,
       ),
-      CategoriesModel(
+      FakeCategoriesModel(
         onTap: () {},
         title: "الماركات",
         image: Assets.imagesBrands,
