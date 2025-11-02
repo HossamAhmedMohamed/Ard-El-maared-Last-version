@@ -1,11 +1,10 @@
- 
-
 import 'package:ardualmuearid/config/widgets/custom_cached_network_image.dart';
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/sub_models/variations.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_description.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_info.dart';
@@ -63,6 +62,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   @override
   void initState() {
     context.read<ProductByIdCubit>().getProductById(widget.productId);
+    context.read<AddOrRemoveFromWishlistCubit>().checkIsInWishList(
+      widget.productId,
+      "product",
+    );
     super.initState();
   }
 
@@ -101,100 +104,110 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         height: 317.h,
                         width: double.infinity,
 
-                        child: selectedColor != null
-                            ? Stack(
-                                children: [
-                                  Padding(
+                        child: Stack(
+                          children: [
+                            if (selectedColor != null) ...[
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                                child: CustomCachedNetworkImage(
+                                  imageUrl: selectedColor?.image ?? '',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ] else ...[
+                              PageView.builder(
+                                controller: pageController,
+                                onPageChanged: (index) {
+                                  setState(() {
+                                    currentIndex = index;
+                                  });
+                                },
+                                itemCount: prodct.galleryImages.length,
+                                itemBuilder: (context, index) {
+                                  return Padding(
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 10.w,
                                     ),
                                     child: CustomCachedNetworkImage(
-                                      imageUrl: selectedColor?.image ?? '',
-                                      fit: BoxFit.cover,
+                                      imageUrl: prodct.galleryImages[index],
+                                      fit: BoxFit.fill,
                                     ),
-                                  ),
+                                  );
+                                },
+                              ),
+                            ],
 
-                                  Positioned(
-                                    left: 20.w,
-                                    top: 8.h,
-                                    child: InkWell(
-                                      onTap: () {},
-                                      child: Container(
-                                        width: 31.w,
-                                        height: 31.h,
-                                        padding: EdgeInsets.all(3.r),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: const Color(0xFFD1D1DB),
-                                            width: 1.w,
+                            Positioned(
+                              left: 20.w,
+                              top: 8.h,
+                              child:
+                                  BlocBuilder<
+                                    AddOrRemoveFromWishlistCubit,
+                                    AddOrRemoveFromWishlistState
+                                  >(
+                                    builder: (context, state) {
+                                      bool isInWishlist = false;
+
+                                      if (state is CheckIsInWishListLoaded) {
+                                        isInWishlist = state.isInWishlist;
+                                      } else if (state is AddToWishlistLoaded) {
+                                        isInWishlist = true;
+                                      } else if (state
+                                          is RemoveFromWishlistLoaded) {
+                                        isInWishlist = false;
+                                      }
+                                      return InkWell(
+                                        onTap: () {
+                                          if (isInWishlist) {
+                                            context
+                                                .read<
+                                                  AddOrRemoveFromWishlistCubit
+                                                >()
+                                                .removeFromWishList(
+                                                  widget.productId,
+                                                  "product",
+                                                );
+                                          } else {
+                                            context
+                                                .read<
+                                                  AddOrRemoveFromWishlistCubit
+                                                >()
+                                                .addToWishList(
+                                                  widget.productId,
+                                                  "product",
+                                                );
+                                          }
+                                        },
+                                        child: Container(
+                                          width: 31.w,
+                                          height: 31.h,
+                                          padding: EdgeInsets.all(3.r),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color: const Color(0xFFD1D1DB),
+                                              width: 1.w,
+                                            ),
                                           ),
-                                        ),
-                                        child: Center(
-                                          child: SvgPicture.asset(
-                                            Assets.imagesNewwwInactiveHeart,
-                                            width: 20.w,
-                                            height: 20.h,
+                                          child: Center(
+                                            child: SvgPicture.asset(
+                                              isInWishlist
+                                                  ? Assets
+                                                        .imagesNewwwActiveHeart
+                                                  : Assets
+                                                        .imagesNewwwInactiveHeart,
+                                              width: 20.w,
+                                              height: 20.h,
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Stack(
-                                children: [
-                                  PageView.builder(
-                                    controller: pageController,
-                                    onPageChanged: (index) {
-                                      setState(() {
-                                        currentIndex = index;
-                                      });
-                                    },
-                                    itemCount: prodct.galleryImages.length,
-                                    itemBuilder: (context, index) {
-                                      return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 10.w,
-                                        ),
-                                        child: CustomCachedNetworkImage(
-                                          imageUrl: prodct.galleryImages[index],
-                                          fit: BoxFit.fill,
                                         ),
                                       );
                                     },
                                   ),
-
-                                  Positioned(
-                                    left: 20.w,
-                                    top: 8.h,
-                                    child: InkWell(
-                                      onTap: () {},
-                                      child: Container(
-                                        width: 31.w,
-                                        height: 31.h,
-                                        padding: EdgeInsets.all(3.r),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                            color: const Color(0xFFD1D1DB),
-                                            width: 1.w,
-                                          ),
-                                        ),
-                                        child: Center(
-                                          child: SvgPicture.asset(
-                                            Assets.imagesNewwwInactiveHeart,
-                                            width: 20.w,
-                                            height: 20.h,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            ),
+                          ],
+                        ),
                       ),
 
                       SizedBox(height: 10.h),
@@ -327,7 +340,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
 
                             // SizedBox(height: 20.h),
-
                             const Row(
                               children: [
                                 Expanded(

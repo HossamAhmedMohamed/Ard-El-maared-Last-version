@@ -1,9 +1,12 @@
+import 'package:ardualmuearid/features/user_features/home/data/models/categories_home_model/categories_home_model.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/build_item_category.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_skeletonizer.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class CategoriesHomeWidget extends StatelessWidget {
   const CategoriesHomeWidget({super.key, required this.screenWidth});
@@ -26,11 +29,11 @@ class CategoriesHomeWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: () {
                   final int halfLength = (categoriesList.length / 2).ceil();
-                  final List<dynamic> firstRow = categoriesList.sublist(
+                  final List<CategoryHomeModel> firstRow = categoriesList.sublist(
                     0,
                     halfLength,
                   );
-                  final List<dynamic> secondRow = categoriesList.sublist(
+                  final List<CategoryHomeModel> secondRow = categoriesList.sublist(
                     halfLength,
                     categoriesList.length,
                   );
@@ -48,18 +51,37 @@ class CategoriesHomeWidget extends StatelessWidget {
                           if (index < firstRow.length)
                             buildItem(
                               item: firstRow[index],
-                              onTap: () {},
+                              onTap: () {
+                                GoRouter.of(
+                                  context,
+                                ).push(AppRouter.productsByCategoryScreen,
+                                extra: {
+                                  "categoryId": firstRow[index].id,
+                                  "appBarTitle": firstRow[index].slug
+                                }
+                                );
+                              },
                               context: context,
                               screenWidth: screenWidth,
                             ),
 
-                            
-                          secondRow.isEmpty ?  const SizedBox(): SizedBox(height: 30.h),
+                          secondRow.isEmpty
+                              ? const SizedBox()
+                              : SizedBox(height: 30.h),
 
                           if (index < secondRow.length)
                             buildItem(
                               item: secondRow[index],
-                              onTap: () {},
+                              onTap: () {
+                                GoRouter.of(
+                                  context,
+                                ).push(AppRouter.productsByCategoryScreen,
+                                extra: {
+                                  "categoryId": secondRow[index].id,
+                                  "appBarTitle": secondRow[index].slug
+                                }
+                                );
+                              },
                               context: context,
                               screenWidth: screenWidth,
                             ),

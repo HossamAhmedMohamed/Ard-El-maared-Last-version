@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
@@ -86,32 +84,27 @@ class GridItemBuildingHome extends StatelessWidget {
                         AddOrRemoveFromWishlistCubit,
                         AddOrRemoveFromWishlistState
                       >(
-                       
                         builder: (context, state) {
-                           bool isInWishlist = false;
+                          bool isInWishlist = false;
 
-    if (state is CheckIsInWishListLoaded) {
-      isInWishlist = state.isInWishlist;
-    } else if (state is AddToWishlistLoaded) {
-      isInWishlist = true;
-    } else if (state is RemoveFromWishlistLoaded) {
-      isInWishlist = false;
-    }
+                          if (state is CheckIsInWishListLoaded) {
+                            isInWishlist = state.isInWishlist;
+                          } else if (state is AddToWishlistLoaded) {
+                            isInWishlist = true;
+                          } else if (state is RemoveFromWishlistLoaded) {
+                            isInWishlist = false;
+                          }
                           return InkWell(
                             onTap: () {
                               if (isInWishlist) {
                                 context
                                     .read<AddOrRemoveFromWishlistCubit>()
-                                    .removeFromWishList(
-                                      productId,
-                                      "product",
-                                    );
+                                    .removeFromWishList(productId, "product");
                               } else {
                                 context
                                     .read<AddOrRemoveFromWishlistCubit>()
                                     .addToWishList(productId, "product");
                               }
-                             
                             },
                             child: Container(
                               width: 31.w,

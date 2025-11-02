@@ -48,6 +48,11 @@ import 'package:ardualmuearid/features/user_features/auth/features/normal_login_
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
+import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/products_by_category_cubit/products_by_category_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/sub_categories_cubit/sub_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/toggle_between_sub_categories_cubit/toggle_between_sub_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/screens/products_by_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_filter_screen.dart';
@@ -57,6 +62,7 @@ import 'package:ardualmuearid/features/user_features/competitions/presentation/s
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/right_answer_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
@@ -220,11 +226,44 @@ class RouterGenerator {
         name: AppRouter.productDetailsScreen,
         builder: (context, state) {
           final extra = state.extra as String;
-          return
-          BlocProvider(
-            create: (context) => ProductByIdCubit(sl<HomeRepository>()),
-            child: ProductDetailsScreen(
-              productId: extra,
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => ProductByIdCubit(sl<HomeRepository>()),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
+              ),
+            ],
+            child: ProductDetailsScreen(productId: extra),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRouter.productsByCategoryScreen,
+        name: AppRouter.productsByCategoryScreen,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    SubCategoriesCubit(sl<CategoriesRepository>()),
+              ),
+
+              BlocProvider(
+                create: (context) =>
+                    ProductsByCategoryCubit(sl<CategoriesRepository>()),
+              ),
+              BlocProvider(
+                create: (context) => ToggleBetweenSubCategoriesCubit(),
+              ),
+            ],
+            child: ProductsByCategoryScreen(
+              categoryId: extra['categoryId'],
+              appBarTitle: extra['appBarTitle'],
             ),
           );
         },
