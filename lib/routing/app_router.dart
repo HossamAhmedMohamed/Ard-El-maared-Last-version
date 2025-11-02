@@ -20,6 +20,7 @@ class AppRouter {
       '/pendingMerchantregister';
   static const String selectingFromBottomNavBar = '/selectingFromBottomNavBar';
   static const String productDetailsScreen = '/productDetailsScreen';
+  static const String productsByCategoryScreen = '/productsByCategoryScreen';
   static const String platformDetailsScreen = '/platformDetailsScreen';
   static const String chatScreen = '/chatScreen';
   static const String cartScreen = '/cartScreen';

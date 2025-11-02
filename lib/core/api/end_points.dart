@@ -14,5 +14,6 @@ class EndPoints {
   static String get addToWishList => 'wishlist/add';
   static String get removeFromWishList => 'wishlist/';
   static String get checkWishList => 'wishlist/check';
+  static String get subCategories => 'sub-categories/category';
    
 }
