@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_item_building_home.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products_skeletonizer.dart';

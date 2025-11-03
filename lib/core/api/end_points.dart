@@ -13,7 +13,12 @@ class EndPoints {
   static String get homeProducts => 'products';
   static String get addToWishList => 'wishlist/add';
   static String get removeFromWishList => 'wishlist/';
+  static String get wishList => 'wishlist';
   static String get checkWishList => 'wishlist/check';
   static String get subCategories => 'sub-categories/category';
+
+  static String get addToCart => 'cart/add';
+  static String get removeFromCart => 'cart/';
+  static String get getCartItems => 'cart';
    
 }
