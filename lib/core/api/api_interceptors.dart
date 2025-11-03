@@ -14,11 +14,11 @@ class ApiInterceptors extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    if (err.response?.statusCode == 401) {
+    if (err.response?.statusCode == 401 && err.response?.data['message'] != "Invalid credentials") {
       Fluttertoast.showToast(
         msg: "يجب عليك تسجيل الدخول أولاً للمتابعة",
         toastLength: Toast.LENGTH_LONG,
-        gravity: ToastGravity.BOTTOM,
+        gravity: ToastGravity.TOP,
         backgroundColor: Colors.red,
         textColor: Colors.white,
         fontSize: 16.0,

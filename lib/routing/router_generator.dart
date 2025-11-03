@@ -60,9 +60,11 @@ import 'package:ardualmuearid/features/user_features/competitions/presentation/s
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_questions.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_screen.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/right_answer_screen.dart';
+import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
+import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/remove_from_wish_list_cubit/remove_from_wish_list_cubit.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_to_wish_listcubit/add_or_remove_from_wishlist_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
@@ -312,7 +314,12 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.favouritesScreen,
         name: AppRouter.favouritesScreen,
-        builder: (context, state) => const FavouriteScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => RemoveFromWishListCubit(
+            sl<WishListRepository>(),
+          ),
+          child: const FavouriteScreen(),
+        ),
       ),
 
       GoRoute(

@@ -15,31 +15,31 @@ class DioConsumer extends ApiConsumer {
       ..receiveTimeout = const Duration(seconds: 60)
       ..sendTimeout = const Duration(seconds: 60);
     dio.interceptors.add(ApiInterceptors());
-    // dio.interceptors.add(
-    //   LogInterceptor(
-    //     requestHeader: true,
-    //     requestBody: true,
-    //     responseBody: true,
-    //     responseHeader: false,
-    //     logPrint: (object) {
-    //       if (kDebugMode) {
-    //         print(object);
-    //       }
-    //     },
-    //   ),
-    // );
     dio.interceptors.add(
-      PrettyDioLogger(
+      LogInterceptor(
         requestHeader: true,
         requestBody: true,
         responseBody: true,
         responseHeader: false,
-        error: true,
-        compact: true,
-        maxWidth: 90,
-        enabled: kDebugMode,
+        logPrint: (object) {
+          if (kDebugMode) {
+            print(object);
+          }
+        },
       ),
     );
+    // dio.interceptors.add(
+    //   PrettyDioLogger(
+    //     requestHeader: true,
+    //     requestBody: true,
+    //     responseBody: true,
+    //     responseHeader: false,
+    //     error: true,
+    //     compact: true,
+    //     maxWidth: 90,
+    //     enabled: kDebugMode,
+    //   ),
+    // );
   }
 
   @override
