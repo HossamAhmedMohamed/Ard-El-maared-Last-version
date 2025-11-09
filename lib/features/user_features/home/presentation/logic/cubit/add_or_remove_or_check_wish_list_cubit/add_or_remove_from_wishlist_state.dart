@@ -6,21 +6,29 @@ final class AddToWishlistInitial extends AddOrRemoveFromWishlistState {}
 
 final class AddToWishlistLoading extends AddOrRemoveFromWishlistState {}
 
-final class AddToWishlistLoaded extends AddOrRemoveFromWishlistState {}
+final class AddToWishlistLoaded extends AddOrRemoveFromWishlistState {
+  final String productId;
+  AddToWishlistLoaded({required this.productId});
+}
 
 final class AddToWishlistError extends AddOrRemoveFromWishlistState {
   final ApiErrorModel error;
-  AddToWishlistError({required this.error});
+  final String productId;
+  AddToWishlistError({required this.error , required this.productId});
 }
 
 
 final class RemoveFromWishlistLoading extends AddOrRemoveFromWishlistState {}
 
-final class RemoveFromWishlistLoaded extends AddOrRemoveFromWishlistState {}
+final class RemoveFromWishlistLoaded extends AddOrRemoveFromWishlistState {
+  final String productId;
+  RemoveFromWishlistLoaded({required this.productId});
+}
 
 final class RemoveFromWishlistError extends AddOrRemoveFromWishlistState {
   final ApiErrorModel error;
-  RemoveFromWishlistError({required this.error});
+  final String productId;
+  RemoveFromWishlistError({required this.error , required this.productId});
 }
 
 final class CheckIsInWishListLoading extends AddOrRemoveFromWishlistState {}

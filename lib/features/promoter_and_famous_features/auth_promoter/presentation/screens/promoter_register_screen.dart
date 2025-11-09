@@ -1,14 +1,9 @@
-import 'package:ardualmuearid/config/widgets/build_form_labeled.dart';
-import 'package:ardualmuearid/config/widgets/country_city_helper_widget.dart';
-import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
-import 'package:ardualmuearid/config/widgets/phone_form_field.dart';
-import 'package:ardualmuearid/core/utils/app_colors.dart';
+ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/routing/app_router.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/widgets/promoter_form_register_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class PromoterRegisterScreen extends StatelessWidget {
   const PromoterRegisterScreen({super.key});
@@ -99,102 +94,7 @@ class PromoterRegisterScreen extends StatelessWidget {
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20.w,
                                     ),
-                                    child: Form(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          // Email Field
-                                          const BuildFormLabeled(
-                                            label: "الاسم",
-                                            hintText: "ادخل اسم المستخدم",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          const BuildFormLabeled(
-                                            label: "البريد الالكتروني",
-                                            hintText: "ادخل البريد الالكتروني",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          PhoneFormField(
-                                            phoneController:
-                                                TextEditingController(),
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          CountryStateCityWidget(
-                                            countryController:
-                                                TextEditingController(),
-                                            stateController:
-                                                TextEditingController(),
-                                          ),
-
-                                          SizedBox(height: 25.h),
-
-                                          const BuildFormLabeled(
-                                            label: "لينك الانستجرام",
-                                            hintText:
-                                                "لينك الانستجرام الخاص بك",
-                                          ),
-
-                                          SizedBox(height: 25.h),
-
-                                          const BuildFormLabeled(
-                                            label: "لينك الفيس بوك",
-                                            hintText:
-                                                "ادخل لينك الفيس بوك الخاص بك",
-                                          ),
-
-                                          SizedBox(height: 25.h),
-
-                                          const BuildFormLabeled(
-                                            label: "لينك التيك توك",
-                                            hintText:
-                                                "ادخل لينك التيك توك الخاص بك",
-                                          ),
-                                          SizedBox(height: 25.h),
-
-                                          CustomElevatedButton(
-                                            verticalPadding: 12.h,
-                                            gradient: const LinearGradient(
-                                              colors: [
-                                                AppColors.accentBlue,
-                                                AppColors.accentBlue,
-                                              ],
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Text(
-                                                  "ارسال بياناتك",
-                                                  style:
-                                                      AppStyle.styleSemiBold20(
-                                                        context,
-                                                      ).copyWith(
-                                                        color: AppColors.white,
-                                                      ),
-                                                ),
-                                                SizedBox(width: 10.w),
-                                                Icon(
-                                                  color: Colors.white,
-                                                  Icons.arrow_forward_ios,
-                                                  size: 20.sp,
-                                                ),
-                                              ],
-                                            ),
-                                            
-                                            onPressed: () {
-                                              GoRouter.of(context).push(
-                                                AppRouter
-                                                    .promoterSelectingFromBottomNavBar,
-                                              );
-                                            },
-                                          ),
-
-                                          SizedBox(height: 20.h),
-                                        ],
-                                      ),
-                                    ),
+                                    child: const PromoterRegisterFormWidget(),
                                   ),
                                 ],
                               ),
@@ -219,3 +119,4 @@ class PromoterRegisterScreen extends StatelessWidget {
     );
   }
 }
+

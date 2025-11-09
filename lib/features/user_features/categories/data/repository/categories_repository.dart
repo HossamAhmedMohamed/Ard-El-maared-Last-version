@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/data_source/categories_remote_data_source.dart';
@@ -23,6 +25,7 @@ class CategoriesRepository {
           .toList();
       return Right(subCategories);
     } catch (e) {
+      log(e.toString());
       return Left(ApiErrorHandler.handle(e));
     }
   }

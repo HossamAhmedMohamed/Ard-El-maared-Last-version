@@ -194,7 +194,7 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                             backgroundColor: Colors.green,
                             textColor: Colors.white,
                           );
-                          GoRouter.of(context).push(AppRouter.resetPassword);
+                          GoRouter.of(context).pushReplacement(AppRouter.resetPassword);
                         }
 
                         if (state is VerifyCodeFailure) {

@@ -1,4 +1,6 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
 import 'package:ardualmuearid/generated/l10n.dart';
@@ -13,9 +15,15 @@ class ArdualmuearidApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => GetWishListCubit(sl<WishListRepository>()),
-
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => GetWishListCubit(sl<WishListRepository>()),
+        ),
+        BlocProvider(
+          create: (context) => GetCartItemsCubit(sl<CartRepository>()),
+        ),
+      ],
       child: ScreenUtilInit(
         builder: (context, child) {
           return MediaQuery(

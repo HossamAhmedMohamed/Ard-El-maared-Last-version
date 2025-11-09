@@ -42,39 +42,85 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
           );
         } else if (state is ProductsByCategoryLoaded) {
           final products = state.productsList;
+          final cubit = context.watch<ProductsByCategoryCubit>();
+          final bool isLoadingMore = cubit.isLoadingMore;
+          final bool hasLoadMoreError = cubit.hasLoadMoreError;
 
-          return SliverGrid.builder(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: screenWidth > 800 ? 3 : 2,
-              childAspectRatio: (0.22.w / 0.36.h).clamp(0.5, 1),
-              crossAxisSpacing: 15.w,
-              mainAxisSpacing: 10.h,
+            int extraItems = 0;
+            if (isLoadingMore) {
+              extraItems = 2;
+            } else if (hasLoadMoreError) {
+              extraItems = 1;
+            }
+
+          return SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: screenWidth > 800 ? 3 : 2,
+                childAspectRatio: (0.215.w / 0.36.h).clamp(0.5, 1),
+                crossAxisSpacing: 15.w,
+                mainAxisSpacing: 10.h,
+              ),
+              itemCount: products.length + extraItems,
+              itemBuilder: (context, index) {
+                if (index < products.length) {
+                  final product = products[index];
+                  return GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).push(
+                        AppRouter.productDetailsScreen,
+                        extra: product.id,
+                      );
+                    },
+                    child: ProductsByCategoriesGridItemBuilding(
+                      averageRating: product.avgRating,
+                      productId: product.id,
+                      currencyCode: "RS",
+                      currencySymbol: "RS",
+                      imageUrl: product.mainImage ?? '',
+                      productName: product.nameAr,
+                      originalPrice: product.price,
+                      outPrice: product.discountedPrice,
+                      onAddtoCartTap: () {},
+                      onWishListTap: () {},
+                      isInWishList: false,
+                      reviewCount: 0,
+                    ),
+                  );
+                } else if (isLoadingMore) {
+                  return const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.all(16.0),
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  );
+                } else if (hasLoadMoreError) {
+                  return Padding(
+                    padding: EdgeInsets.only(right: 15.w),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.error, color: Colors.red),
+                        TextButton(
+                          onPressed: () {
+                            context
+                                .read<ProductsByCategoryCubit>()
+                                .getProductsByCategoriesId(
+                                  categoryId: categoryId,
+                                  subCategoryId: subCategoryId,
+                                  isLoadMore: true,
+                                );
+                          },
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
+                  );
+                } 
+                 return const SizedBox();
+              },
             ),
-            itemCount: products.length,
-            itemBuilder: (context, index) {
-              final product = products[index];
-              return GestureDetector(
-                onTap: () {
-                  GoRouter.of(
-                    context,
-                  ).push(AppRouter.productDetailsScreen, extra: product.id);
-                },
-                child: ProductsByCategoriesGridItemBuilding(
-                  averageRating: product.avgRating,
-                  productId: product.id,
-                  currencyCode: "RS",
-                  currencySymbol: "RS",
-                  imageUrl: product.mainImage ?? '',
-                  productName: product.nameAr,
-                  originalPrice: product.price,
-                  outPrice: product.discountedPrice,
-                  onAddtoCartTap: () {},
-                  onWishListTap: () {},
-                  isInWishList: false,
-                  reviewCount: 0,
-                ),
-              );
-            },
           );
         } else if (state is ProductsByCategoryError) {
           return SliverToBoxAdapter(

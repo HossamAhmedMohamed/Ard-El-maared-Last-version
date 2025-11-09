@@ -60,6 +60,7 @@ class HomeRepository {
           .toList();
       return Right(categories);
     } catch (e) {
+      log(e.toString());
       return Left(ApiErrorHandler.handle(e));
     }
   }

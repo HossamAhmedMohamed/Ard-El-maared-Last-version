@@ -83,7 +83,7 @@ class BrandsWidget extends StatelessWidget {
                             aspectRatio: 167.w / 210.h,
                             child: CustomCachedNetworkImage(
                               imageUrl: brands[index].logoUrl ?? '',
-                              fit: BoxFit.contain,
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),

@@ -20,5 +20,8 @@ class EndPoints {
   static String get addToCart => 'cart/add';
   static String get removeFromCart => 'cart/';
   static String get getCartItems => 'cart';
+
+
+  static String get registerPromoter => 'auth/register/promoter';
    
 }

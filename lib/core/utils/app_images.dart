@@ -42,6 +42,14 @@ class Assets {
   /// assets/images/active_tarweeg.svg
   static const String imagesActiveTarweeg = "assets/images/active_tarweeg.svg";
 
+  /// Assets for imagesAddAdvertisementIconActive
+  /// assets/images/add_advertisement_icon_active.svg
+  static const String imagesAddAdvertisementIconActive = "assets/images/add_advertisement_icon_active.svg";
+
+  /// Assets for imagesAddAdvertisementIconInActive
+  /// assets/images/add_advertisement_icon_in_active.svg
+  static const String imagesAddAdvertisementIconInActive = "assets/images/add_advertisement_icon_in_active.svg";
+
   /// Assets for imagesAddOffer
   /// assets/images/add_offer.svg
   static const String imagesAddOffer = "assets/images/add_offer.svg";
@@ -193,6 +201,10 @@ class Assets {
   /// Assets for imagesEditInfo
   /// assets/images/edit_info.svg
   static const String imagesEditInfo = "assets/images/edit_info.svg";
+
+  /// Assets for imagesEiPlus
+  /// assets/images/ei_plus.svg
+  static const String imagesEiPlus = "assets/images/ei_plus.svg";
 
   /// Assets for imagesEmptyCartX
   /// assets/images/empty_cart-x.png

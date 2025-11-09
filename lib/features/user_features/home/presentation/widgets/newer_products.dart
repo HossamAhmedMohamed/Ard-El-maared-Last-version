@@ -116,16 +116,7 @@ class _NewerProductsState extends State<NewerProducts> {
                                 imageUrl: product.mainImage ?? '',
                                 productName: product.nameAr,
                                 originalPrice: product.price,
-                                outPrice: product.discountedPrice,
-                                onAddtoCartTap: () {
-                                  // context.read<AddCartCubit>().addToCart(
-                                  //   productId: product.id.toString(),
-                                  //   title: product.name,
-                                  //   price: product.prices.price,
-                                  //   image: product.images[0].thumbnail,
-                                  //   quantity: 1,
-                                  // );
-                                },
+                                outPrice: product.discountedPrice,               
                               ),
                             ),
                           ),

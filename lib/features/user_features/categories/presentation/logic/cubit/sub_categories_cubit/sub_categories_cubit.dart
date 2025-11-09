@@ -10,10 +10,7 @@ class SubCategoriesCubit extends Cubit<SubCategoriesState> {
   SubCategoriesCubit(this.categoriesRepository) : super(SubCategoriesInitial());
   final CategoriesRepository categoriesRepository;
 
-  Future<void> getSubCategoriesByCategoryId({
-   
-    required String id,
-  }) async {
+  Future<void> getSubCategoriesByCategoryId({required String id}) async {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
     emit(SubCategoriesLoading());

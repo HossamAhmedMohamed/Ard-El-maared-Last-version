@@ -65,8 +65,8 @@ class _LoginFormUserState extends State<LoginFormUser> {
               if (value == null || value.isEmpty) {
                 return 'يرجى إدخال كلمة المرور';
               }
-              if (value.length < 9) {
-                return 'يجب أن تكون كلمة المرور 9 أحرف على الأقل';
+              if (value.length < 8) {
+                return 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
               }
               return null;
             },

@@ -3,6 +3,10 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/remove_from_cart_cubit/remove_from_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/sub_models/variations.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
@@ -14,9 +18,11 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/p
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_widget_skeletonizer.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
   const ProductDetailsScreen({super.key, required this.productId});
@@ -78,6 +84,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final List<String> variationIds = [
+      if (selectedColor?.id != null) selectedColor!.id,
+      if (selectedSize?.id != null) selectedSize!.id,
+    ];
     final screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
@@ -130,7 +140,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     ),
                                     child: CustomCachedNetworkImage(
                                       imageUrl: prodct.galleryImages[index],
-                                      fit: BoxFit.fill,
+                                      fit: BoxFit.cover,
                                     ),
                                   );
                                 },
@@ -141,10 +151,18 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               left: 20.w,
                               top: 8.h,
                               child:
-                                  BlocBuilder<
+                                  BlocConsumer<
                                     AddOrRemoveFromWishlistCubit,
                                     AddOrRemoveFromWishlistState
                                   >(
+                                    listener: (context, state) {
+                                      if(state is AddToWishlistLoaded){
+                                        context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
+                                      }
+                                      if (state is RemoveFromCartCubit) {
+                                        context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
+                                      }
+                                    },
                                     builder: (context, state) {
                                       bool isInWishlist = false;
 
@@ -366,33 +384,145 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ProductIdRatings(screenWidth: screenWidth),
 
                             SizedBox(height: 20.h),
-                            SizedBox(
-                              width: double.infinity,
-                              child: CustomElevatedButton(
-                                verticalPadding: 15.h,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'أضف للعربة',
-                                      style: AppStyle.styleSemiBold16(context)
-                                          .copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.white,
+                            BlocConsumer<AddToCartCubit, AddToCartState>(
+                              listener: (context, state) {
+                                if (state is AddToCartSuccess &&
+                                    state.productId == widget.productId) {
+                                  context
+                                      .read<GetCartItemsCubit>()
+                                      .getCartItems();
+                                  Fluttertoast.showToast(
+                                    gravity: ToastGravity.TOP,
+                                    backgroundColor: AppColors.accentBlue,
+                                    textColor: Colors.white,
+                                    fontSize: 16.sp,
+                                    msg: "تمت اضافة المنتج للسلة",
+                                  );
+                                }
+
+                                if (state is AddToCartError) {
+                                  Fluttertoast.showToast(
+                                    gravity: ToastGravity.TOP,
+                                    textColor: Colors.white,
+                                    backgroundColor: Colors.red,
+                                    msg: state.error.message,
+                                    fontSize: 16.sp,
+                                  );
+                                }
+                              },
+                              builder: (context, state) {
+                                if (state is AddToCartSuccess &&
+                                    state.productId == widget.productId) {
+                                  return SizedBox(
+                                    width: double.infinity,
+                                    child: CustomElevatedButton(
+                                      verticalPadding: 15.h,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'أضف للعربة',
+                                            style:
+                                                AppStyle.styleSemiBold16(
+                                                  context,
+                                                ).copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Colors.white,
+                                                ),
                                           ),
-                                    ),
 
-                                    SizedBox(width: 8.w),
+                                          SizedBox(width: 8.w),
 
-                                    SvgPicture.asset(
-                                      Assets.imagesShoppingCartWhite,
-                                      width: 22.w,
-                                      height: 22.h,
+                                          SvgPicture.asset(
+                                                Assets.imagesShoppingCartWhite,
+                                                width: 22.w,
+                                                height: 22.h,
+                                              )
+                                              .animate()
+                                              .shake(
+                                                hz: 4,
+                                                rotation: 0.1,
+                                                duration: 300.ms,
+                                              )
+                                              .then(delay: 100.ms)
+                                              .slideY(
+                                                begin: -0.3,
+                                                duration: 400.ms,
+                                                curve: Curves.bounceOut,
+                                              ),
+                                        ],
+                                      ),
+                                      onPressed: () {
+                                        if (variationIds.isNotEmpty) {
+                                          context
+                                              .read<AddToCartCubit>()
+                                              .addToCart(
+                                                productId: widget.productId,
+                                                quantity: counter,
+                                                variationsId: variationIds,
+                                              );
+                                        } else {
+                                          context
+                                              .read<AddToCartCubit>()
+                                              .addToCart(
+                                                productId: widget.productId,
+                                                quantity: counter,
+                                              );
+                                        }
+                                      },
                                     ),
-                                  ],
-                                ),
-                                onPressed: () {},
-                              ),
+                                  );
+                                }
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: CustomElevatedButton(
+                                    verticalPadding: 15.h,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          'أضف للعربة',
+                                          style:
+                                              AppStyle.styleSemiBold16(
+                                                context,
+                                              ).copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                color: Colors.white,
+                                              ),
+                                        ),
+
+                                        SizedBox(width: 8.w),
+
+                                        SvgPicture.asset(
+                                          Assets.imagesShoppingCartWhite,
+                                          width: 22.w,
+                                          height: 22.h,
+                                        ),
+                                      ],
+                                    ),
+                                    onPressed: () {
+                                      if (variationIds.isNotEmpty) {
+                                        context
+                                            .read<AddToCartCubit>()
+                                            .addToCart(
+                                              productId: widget.productId,
+                                              quantity: counter,
+                                              variationsId: variationIds,
+                                            );
+                                      } else {
+                                        context
+                                            .read<AddToCartCubit>()
+                                            .addToCart(
+                                              productId: widget.productId,
+                                              quantity: counter,
+                                            );
+                                      }
+                                    },
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),

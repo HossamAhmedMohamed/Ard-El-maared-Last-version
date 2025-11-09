@@ -23,13 +23,13 @@ class CategoryHomeModel {
 
   factory CategoryHomeModel.fromJson(Map<String, dynamic> json) {
     return CategoryHomeModel(
-      id: json['id'],
-      name: json['name'],
-      slug: json['slug'],
-      isActive: json['isActive'],
-      isHidden: json['isHidden'],
-      imageUrl: json['imageUrl'],
-      imagePublicId: json['imagePublicId'],
+      id: json['id'] ?? "",
+      name: json['name'] ?? "",
+      slug: json['slug'] ?? "",
+      isActive: json['isActive'] ?? false,
+      isHidden: json['isHidden'] ?? false,
+      imageUrl: json['imageUrl'] ?? "",
+      imagePublicId: json['imagePublicId'] ?? "",
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
     );

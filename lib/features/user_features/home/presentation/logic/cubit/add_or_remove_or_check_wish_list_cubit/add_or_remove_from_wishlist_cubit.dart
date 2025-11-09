@@ -24,8 +24,10 @@ class AddOrRemoveFromWishlistCubit extends Cubit<AddOrRemoveFromWishlistState> {
     );
     if (isClosed) return;
     result.fold(
-      (error) => emit(AddToWishlistError(error: error)),
-      (data) => emit(AddToWishlistLoaded()),
+      (error) => emit(AddToWishlistError(error: error , productId: productId)),
+      (data) => emit(AddToWishlistLoaded(
+        productId: productId
+      )),
     );
   }
 
@@ -44,8 +46,8 @@ class AddOrRemoveFromWishlistCubit extends Cubit<AddOrRemoveFromWishlistState> {
     );
     if (isClosed) return;
     result.fold(
-      (error) => emit(RemoveFromWishlistError(error: error)),
-      (data) => emit(RemoveFromWishlistLoaded()),
+      (error) => emit(RemoveFromWishlistError(error: error , productId: productId)),
+      (data) => emit(RemoveFromWishlistLoaded(productId: productId)),
     );
   }
 
