@@ -38,7 +38,7 @@ class ProductsHomeCubit extends Cubit<ProductsHomeState> {
       emit(ProductsHomeSuccess(productsList: allProducts));
     }
     final result = await homeRepository.getProducts(
-      token: token!,
+      token: token ?? "",
 
       page: currentPage,
       limit: limit,

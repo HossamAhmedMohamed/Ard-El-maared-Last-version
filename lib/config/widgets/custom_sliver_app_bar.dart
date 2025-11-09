@@ -1,6 +1,10 @@
+import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
+import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -48,7 +52,7 @@ class CustomSliverAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     return SliverAppBar(
-     toolbarHeight: toolbarHeight ?? kToolbarHeight,
+      toolbarHeight: toolbarHeight ?? kToolbarHeight,
       expandedHeight: appBarHeight ?? (screenWidth >= 600 ? 225.0.h : 195.0.h),
       collapsedHeight: collapsedHeight,
       // toolbarHeight: 70,
@@ -80,43 +84,75 @@ class CustomSliverAppBar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // SizedBox(width: 16.w),
-                GestureDetector(
-                  onTap: () {
-                    GoRouter.of(context).push(AppRouter.notificationScreen);
-                  },
-                  child: SvgPicture.asset(
-                    Assets.imagesNotifications,
-                    width: 28.w,
-                    height: 28.h,
+                SizedBox(
+                  height: 35.h,
+                  child: Stack(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).push(AppRouter.notificationScreen);
+                        },
+                        child: SvgPicture.asset(
+                          Assets.imagesNotifications,
+                          width: 28.w,
+                          height: 28.h,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
 
                 SizedBox(width: 16.w),
 
-                isShoppingCartShown ?? true
-                    ? SizedBox(
-                        height: 40.h,
-                        child: Center(
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  GoRouter.of(
-                                    context,
-                                  ).push(AppRouter.cartScreen);
-                                },
-                                child: SvgPicture.asset(
-                                  Assets.imagesCart,
-                                  width: 32.w,
-                                  height: 32.h,
-                                ),
-                              ),
-                            ],
-                          ),
+                SizedBox(
+                  height: 40.h,
+                  child: Stack(
+                     
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).push(AppRouter.cartScreen);
+                        },
+                        child: SvgPicture.asset(
+                          Assets.imagesCart,
+                          width: 32.w,
+                          height: 32.h,
                         ),
-                      )
-                    : Container(),
+                      ),
+
+                      BlocBuilder<GetCartItemsCubit, GetCartItemsState>(
+                        builder: (context, state) {
+                          if (state is GetCartItemsSuccess) {
+                            return state.cartItems.isEmpty
+                                ? const SizedBox.shrink()
+                                : Positioned(
+                                    top: -11.h,
+                                    right: -6.w,
+                                    child: Container(
+                                      // width: 10,
+                                      // height: 10,
+                                      padding: EdgeInsets.all(6.r),
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: AppColors.accentBlue,
+                                      ),
+                                      child: Text(
+                                        state.cartItems.length.toString(),
+                                        style: AppStyle.styleRegular12(context)
+                                            .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
+                                    ),
+                                  );
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
 
                 // SizedBox(
                 //   width:

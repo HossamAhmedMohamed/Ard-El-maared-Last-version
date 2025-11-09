@@ -17,6 +17,8 @@ import 'package:ardualmuearid/features/merchant_features/orders_merchant/present
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/data/repository/auth_promoter_repository.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/logic/cubit/promoter_register_cubit/promoter_register_cubit.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/pending_promoter_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/presentation/screens/promoter_register_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/screens/promoter_product_details.dart';
@@ -46,6 +48,11 @@ import 'package:ardualmuearid/features/user_features/auth/features/normal_login_
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/register_cubit/register_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/cart_items_total_and_count_cubit/cart_items_total_and_count_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/remove_from_cart_cubit/remove_from_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/update_cart_quantity_cubit/update_cart_quantity_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
@@ -237,6 +244,9 @@ class RouterGenerator {
                 create: (context) =>
                     AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
               ),
+              BlocProvider(
+                create: (context) => AddToCartCubit(sl<CartRepository>()),
+              ),
             ],
             child: ProductDetailsScreen(productId: extra),
           );
@@ -285,7 +295,23 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.cartScreen,
         name: AppRouter.cartScreen,
-        builder: (context, state) => const CartScreen(),
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => RemoveFromCartCubit(sl<CartRepository>()),
+            ),
+            BlocProvider(
+              create: (context) =>
+                  CartItemsTotalAndCountCubit(sl<CartRepository>()),
+            ),
+
+            BlocProvider(
+              create: (context) =>
+                  UpdateCartQuantityCubit(sl<CartRepository>()),
+            ),
+          ],
+          child: const CartScreen(),
+        ),
       ),
 
       GoRoute(
@@ -315,9 +341,8 @@ class RouterGenerator {
         path: AppRouter.favouritesScreen,
         name: AppRouter.favouritesScreen,
         builder: (context, state) => BlocProvider(
-          create: (context) => RemoveFromWishListCubit(
-            sl<WishListRepository>(),
-          ),
+          create: (context) =>
+              RemoveFromWishListCubit(sl<WishListRepository>()),
           child: const FavouriteScreen(),
         ),
       ),
@@ -420,7 +445,11 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.promoterRegister,
         name: AppRouter.promoterRegister,
-        builder: (context, state) => const PromoterRegisterScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              PromoterRegisterCubit(sl<AuthPromoterRepository>()),
+          child: const PromoterRegisterScreen(),
+        ),
       ),
 
       GoRoute(

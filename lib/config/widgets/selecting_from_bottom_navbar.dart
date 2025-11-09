@@ -1,4 +1,5 @@
 import 'package:ardualmuearid/config/widgets/bottom_nav_bar.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/categories_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/home_screen.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
@@ -28,7 +29,7 @@ class _SelectingFromBottomNavBarState extends State<SelectingFromBottomNavBar> {
     PlatformsScreen(),
     CategoriesScreen(),
     HomeScreen(),
-    OrdersScreen(),
+    AddAdvertisementFirstScreen(),
     ProfileScreen(),
     // ReelsScreen(),
     // MyCartScreen(),

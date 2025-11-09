@@ -14,7 +14,7 @@ class HomeBrandsCubit extends Cubit<HomeBrandsState> {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
     emit(HomeBrandsLoading());
-    final result = await homeBrandsRepository.getAllBrands(token: token!);
+    final result = await homeBrandsRepository.getAllBrands(token: token ?? "");
     if (isClosed) return;
     result.fold(
       (error) {

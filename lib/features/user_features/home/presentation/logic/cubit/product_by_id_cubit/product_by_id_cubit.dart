@@ -16,7 +16,7 @@ class ProductByIdCubit extends Cubit<ProductByIdState> {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
     emit(ProductByIdLoading());
-    final result = await homeRepository.getProductById(token: token!, id: id);
+    final result = await homeRepository.getProductById(token: token ?? "", id: id);
     if (isClosed) return;
     result.fold(
       (error) => emit(ProductByIdError(error: error)),

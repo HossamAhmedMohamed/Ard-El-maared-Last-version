@@ -15,7 +15,7 @@ class HomeCategoriesCubit extends Cubit<HomeCategoriesState> {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
     emit(HomeCategoriesLoading());
-    final result = await homeRepository.getAllCategories(token: token!);
+    final result = await homeRepository.getAllCategories(token: token ?? "");
     if (isClosed) return;
     result.fold(
       (l) => emit(HomeCategoriesFailure(error: l)),

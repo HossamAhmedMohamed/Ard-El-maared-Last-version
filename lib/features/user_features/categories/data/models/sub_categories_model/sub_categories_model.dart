@@ -23,13 +23,13 @@ class SubCategoriesModel {
 
   factory SubCategoriesModel.fromJson(Map<String, dynamic> json) {
     return SubCategoriesModel(
-      id: json['id'],
-      name: json['name'],
-      slug: json['slug'],
-      isActive: json['isActive'],
-      isHidden: json['isHidden'],
-      categoryId: json['categoryId'],
-      category: CategoryModel.fromJson(json['category']),
+      id: json['id'] ?? "",
+      name: json['name'] ?? "",
+      slug: json['slug'] ?? "",
+      isActive: json['isActive'] ?? false,
+      isHidden: json['isHidden'] ?? false,
+      categoryId: json['categoryId'] ?? "",
+      category: CategoryModel.fromJson(json['category'] ?? {}),
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
     );
@@ -75,13 +75,13 @@ class CategoryModel {
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
     return CategoryModel(
-      id: json['id'],
-      name: json['name'],
-      slug: json['slug'],
-      isActive: json['isActive'],
-      isHidden: json['isHidden'],
-      imageUrl: json['imageUrl'],
-      imagePublicId: json['imagePublicId'],
+      id: json['id'] ?? "",
+      name: json['name'] ?? "",
+      slug: json['slug'] ?? "",
+      isActive: json['isActive'] ?? false,
+      isHidden: json['isHidden'] ?? false,
+      imageUrl: json['imageUrl'] ?? "",
+      imagePublicId: json['imagePublicId'] ?? "",
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
     );

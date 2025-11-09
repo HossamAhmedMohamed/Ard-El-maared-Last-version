@@ -52,31 +52,13 @@ class GridItemBuilding extends StatelessWidget {
             aspectRatio: 1.0,
             child: Stack(
               children: [
-                CachedNetworkImage(
-                  fit: BoxFit.cover,
-                  imageUrl: imageUrl,
-                  imageBuilder: (context, imageProvider) => Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8.0),
-                      image: DecorationImage(
-                        image: imageProvider,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  placeholder: (context, url) => Skeletonizer(
-                    enabled: true,
-                    child: AspectRatio(
+              AspectRatio(
                       aspectRatio: 1.0,
                       child: Image.asset(
                         Assets.imagesPerfuiemOrange,
                         fit: BoxFit.cover,
                       ),
                     ),
-                  ),
-                  errorWidget: (context, url, error) =>
-                      const Center(child: Icon(Icons.error)),
-                ),
 
                 Positioned(
                   left: 10.w,

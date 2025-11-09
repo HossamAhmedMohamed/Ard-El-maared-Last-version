@@ -1,12 +1,16 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class GridItemBuildingHome extends StatelessWidget {
@@ -17,7 +21,7 @@ class GridItemBuildingHome extends StatelessWidget {
   final num reviewCount;
   final String outPrice;
   final String productId;
-  final VoidCallback onAddtoCartTap;
+ 
   final String currencyCode;
   final String currencySymbol;
   const GridItemBuildingHome({
@@ -25,7 +29,6 @@ class GridItemBuildingHome extends StatelessWidget {
     required this.imageUrl,
     required this.productName,
     required this.originalPrice,
-    required this.onAddtoCartTap,
     required this.averageRating,
     required this.outPrice,
     required this.productId,
@@ -136,33 +139,93 @@ class GridItemBuildingHome extends StatelessWidget {
                 Positioned(
                   left: 10.w,
                   bottom: 12.h,
-                  child: GestureDetector(
-                    onTap: () {
-                      // GoRouter.of(
-                      //   context,
-                      // ).push(AppRouter.productDetails, extra: productId);
+                  child: BlocConsumer<AddToCartCubit, AddToCartState>(
+                    listener: (context, state) {
+                      if (state is AddToCartSuccess &&
+                          state.productId == productId) {
+                        context.read<GetCartItemsCubit>().getCartItems();
+                        Fluttertoast.showToast(
+                          gravity: ToastGravity.TOP,
+                          backgroundColor: AppColors.accentBlue,
+                          textColor: Colors.white,
+                          fontSize: 16.sp,
+                          msg: "تمت اضافة المنتج للسلة",
+                        );
+                      }
                     },
-                    child: Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withAlpha(70),
-                            spreadRadius: 1,
-                            blurRadius: 1,
-                            offset: Offset(0, 2.h),
+                    builder: (context, state) {
+                      if (state is AddToCartSuccess &&
+                          state.productId == productId) {
+                        return GestureDetector(
+                              onTap: () {
+                                context.read<AddToCartCubit>().addToCart(
+                                  productId: productId,
+                                  quantity: 1,
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(6.r),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withAlpha(70),
+                                      spreadRadius: 1,
+                                      blurRadius: 1,
+                                      offset: Offset(0, 2.h),
+                                    ),
+                                  ],
+                                ),
+                                child: SvgPicture.asset(
+                                  Assets.imagesAddToCart,
+                                  width: 30.w,
+                                  height: 30.h,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            )
+                            .animate()
+                            .shake(hz: 4, rotation: 0.1, duration: 300.ms)
+                            .then(delay: 100.ms)
+                            .slideY(
+                              begin: -0.3,
+                              duration: 400.ms,
+                              curve: Curves.bounceOut,
+                            );
+                      }
+                      return GestureDetector(
+                        onTap: () async {
+                          await context.read<AddToCartCubit>().addToCart(
+                            productId: productId,
+                            quantity: 1,
+                          );
+
+                          context.read<GetCartItemsCubit>().getCartItems();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(6.r),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withAlpha(70),
+                                spreadRadius: 1,
+                                blurRadius: 1,
+                                offset: Offset(0, 2.h),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: SvgPicture.asset(
-                        Assets.imagesAddToCart,
-                        width: 30.w,
-                        height: 30.h,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+                          child: SvgPicture.asset(
+                            Assets.imagesAddToCart,
+                            width: 30.w,
+                            height: 30.h,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
 

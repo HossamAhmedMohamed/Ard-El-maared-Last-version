@@ -1,6 +1,10 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
+import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
@@ -35,8 +39,11 @@ class HomeScreen extends StatelessWidget {
         ),
 
         BlocProvider(
-          create: (context) => AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
+          create: (context) =>
+              AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
         ),
+
+        BlocProvider(create: (context) => AddToCartCubit(sl<CartRepository>())),
       ],
       child: const HomeScreenBody(),
     );
@@ -56,6 +63,8 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
     context.read<HomeCategoriesCubit>().getCategories();
     context.read<HomeBrandsCubit>().fetchAllBrands();
     context.read<ProductsHomeCubit>().getProducts();
+    context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
+    context.read<GetCartItemsCubit>().getCartItems();
     super.initState();
   }
 

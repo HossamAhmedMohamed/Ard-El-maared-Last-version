@@ -56,19 +56,26 @@ class HomeSliverAppBar extends StatelessWidget {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: 'مرحبا بك , ',
+                              text: 'مرحبا بك ',
                               style: AppStyle.styleRegular15(context).copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: const Color(0xFF6C6C89),
                               ),
                             ),
-                            TextSpan(
-                              text: 'محمد',
-                              style: AppStyle.styleRegular15(context).copyWith(
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.accentBlue,
-                              ),
-                            ),
+                            // TextSpan(
+                            //   text: 'مرحبا بك , ',
+                            //   style: AppStyle.styleRegular15(context).copyWith(
+                            //     fontWeight: FontWeight.w500,
+                            //     color: const Color(0xFF6C6C89),
+                            //   ),
+                            // ),
+                            // TextSpan(
+                            //   text: 'محمد',
+                            //   style: AppStyle.styleRegular15(context).copyWith(
+                            //     fontWeight: FontWeight.w500,
+                            //     color: AppColors.accentBlue,
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),

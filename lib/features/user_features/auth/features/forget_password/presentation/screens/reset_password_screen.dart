@@ -119,8 +119,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         if (value == null || value.isEmpty) {
                           return 'يرجى إدخال كلمة المرور';
                         }
-                        if (value.length < 9) {
-                          return 'يجب أن تكون كلمة المرور 9 أحرف على الأقل';
+                        if (value.length < 8) {
+                          return 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
                         }
                         return null;
                       },
@@ -176,7 +176,20 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           backgroundColor: AppColors.accentBlue,
                           verticalPadding: 13.h,
                           elevation: 0,
-                          onPressed: state is ResetPasswordLoading ? (){} : () {},
+                          onPressed: state is ResetPasswordLoading
+                              ? () {}
+                              : () {
+                                  if (!_formKey.currentState!.validate()) {
+                                    return;
+                                  }
+                                  context
+                                      .read<ResetPasswordCubit>()
+                                      .resetPassword(
+                                        newPassword: passwordController.text,
+                                        confirmPassword:
+                                            confirmPasswordController.text,
+                                      );
+                                },
                           child: state is ResetPasswordLoading
                               ? SizedBox(
                                   width: 20.w,

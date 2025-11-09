@@ -67,9 +67,9 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
               _buildNavItem(
                 3,
                 widget.selectedIndex == 3
-                    ? Assets.imagesActiveCart
-                    : Assets.imagesCart,
-                'الطلبات',
+                    ? Assets.imagesAddAdvertisementIconActive
+                    : Assets.imagesAddAdvertisementIconInActive,
+                'اضف إعلان',
               ),
 
               _buildNavItem(
