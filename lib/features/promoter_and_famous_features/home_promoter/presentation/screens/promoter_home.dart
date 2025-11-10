@@ -1,56 +1,74 @@
+import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
-import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/fast_tarweeg_summary.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/sliver_grid_view_tarweej_products.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/fake_categories_model.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/newer_promoter_products.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
+import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/auctions_and_competetions_widget.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/brands_widget.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
-import 'package:ardualmuearid/routing/app_router.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/show_your_advertisement_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 class PromoterHomeScreen extends StatelessWidget {
   const PromoterHomeScreen({super.key});
 
-  static List<FakeCategoriesModel> categories = [
-    FakeCategoriesModel(
-        onTap: () {
-        
-      },
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    FakeCategoriesModel(
-        onTap: () {
-        
-      },
-      title: "اللوحات التشكيلية",
-      image: Assets.imagesShaperDrawer,
-    ),
-    FakeCategoriesModel(
-        onTap: () {
-        
-      },
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    FakeCategoriesModel(
-        onTap: () {
-        
-      },
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-    FakeCategoriesModel(
-        onTap: () {
-        
-      },
-      title: "المنتجات الصينية",
-      image: Assets.imagesChineseProducts,
-    ),
-  ];
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => HomeCategoriesCubit(sl<HomeRepository>()),
+        ),
+        BlocProvider(
+          create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) => ProductsHomeCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) =>
+              AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(create: (context) => AddToCartCubit(sl<CartRepository>())),
+      ],
+      child: const PromoterHomeScreenBody(),
+    );
+  }
+}
+
+class PromoterHomeScreenBody extends StatefulWidget {
+  const PromoterHomeScreenBody({super.key});
+
+  @override
+  State<PromoterHomeScreenBody> createState() => _PromoterHomeScreenBodyState();
+}
+
+class _PromoterHomeScreenBodyState extends State<PromoterHomeScreenBody> {
+  @override
+  void initState() {
+    context.read<HomeCategoriesCubit>().getCategories();
+    context.read<HomeBrandsCubit>().fetchAllBrands();
+    context.read<ProductsHomeCubit>().getProducts();
+    context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
+    context.read<GetCartItemsCubit>().getCartItems();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -65,19 +83,10 @@ class PromoterHomeScreen extends StatelessWidget {
           readOnly: true,
         ),
 
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-        FastTarweegSummary(screenWidth: screenWidth),
-        SliverToBoxAdapter(child: SizedBox(height: 25.h)),
-
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Image.asset(Assets.imagesHomeDiscount, fit: BoxFit.cover),
-          ),
-        ),
+        SliverToBoxAdapter(child: SizedBox(height: 10.h)),
+        const ShowYourAdvertisementWidget(),
 
         SliverToBoxAdapter(child: SizedBox(height: 25.h)),
-
         SliverToBoxAdapter(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,269 +97,35 @@ class PromoterHomeScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "الاقسام",
+                      "المعارض",
                       style: AppStyle.styleSemiBold20(
                         context,
                       ).copyWith(color: AppColors.black),
                     ),
 
-                    Text(
-                      "عرض الكل",
-                      style: AppStyle.styleRegular13(context).copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF989898),
-                      ),
-                    ),
+                    // Text(
+                    //   "عرض الكل",
+                    //   style: AppStyle.styleRegular13(context).copyWith(
+                    //     fontWeight: FontWeight.w500,
+                    //     color: const Color(0xFF989898),
+                    //   ),
+                    // ),
                   ],
-                ),
-              ),
-
-              SizedBox(height: 15.h),
-
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-
-                child: SizedBox(
-                  height: screenWidth >= 640 ? 170.h : 140.h,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: List.generate(
-                      categories.length,
-                      (index) => Padding(
-                        padding: EdgeInsets.only(
-                          right: index == 0 ? 10.w : 0.w,
-                          left: index == categories.length - 1
-                              ? 4.w
-                              : screenWidth >= 800
-                              ? 20.w
-                              : 10.w,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 73.w,
-                              height: 71.h,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                border: Border.all(
-                                  color: const Color(0xFFD1D1DB),
-                                  width: 1.w,
-                                ),
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  categories[index].image,
-
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-                            Center(
-                              child: SizedBox(
-                                width: screenWidth >= 800 ? 130.w : 100.w,
-                                child: Text(
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  categories[index].title,
-                                  style: AppStyle.styleRegular13(context)
-                                      .copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: AppColors.accentBlue,
-                                      ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
                 ),
               ),
             ],
           ),
         ),
 
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      GoRouter.of(context).push(AppRouter.auctionScreen);
-                    },
-                    child: Container(
-                      // height: 80.h,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF00B548),
+        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
-                      child: Stack(
-                        children: [
-                          Center(
-                            child: Padding(
-                              padding: EdgeInsets.only(right: 12.w),
-                              child: Row(
-                                children: [
-                                  Image.asset(
-                                    Assets.imagesHammer,
-                                    width: 30.w,
-                                    height: 30.h,
-                                    fit: BoxFit.contain,
-                                  ),
+        CategoriesHomeWidget(screenWidth: screenWidth),
 
-                                  // SizedBox(width: 12.w),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 12.w,
-                                        vertical: 20.h,
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            "مزادات ومسابقات",
-                                            style:
-                                                AppStyle.styleRegular13(
-                                                  context,
-                                                ).copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.white,
-                                                ),
-                                          ),
+        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-                                          Text(
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            " أرض المعارض",
-                                            style:
-                                                AppStyle.styleRegular13(
-                                                  context,
-                                                ).copyWith(
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.white,
-                                                ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+        AuctionsAndCompetetionsWidget(screenWidth: screenWidth),
 
-                          Positioned(
-                            bottom: -45.w,
-                            left: 0.w,
-                            top: 0,
-                            child: Image.asset(
-                              fit: BoxFit.cover,
-                              width: 63.w,
-                              height: 114.h,
-                              Assets.imagesShadowLogoMazadat,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Container(
-                    // height: 80.h,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFCAA307),
-
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Stack(
-                      children: [
-                        Center(
-                          child: Padding(
-                            padding: EdgeInsets.only(right: 12.w),
-                            child: Row(
-                              children: [
-                                Align(
-                                  alignment: Alignment.topRight,
-                                  child: Image.asset(
-                                    Assets.imagesStar,
-                                    width: 30.w,
-                                    height: 30.h,
-                                    fit: BoxFit.contain,
-                                  ),
-                                ),
-
-                                Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 12.w,
-                                    vertical: 20.h,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "معرض",
-                                        style: AppStyle.styleRegular13(context)
-                                            .copyWith(
-                                              fontWeight: FontWeight.w500,
-                                              color: Colors.white,
-                                            ),
-                                      ),
-
-                                      Text(
-                                        "المشاهير",
-                                        style: AppStyle.styleRegular13(context)
-                                            .copyWith(
-                                              fontWeight: FontWeight.w500,
-                                              color: Colors.white,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        Positioned(
-                          bottom: -45.w,
-                          left: 10,
-                          top: 0,
-                          child: Image.asset(
-                            fit: BoxFit.cover,
-                            width: 63.w,
-                            height: 114.h,
-                            Assets.imagesShadowLogoMazadat,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-
+       
         SliverToBoxAdapter(child: SizedBox(height: 30.h)),
 
         SliverToBoxAdapter(
@@ -360,11 +135,10 @@ class PromoterHomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "روج الان",
-                  style: AppStyle.styleSemiBold20(context).copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF2F2E41),
-                  ),
+                  "احدث المنتجات",
+                  style: AppStyle.styleSemiBold20(
+                    context,
+                  ).copyWith(color: AppColors.black),
                 ),
 
                 Text(
@@ -381,13 +155,38 @@ class PromoterHomeScreen extends StatelessWidget {
 
         SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: 15.w),
-          sliver: SliverGridViewProductsTarweejBuilding(
-            screenWidth: screenWidth,
-            screenHeight: screenHeight,
+        NewerPromoterProducts(screenWidth: screenWidth, screenHeight: screenHeight),
+
+        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "أفضل الماركات",
+                  style: AppStyle.styleSemiBold20(
+                    context,
+                  ).copyWith(color: AppColors.black),
+                ),
+
+                Text(
+                  "عرض الكل",
+                  style: AppStyle.styleRegular13(context).copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: const Color(0xFF989898),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
+
+        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+        BrandsWidget(screenWidth: screenWidth, screenHeight: screenHeight),
 
         SliverToBoxAdapter(
           child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),

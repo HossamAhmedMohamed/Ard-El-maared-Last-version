@@ -2,6 +2,7 @@ import 'package:ardualmuearid/core/api/api_consumer.dart';
 import 'package:ardualmuearid/core/api/dio_consumer.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/data/data_source/auth_promote_remote_data_source.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/data/data_source/tarweeg_promoter_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/data_source/forget_password_user_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/data_source/login_and_register_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/data_source/cart_remote_data_source.dart';
@@ -39,5 +40,9 @@ Future<void> initNetworking() async {
 
     sl.registerLazySingleton<AuthPromoteRemoteDataSource>(
     () => AuthPromoteRemoteDataSource(apiConsumer: sl()),
+  );
+
+  sl.registerLazySingleton<TarweegPromoterRemoteDataSource>(
+    () => TarweegPromoterRemoteDataSource(apiConsumer: sl()),
   );
 }

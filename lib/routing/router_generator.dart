@@ -24,9 +24,15 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promote
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/screens/promoter_product_details.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/on_boarding_promoter/presentation/screens/promoter_on_boarding.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/platforms_promoter/presentation/screens/promoter_platform_details_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/data/repository/tarweej_promoter_repository.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/logic/get_promoted_products_cubit/get_promoted_products_cubit.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/logic/promoter_tarweej_product_cubit/promoter_tarwwj_product_cubit.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/create_code_for_promoting_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/earning_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/platform_for_promoting_sharing.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/product_for_promoting_screen.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/promoted_platforms.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/promoted_products.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_second_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_third_screen.dart';
@@ -70,6 +76,7 @@ import 'package:ardualmuearid/features/user_features/competitions/presentation/s
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/remove_from_wish_list_cubit/remove_from_wish_list_cubit.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/screens/favourite_screen.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
@@ -94,7 +101,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: AppRouter.onBoading,
+    initialLocation: AppRouter.promoterSelectingFromBottomNavBar,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -467,13 +474,63 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.promoterProductDetailsScreen,
         name: AppRouter.promoterProductDetailsScreen,
-        builder: (context, state) => const PromoterProductDetails(),
+        builder: (context, state) {
+          final extra = state.extra as String;
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) => ProductByIdCubit(sl<HomeRepository>()),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
+              ),
+              BlocProvider(
+                create: (context) => AddToCartCubit(sl<CartRepository>()),
+              ),
+            ],
+            child: PromoterProductDetails(productId: extra),
+          );
+        },
       ),
 
       GoRoute(
         path: AppRouter.productForPromotingScreen,
         name: AppRouter.productForPromotingScreen,
-        builder: (context, state) => const ProductForPromotingScreen(),
+        builder: (context, state) {
+          final extra = state.extra as ProductResponseModel;
+          return BlocProvider(
+            create: (context) =>
+                PromoterTarwwjProductCubit(sl<TarweejPromoterRepository>()),
+            child: ProductForPromotingScreen(product: extra),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRouter.promoterEarningScreen,
+        name: AppRouter.promoterEarningScreen,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              PromoterTarwwjProductCubit(sl<TarweejPromoterRepository>()),
+          child: const EarningScreenPromoter(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.promotedProductsScreen,
+        name: AppRouter.promotedProductsScreen,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              GetPromotedProductsCubit(sl<TarweejPromoterRepository>()),
+          child: const PromotedProducts(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.promotedPlatformsScreen,
+        name: AppRouter.promotedPlatformsScreen,
+        builder: (context, state) => const PromotedPlatforms(),
       ),
 
       GoRoute(

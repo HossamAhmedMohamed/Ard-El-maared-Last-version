@@ -54,7 +54,7 @@ class _PromoterCustomBottomNavBarState extends State<PromoterCustomBottomNavBar>
                 widget.selectedIndex == 1
                     ? Assets.imagesActiveMenuNavBar
                     : Assets.imagesInActiveMenuNavBar,
-                'الاقسام',
+                'المعارض',
               ),
 
               widget.selectedIndex == 2

@@ -54,7 +54,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                 widget.selectedIndex == 1
                     ? Assets.imagesActiveMenuNavBar
                     : Assets.imagesInActiveMenuNavBar,
-                'الأقسام',
+                'المعارض',
               ),
 
               widget.selectedIndex == 2

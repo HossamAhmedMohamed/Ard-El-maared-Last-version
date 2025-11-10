@@ -48,7 +48,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
           actions: const [],
 
           title: Text(
-            "الاقسام",
+            "المعارض",
             style: AppStyle.styleRegular14(context).copyWith(
               fontWeight: FontWeight.w500,
               color: const Color(0xFF3F3D56),

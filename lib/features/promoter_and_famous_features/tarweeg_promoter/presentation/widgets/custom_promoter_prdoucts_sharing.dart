@@ -1,13 +1,21 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomPromoterPrdouctsSharing extends StatelessWidget {
-  const CustomPromoterPrdouctsSharing({super.key, required this.screenWidth, this.trailingWidget});
-
+  const CustomPromoterPrdouctsSharing({
+    super.key,
+    required this.screenWidth,
+    this.trailingWidget,
+    required this.product,
+  });
+  final ProductResponseModel product;
   final double screenWidth;
   final Widget? trailingWidget;
   @override
@@ -22,15 +30,38 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
       ),
 
       child: Row(
-         crossAxisAlignment: trailingWidget == null ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        crossAxisAlignment: trailingWidget == null
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: screenWidth > 600 ? 90.w : 75.w,
             child: AspectRatio(
               aspectRatio: 70.w / 78.h,
-              child: Image.asset(
-                fit: BoxFit.contain,
-                Assets.imagesPerfuiemBlack,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8.r),
+                child: CachedNetworkImage(
+                  fit: BoxFit.cover,
+                  imageUrl: product.mainImage ?? "",
+                  imageBuilder: (context, imageProvider) => Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8.0),
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => Skeletonizer(
+                    enabled: true,
+                    child: Image.asset(
+                      Assets.imagesPerfuiemOrange,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  errorWidget: (context, url, error) =>
+                      const Center(child: Icon(Icons.error)),
+                ),
               ),
             ),
           ),
@@ -44,7 +75,7 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
                 Text(
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
-                  "عطر بروج Brouj",
+                   product.nameAr,
                   style: AppStyle.styleRegular15(
                     context,
                   ).copyWith(color: Colors.black, fontWeight: FontWeight.w500),
@@ -56,7 +87,7 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
                   textDirection: TextDirection.ltr,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 2,
-                  "350 RS",
+                 product.discountedPrice.toString(),
                   style: AppStyle.styleRegular14(context).copyWith(
                     color: const Color(0xFF6C6C89),
                     fontWeight: FontWeight.w500,
@@ -68,7 +99,7 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '4.5',
+                       product.avgRating,
                       style: AppStyle.styleRegular12(
                         context,
                       ).copyWith(color: const Color(0xFF484C52)),
@@ -79,7 +110,7 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
 
                     SizedBox(width: 4.w),
                     Text(
-                      "(50  تقييم)",
+                      "(${product.reviewCount}  تقييم)",
                       style: AppStyle.styleRegular12(
                         context,
                       ).copyWith(color: const Color(0xFFF9B023)),
@@ -92,54 +123,55 @@ class CustomPromoterPrdouctsSharing extends StatelessWidget {
 
           SizedBox(width: 5.w),
 
-          trailingWidget ??  Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Row(
+          trailingWidget ??
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "230",
-                    style: AppStyle.styleRegular15(context).copyWith(
-                      color: AppColors.accentBlue,
-                      fontWeight: FontWeight.w500,
-                    ),
+                  Row(
+                    children: [
+                      Text(
+                        product.viewsCount.toString(),
+                        style: AppStyle.styleRegular15(context).copyWith(
+                          color: AppColors.accentBlue,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+
+                      SizedBox(width: 4.w),
+
+                      SvgPicture.asset(
+                        Assets.imagesViewAuction,
+                        width: 16.w,
+                        height: 16.h,
+                        fit: BoxFit.contain,
+                      ),
+                    ],
                   ),
 
-                  SizedBox(width: 4.w),
+                  SizedBox(height: 10.h),
 
-                  SvgPicture.asset(
-                    Assets.imagesViewAuction,
-                    width: 16.w,
-                    height: 16.h,
-                    fit: BoxFit.contain,
+                  Row(
+                    children: [
+                      Text(
+                         product.ordersCount.toString(),
+                        style: AppStyle.styleRegular15(context).copyWith(
+                          color: AppColors.accentBlue,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+
+                      SizedBox(width: 4.w),
+
+                      SvgPicture.asset(
+                        Assets.imagesCartAuction,
+                        width: 19.w,
+                        height: 19.h,
+                        fit: BoxFit.contain,
+                      ),
+                    ],
                   ),
                 ],
               ),
-
-              SizedBox(height: 10.h),
-
-              Row(
-                children: [
-                  Text(
-                    "40",
-                    style: AppStyle.styleRegular15(context).copyWith(
-                      color: AppColors.accentBlue,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-
-                  SizedBox(width: 4.w),
-
-                  SvgPicture.asset(
-                    Assets.imagesCartAuction,
-                    width: 19.w,
-                    height: 19.h,
-                    fit: BoxFit.contain,
-                  ),
-                ],
-              ),
-            ],
-          ),
 
           SizedBox(width: trailingWidget != null ? 0 : 10.w),
         ],

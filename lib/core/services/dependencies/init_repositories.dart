@@ -1,5 +1,6 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/data/repository/auth_promoter_repository.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/data/repository/tarweej_promoter_repository.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/repository/forget_password_user_repo.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/repository/login_and_register_repo.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
@@ -35,5 +36,10 @@ Future<void> initRepositories() async {
 
     sl.registerLazySingleton<AuthPromoterRepository>(
     () => AuthPromoterRepository(remoteDataSource: sl()),
+  );
+
+
+    sl.registerLazySingleton<TarweejPromoterRepository>(
+    () => TarweejPromoterRepository(remoteDataSource: sl()),
   );
 }

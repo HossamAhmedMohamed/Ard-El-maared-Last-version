@@ -2,14 +2,33 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/logic/promoter_tarweej_product_cubit/promoter_tarwwj_product_cubit.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/widgets/custom_promoter_prdoucts_sharing.dart';
+import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/widgets/earning_skeletonizer_widget.dart';
+import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class ProductForPromotingScreen extends StatelessWidget {
-  const ProductForPromotingScreen({super.key});
+class ProductForPromotingScreen extends StatefulWidget {
+  const ProductForPromotingScreen({super.key, required this.product});
+  final ProductResponseModel product;
+
+  @override
+  State<ProductForPromotingScreen> createState() =>
+      _ProductForPromotingScreenState();
+}
+
+class _ProductForPromotingScreenState extends State<ProductForPromotingScreen> {
+  @override
+  void initState() {
+    context
+        .read<PromoterTarwwjProductCubit>()
+        .getTarweegPromotersReportsEarning();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +87,7 @@ class ProductForPromotingScreen extends StatelessWidget {
                         padding: EdgeInsets.only(top: 10.h),
                         child: GestureDetector(
                           onTap: () {
-                              GoRouter.of(context).pop();
+                            GoRouter.of(context).pop();
                           },
                           child: Row(
                             children: [
@@ -78,7 +97,7 @@ class ProductForPromotingScreen extends StatelessWidget {
                                   context,
                                 ).copyWith(color: const Color(0xFF6C6C89)),
                               ),
-                          
+
                               SizedBox(width: 4.w),
                               Padding(
                                 padding: EdgeInsets.only(top: 5.h),
@@ -104,21 +123,7 @@ class ProductForPromotingScreen extends StatelessWidget {
           SliverToBoxAdapter(
             child: CustomPromoterPrdouctsSharing(
               screenWidth: screenWidth,
-              trailingWidget: Container(
-                margin: EdgeInsets.only(top: 5.h),
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1851D5),
-
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                child: Text(
-                  "New",
-                  style: AppStyle.styleBold12(
-                    context,
-                  ).copyWith(color: Colors.white),
-                ),
-              ),
+              product: widget.product,
             ),
           ),
 
@@ -155,89 +160,161 @@ class ProductForPromotingScreen extends StatelessWidget {
                       ),
                     ),
 
-                    child: Column(
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "نسبة العمولة ",
-                              style: AppStyle.styleRegular16(context).copyWith(
-                                color: const Color(0xFF3F3D56),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
+                    child:
+                        BlocBuilder<
+                          PromoterTarwwjProductCubit,
+                          PromoterTarwwjProductState
+                        >(
+                          builder: (context, state) {
+                            if (state is PromoterTarwwjProductLoading) {
+                              return const EarningSkeletonizerWidget();
+                            }
 
-                            const Spacer(),
+                            if (state is PromoterTarwwjProductError) {
+                              return Center(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      state.error.icon,
+                                      color: Colors.red,
+                                      size: 50,
+                                    ),
 
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  textDirection: TextDirection.ltr,
-                                  "15%",
-                                  style: AppStyle.styleRegular16(context)
-                                      .copyWith(
-                                        color: const Color(0xFF008000),
-                                        fontWeight: FontWeight.w500,
+                                    SizedBox(height: 20.h),
+                                    Text(
+                                      state.error.message,
+                                      style: TextStyle(
+                                        fontSize: 16.sp,
+                                        color: Colors.red,
                                       ),
-                                ),
+                                      textAlign: TextAlign.center,
+                                    ),
 
-                                SizedBox(height: 5.h),
+                                    SizedBox(height: 10.h),
 
-                                Text(
-                                  textDirection: TextDirection.ltr,
-                                  "علي كل عملية شراء",
-                                  style: AppStyle.styleRegular12(context)
-                                      .copyWith(
-                                        color: const Color(0xFF3F3D56),
-                                        fontWeight: FontWeight.w500,
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        context
+                                            .read<PromoterTarwwjProductCubit>()
+                                            .getTarweegPromotersReportsEarning();
+                                      },
+                                      child: Text(
+                                        'Retry',
+                                        style: TextStyle(fontSize: 16.sp),
                                       ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
-                          ],
+                              );
+                            }
+
+                            if (state is PromoterTarwwjProductSuccess) {
+                              final productEarning =
+                                  state.tarweejPromoterEarningModel;
+
+                              return Column(
+                                children: [
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "نسبة العمولة ",
+                                        style: AppStyle.styleRegular16(context)
+                                            .copyWith(
+                                              color: const Color(0xFF3F3D56),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
+
+                                      const Spacer(),
+
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Text(
+                                            textDirection: TextDirection.ltr,
+                                            productEarning.affiliateEarnings.toString(),
+                                            style:
+                                                AppStyle.styleRegular16(
+                                                  context,
+                                                ).copyWith(
+                                                  color: const Color(
+                                                    0xFF008000,
+                                                  ),
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                          ),
+
+                                          SizedBox(height: 5.h),
+
+                                          Text(
+                                            textDirection: TextDirection.ltr,
+                                            "علي كل عملية شراء",
+                                            style:
+                                                AppStyle.styleRegular12(
+                                                  context,
+                                                ).copyWith(
+                                                  color: const Color(
+                                                    0xFF3F3D56,
+                                                  ),
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 8.h),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Divider(
+                                          color: const Color(0xFFDEDEDE),
+                                          thickness: 1.w,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 8.h),
+
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "اجمالي الربــح",
+                                        style: AppStyle.styleRegular16(context)
+                                            .copyWith(
+                                              color: const Color(0xFF3F3D56),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
+
+                                      const Spacer(),
+
+                                      Text(
+                                        textDirection: TextDirection.ltr,
+                                        "${productEarning.totalEarnings} EGP",
+                                        style: AppStyle.styleRegular16(context)
+                                            .copyWith(
+                                              color: AppColors.accentBlue,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              );
+                            }
+                            return const SizedBox.shrink();
+                          },
                         ),
-
-                        SizedBox(height: 8.h),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Divider(
-                                color: const Color(0xFFDEDEDE),
-                                thickness: 1.w,
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        SizedBox(height: 8.h),
-
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "اجمالي الربــح",
-                              style: AppStyle.styleRegular16(context).copyWith(
-                                color: const Color(0xFF3F3D56),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-
-                            const Spacer(),
-
-                            Text(
-                              textDirection: TextDirection.ltr,
-                              "120 RS",
-                              style: AppStyle.styleRegular16(context).copyWith(
-                                color: AppColors.accentBlue,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
                   ),
                 ],
               ),

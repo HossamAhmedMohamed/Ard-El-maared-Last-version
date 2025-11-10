@@ -90,7 +90,9 @@ class CustomSliverAppBar extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () {
-                          GoRouter.of(context).push(AppRouter.notificationScreen);
+                          GoRouter.of(
+                            context,
+                          ).push(AppRouter.notificationScreen);
                         },
                         child: SvgPicture.asset(
                           Assets.imagesNotifications,
@@ -107,7 +109,7 @@ class CustomSliverAppBar extends StatelessWidget {
                 SizedBox(
                   height: 40.h,
                   child: Stack(
-                     
+                    clipBehavior: Clip.none,
                     children: [
                       GestureDetector(
                         onTap: () {
