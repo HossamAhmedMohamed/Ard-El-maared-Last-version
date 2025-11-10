@@ -83,7 +83,7 @@ class PendingPromoterRegisterScreen extends StatelessWidget {
                           SizedBox(height: 8.h),
                           Text(
                             textAlign: TextAlign.center,
-                            "سيتم مراجعة بياناتك من قبل فريقنا خلال وقت قصير، وسنقوم بإبلاغك فور الموافقة على حسابك.",
+                            "سيتم مراجعة بياناتك من قبل فريقنا خلال وقت قصير، وسنقوم بإبلاغك فور الموافقة على حسابك يمكنك تسجيل الدخول الان الي حين ابلاغك بالموافقة علي حسابك.",
                             style: AppStyle.styleRegular16(
                               context,
                             ).copyWith(color: AppColors.black),
@@ -98,15 +98,13 @@ class PendingPromoterRegisterScreen extends StatelessWidget {
                               ],
                             ),
                             child: Text(
-                              "تعديل بياناتك",
+                              "تسجيل الدخول الان",
                               style: AppStyle.styleSemiBold20(
                                 context,
                               ).copyWith(color: AppColors.white),
                             ),
                             onPressed: () {
-                              GoRouter.of(
-                                context,
-                              ).push(AppRouter.promoterRegister);
+                              GoRouter.of(context).push(AppRouter.login);
                             },
                           ),
                         ],

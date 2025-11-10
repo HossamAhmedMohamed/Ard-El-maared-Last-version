@@ -87,6 +87,10 @@ class AppRouter {
       static const String platformForPromotingScreen =
       '/platformForPromotingScreen';
 
+      static const String promoterEarningScreen = '/promoterEarningScreen';
+      static const String promotedProductsScreen = '/promotedProductsScreen';
+      static const String promotedPlatformsScreen = '/promotedPlatformsScreen';
+
 
 
       //Delivery company

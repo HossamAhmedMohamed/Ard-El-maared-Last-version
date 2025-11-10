@@ -92,9 +92,8 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         decoration: BoxDecoration(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(10.r),
-          border: Border.all(color: const Color(0xFF989898), width: 1.w),
+          color: const Color(0xFF99C2FF).withAlpha(60),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -103,19 +102,25 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
               Assets.imagesCalender,
               width: 24.w,
               height: 24.h,
+
               fit: BoxFit.contain,
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: 5.w),
             Text(
               selectedDate != null
                   ? DateFormat('dd/MM/yyyy', 'ar').format(selectedDate!)
-                  : "التاريخ",
-              style: AppStyle.styleRegular15(context).copyWith(
-                color: selectedDate != null
-                    ? Colors.black
-                    : const Color(0xFF989898),
-                fontWeight: FontWeight.w500,
-              ),
+                  : "هذا الشهر",
+              style: AppStyle.styleRegular14(
+                context,
+              ).copyWith(color: AppColors.accentBlue, fontFamily: "Almarai"),
+            ),
+
+            SizedBox(width: 5.w),
+
+            Icon(
+              Icons.keyboard_arrow_down,
+              color: AppColors.accentBlue,
+              size: 13.sp,
             ),
           ],
         ),

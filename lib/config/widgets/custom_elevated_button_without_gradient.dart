@@ -13,6 +13,7 @@ class CustomElevatedButtonWithoutGradient extends StatelessWidget {
   final double? elevation;
   final double? height;
   final double? raduis;
+  final double? width;
   const CustomElevatedButtonWithoutGradient({
     super.key,
     required this.child,
@@ -26,12 +27,13 @@ class CustomElevatedButtonWithoutGradient extends StatelessWidget {
     this.elevation,
     this.height,
     this.raduis,
+    this.width,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
+      width: width ?? double.infinity,
       height: height,
       child: ElevatedButton(
         onPressed: onPressed,

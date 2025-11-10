@@ -22,6 +22,10 @@ class EndPoints {
   static String get getCartItems => 'cart';
 
 
-  static String get registerPromoter => 'auth/register/promoter';
+  static String get registerPromoter => 'auth/register/celebrity';
+
+  static String get getPromotersReportsEarining => 'celebrities/reports/earnings';
+
+  static String get getPromotedProducts => 'celebrities/promoted-products';
    
 }

@@ -42,16 +42,14 @@ class ApiErrorHandler {
             final data = e.response?.data;
 
             //Html Response
-            if (data is String ) {
+            if (data is String) {
               return ApiErrorModel(
-                message: data,  
+                message: data,
                 icon: Icons.warning,
                 statusCode:
                     e.response?.statusCode ?? LocalStatusCodes.badResponse,
               );
             }
-
-            
 
             if (e.response == null) {
               return ApiErrorModel(
@@ -61,7 +59,6 @@ class ApiErrorHandler {
               );
             }
 
-         
             if (data is Map<String, dynamic>) {
               return ApiErrorModel(
                 message: ApiErrorModel.fromJson(data).message,
@@ -71,7 +68,6 @@ class ApiErrorHandler {
               );
             }
 
-           
             return ApiErrorModel(
               message: "Unexpected server response",
               icon: Icons.error,

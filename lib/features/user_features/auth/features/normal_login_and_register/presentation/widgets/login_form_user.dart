@@ -101,7 +101,13 @@ class _LoginFormUserState extends State<LoginFormUser> {
                 );
               }
               if (state is LoginSuccess) {
-                GoRouter.of(context).go(AppRouter.selectingFromBottomNavBar);
+                if (state.data.role == "celebrity") {
+                    GoRouter.of(context).go(AppRouter.promoterSelectingFromBottomNavBar);
+                }
+                else{
+                  GoRouter.of(context).go(AppRouter.selectingFromBottomNavBar);
+                }
+                
               }
             },
             builder: (context, state) {
