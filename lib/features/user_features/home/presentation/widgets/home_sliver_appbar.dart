@@ -1,5 +1,4 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
-import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
@@ -21,9 +20,9 @@ class HomeSliverAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomSliverAppBar(
       title: Image.asset(
-        width: 116.w,
+        width: 130.w,
         height: 60.h,
-        Assets.imagesHomeAppBarLogo,
+        Assets.imagesNewwwHomeAppBarLogo,
         fit: BoxFit.contain,
       ),
       flexibleSpace: FlexibleSpaceBar(

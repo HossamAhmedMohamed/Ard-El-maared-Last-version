@@ -34,14 +34,14 @@ class SearchAppBar extends StatelessWidget {
         child: SvgPicture.asset(Assets.imagesSearch, width: 24.w, height: 24.h),
       ),
 
-      suffixIcon: isShownSuffixIcon ?? Padding(
-        padding: EdgeInsets.all(12.w),
-        child: SvgPicture.asset(
-          Assets.imagesQrCodeSearch,
-          width: 24.w,
-          height: 24.h,
-        ),
-      ),
+      // suffixIcon: isShownSuffixIcon ?? Padding(
+      //   padding: EdgeInsets.all(12.w),
+      //   child: SvgPicture.asset(
+      //     Assets.imagesQrCodeSearch,
+      //     width: 24.w,
+      //     height: 24.h,
+      //   ),
+      // ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12.r),
         borderSide: BorderSide(color: Colors.grey.shade300, width: 1.w),
