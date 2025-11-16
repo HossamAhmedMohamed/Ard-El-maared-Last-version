@@ -316,9 +316,10 @@ class _CartScreenState extends State<CartScreen> {
                               ),
                               child: ElevatedButton(
                                 onPressed: () {
-                                  GoRouter.of(
-                                    context,
-                                  ).push(AppRouter.checkoutScreen);
+                                  GoRouter.of(context).push(
+                                    extra: localCartItems,
+                                    AppRouter.checkoutScreen,
+                                  );
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.transparent,

@@ -27,5 +27,7 @@ class EndPoints {
   static String get getPromotersReportsEarining => 'celebrities/reports/earnings';
 
   static String get getPromotedProducts => 'celebrities/promoted-products';
+
+  static String get orders => 'orders';
    
 }

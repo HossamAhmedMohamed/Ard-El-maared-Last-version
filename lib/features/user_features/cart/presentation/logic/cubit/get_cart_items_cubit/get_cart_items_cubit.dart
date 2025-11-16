@@ -15,7 +15,7 @@ class GetCartItemsCubit extends Cubit<GetCartItemsState> {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
     emit(GetCartItemsLoading());
-    final response = await cartRepository.getCartItems(token: token!);
+    final response = await cartRepository.getCartItems(token: token ?? "");
     if (isClosed) return;
     response.fold(
       (l) => emit(GetCartItemsError(error: l)),

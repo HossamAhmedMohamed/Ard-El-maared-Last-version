@@ -7,6 +7,7 @@ import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_r
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/orders/data/repository/orders_repository.dart';
 import 'package:ardualmuearid/features/user_features/search_products/data/repository/search_repository.dart';
 
 Future<void> initRepositories() async {
@@ -46,5 +47,9 @@ Future<void> initRepositories() async {
 
   sl.registerLazySingleton<SearchRepository>(
     () => SearchRepository(remoteDataSource: sl()),
+  );
+
+  sl.registerLazySingleton<OrdersRepository>(
+    () => OrdersRepository(remoteDataSource: sl()),
   );
 }

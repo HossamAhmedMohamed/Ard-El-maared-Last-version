@@ -115,4 +115,5 @@ class AppRouter {
   static const String currenciesScreen = '/currenciesScreen';
 
   static const String shippingAddressScreen = '/shippingAddressScreen';
+  static const String successfullyCheckoutScreen = '/successfullyCheckoutScreen';
 }
