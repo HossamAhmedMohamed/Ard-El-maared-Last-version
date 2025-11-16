@@ -184,33 +184,33 @@ class _PlatformDetailsScreenState extends State<PlatformDetailsScreen> {
 
                             const Spacer(),
 
-                            InkWell(
-                              onTap: () {
-                                GoRouter.of(context).push(AppRouter.chatScreen);
-                              },
-                              child: Container(
-                                width: 37.w,
-                                height: 37.h,
-                                padding: EdgeInsets.all(3.r),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color: const Color(0xFFD1D1DB),
-                                    width: 1.w,
-                                  ),
-                                ),
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    Assets.imagesChat,
-                                    width: 24.w,
-                                    height: 24.h,
-                                  ),
-                                ),
-                              ),
-                            ),
+                            // InkWell(
+                            //   onTap: () {
+                            //     GoRouter.of(context).push(AppRouter.chatScreen);
+                            //   },
+                            //   child: Container(
+                            //     width: 37.w,
+                            //     height: 37.h,
+                            //     padding: EdgeInsets.all(3.r),
+                            //     decoration: BoxDecoration(
+                            //       color: Colors.white,
+                            //       shape: BoxShape.circle,
+                            //       border: Border.all(
+                            //         color: const Color(0xFFD1D1DB),
+                            //         width: 1.w,
+                            //       ),
+                            //     ),
+                            //     child: Center(
+                            //       child: SvgPicture.asset(
+                            //         Assets.imagesChat,
+                            //         width: 24.w,
+                            //         height: 24.h,
+                            //       ),
+                            //     ),
+                            //   ),
+                            // ),
 
-                            SizedBox(width: 15.w),
+                            // SizedBox(width: 15.w),
 
                             InkWell(
                               onTap: () {

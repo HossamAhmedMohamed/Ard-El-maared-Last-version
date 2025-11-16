@@ -1,4 +1,3 @@
- 
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
@@ -7,6 +6,7 @@ import 'package:ardualmuearid/features/user_features/profile/presentation/widget
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -14,6 +14,7 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
     List<ProfileSelectionModel> fristSelections = [
       ProfileSelectionModel(
         image: Assets.imagesPersonIcon,
@@ -37,9 +38,9 @@ class ProfileScreen extends StatelessWidget {
 
       ProfileSelectionModel(
         image: Assets.imagesProfileCart,
-        title: "العربة",
+        title: "طلباتي",
         onTap: () {
-          GoRouter.of(context).push(AppRouter.cartScreen);
+          GoRouter.of(context).push(AppRouter.ordersScreen);
         },
         width: 28.w,
         height: 28.h,
@@ -48,65 +49,35 @@ class ProfileScreen extends StatelessWidget {
 
     List<ProfileSelectionModel> secondSelections = [
       ProfileSelectionModel(
-        image: Assets.imagesGlobal,
-        title: "اللغة",
-        onTap: () {},
-        width: 20.w,
-        height: 20.h,
-      ),
-
-      ProfileSelectionModel(
         image: Assets.imagesCurrencyDollar,
         title: "العملة",
-        onTap: () {},
+        onTap: () {
+          GoRouter.of(context).push(AppRouter.currenciesScreen);
+        },
         width: 24.w,
         height: 24.h,
       ),
 
+      // ProfileSelectionModel(
+      //   image: Assets.imagesFlag,
+      //   title: "الدولة",
+      //   onTap: () {},
+      //   width: 20.w,
+      //   height: 20.h,
+      // ),
+
       ProfileSelectionModel(
         image: Assets.imagesLocation,
-        title: "الدولة",
-        onTap: () {},
+        title: "العنوان",
+        onTap: () {
+          GoRouter.of(context).push(AppRouter.shippingAddressScreen);
+        },
         width: 22.w,
         height: 22.h,
       ),
     ];
 
     List<ProfileSelectionModel> thirdSelections = [
-      ProfileSelectionModel(
-        image: Assets.imagesProfilePlatform,
-        title: "امتلك منصة بيع الان",
-        onTap: () {},
-        width: 26.w,
-        height: 26.h,
-      ),
-
-      ProfileSelectionModel(
-        image: Assets.imagesContactUs,
-        title: "تواصل معنا",
-        onTap: () {},
-        width: 24.w,
-        height: 24.h,
-      ),
-
-      ProfileSelectionModel(
-        image: Assets.imagesCommonQuestions,
-        title: "الاسئلة الشائعة",
-        onTap: () {},
-        width: 24.w,
-        height: 24.h,
-      ),
-    ];
-
-    List<ProfileSelectionModel> forthSelections = [
-      ProfileSelectionModel(
-        image: Assets.imagesSettings,
-        title: "الاعدادت",
-        onTap: () {},
-        width: 24.w,
-        height: 24.h,
-      ),
-
       ProfileSelectionModel(
         image: Assets.imagesStarProfile,
         title: "قيمنا",
@@ -116,12 +87,42 @@ class ProfileScreen extends StatelessWidget {
       ),
 
       ProfileSelectionModel(
-        image: Assets.imagesHelp,
-        title: "المساعدة",
-        onTap: () {},
+        image: Assets.imagesDocumentRules,
+        title: "الشروط والأحكام",
+        onTap: () {
+          GoRouter.of(context).push(AppRouter.documentRulesScreen);
+        },
         width: 24.w,
         height: 24.h,
       ),
+
+      ProfileSelectionModel(
+        image: Assets.imagesPrivacyPoliciysvg,
+        title: "سياسة الخصوصية",
+        onTap: () {
+          GoRouter.of(context).push(AppRouter.privacyPolicyScreen);
+        },
+        width: 24.w,
+        height: 24.h,
+      ),
+
+      // ProfileSelectionModel(
+      //   image: Assets.imagesCommonQuestions,
+      //   title: "الاسئلة الشائعة",
+      //   onTap: () {},
+      //   width: 24.w,
+      //   height: 24.h,
+      // ),
+    ];
+
+    List<ProfileSelectionModel> forthSelections = [
+      // ProfileSelectionModel(
+      //   image: Assets.imagesSettings,
+      //   title: "الاعدادت",
+      //   onTap: () {},
+      //   width: 24.w,
+      //   height: 24.h,
+      // ),
     ];
 
     return CustomScrollView(
@@ -185,7 +186,7 @@ class ProfileScreen extends StatelessWidget {
                                     ),
                               ),
                               SizedBox(height: 3.h),
-                          
+
                               Text(
                                 "مستخدم",
                                 style: AppStyle.styleRegular12(context)
@@ -212,6 +213,51 @@ class ProfileScreen extends StatelessWidget {
           secondSelections: secondSelections,
           thirdSelections: thirdSelections,
           fourthSelections: forthSelections,
+        ),
+
+        SliverToBoxAdapter(child: SizedBox(height: 15.h)),
+
+        SliverToBoxAdapter(
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 15.w),
+            padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 15.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha(15),
+                  spreadRadius: 2,
+                  blurRadius: 4,
+                  offset: Offset(0, 2.h),
+                ),
+              ],
+            ),
+
+            child: Row(
+              children: [
+                SvgPicture.asset(
+                  Assets.imagesLogout,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.contain,
+                ),
+
+                SizedBox(width: 10.w),
+
+                Text(
+                  "تسجيل الخروج",
+                  style: AppStyle.styleRegular14(
+                    context,
+                  ).copyWith(fontWeight: FontWeight.w400, color: Colors.black),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        SliverToBoxAdapter(
+          child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
         ),
       ],
     );

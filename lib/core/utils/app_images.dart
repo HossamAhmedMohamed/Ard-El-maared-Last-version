@@ -190,6 +190,14 @@ class Assets {
   /// assets/images/document.svg
   static const String imagesDocument = "assets/images/document.svg";
 
+  /// Assets for imagesDocumentRules
+  /// assets/images/document_rules.svg
+  static const String imagesDocumentRules = "assets/images/document_rules.svg";
+
+  /// Assets for imagesDokan
+  /// assets/images/dokan.png
+  static const String imagesDokan = "assets/images/dokan.png";
+
   /// Assets for imagesDrawingShapesCategories
   /// assets/images/drawing_shapes_categories.png
   static const String imagesDrawingShapesCategories = "assets/images/drawing_shapes_categories.png";
@@ -238,6 +246,14 @@ class Assets {
   /// assets/images/estate_selling.png
   static const String imagesEstateSelling = "assets/images/estate_selling.png";
 
+  /// Assets for imagesEstatesHome
+  /// assets/images/estates_home.png
+  static const String imagesEstatesHome = "assets/images/estates_home.png";
+
+  /// Assets for imagesEstatesHomeShadoww
+  /// assets/images/estates_home_shadoww.png
+  static const String imagesEstatesHomeShadoww = "assets/images/estates_home_shadoww.png";
+
   /// Assets for imagesFacebook
   /// assets/images/facebook.svg
   static const String imagesFacebook = "assets/images/facebook.svg";
@@ -269,6 +285,10 @@ class Assets {
   /// Assets for imagesFirstCompetitions
   /// assets/images/first_competitions.png
   static const String imagesFirstCompetitions = "assets/images/first_competitions.png";
+
+  /// Assets for imagesFlag
+  /// assets/images/flag.svg
+  static const String imagesFlag = "assets/images/flag.svg";
 
   /// Assets for imagesGiftCompetionsPhotoHome
   /// assets/images/gift_competions_photo_home.png
@@ -370,6 +390,10 @@ class Assets {
   /// assets/images/logos_facebook.svg
   static const String imagesLogosFacebook = "assets/images/logos_facebook.svg";
 
+  /// Assets for imagesLogout
+  /// assets/images/logout.svg
+  static const String imagesLogout = "assets/images/logout.svg";
+
   /// Assets for imagesMarket
   /// assets/images/market.png
   static const String imagesMarket = "assets/images/market.png";
@@ -470,13 +494,29 @@ class Assets {
   /// assets/images/new_moraweg.png
   static const String imagesNewMoraweg = "assets/images/new_moraweg.png";
 
+  /// Assets for imagesNewSplash
+  /// assets/images/new_splash.png
+  static const String imagesNewSplash = "assets/images/new_splash.png";
+
+  /// Assets for imagesNewSplash12
+  /// assets/images/new_splash_12.png
+  static const String imagesNewSplash12 = "assets/images/new_splash_12.png";
+
   /// Assets for imagesNewwwActiveHeart
   /// assets/images/newww_active_heart.svg
   static const String imagesNewwwActiveHeart = "assets/images/newww_active_heart.svg";
 
+  /// Assets for imagesNewwwHomeAppBarLogo
+  /// assets/images/newww_home_app_bar_logo.png
+  static const String imagesNewwwHomeAppBarLogo = "assets/images/newww_home_app_bar_logo.png";
+
   /// Assets for imagesNewwwInactiveHeart
   /// assets/images/newww_inactive_heart.svg
   static const String imagesNewwwInactiveHeart = "assets/images/newww_inactive_heart.svg";
+
+  /// Assets for imagesNewwwwLogo
+  /// assets/images/newwww_logo.png
+  static const String imagesNewwwwLogo = "assets/images/newwww_logo.png";
 
   /// Assets for imagesNotifications
   /// assets/images/notifications.svg
@@ -530,9 +570,17 @@ class Assets {
   /// assets/images/platform_3od.png
   static const String imagesPlatform3od = "assets/images/platform_3od.png";
 
+  /// Assets for imagesPlatformMap
+  /// assets/images/platform_map.png
+  static const String imagesPlatformMap = "assets/images/platform_map.png";
+
   /// Assets for imagesPriceAuction
   /// assets/images/price_auction.svg
   static const String imagesPriceAuction = "assets/images/price_auction.svg";
+
+  /// Assets for imagesPrivacyPoliciysvg
+  /// assets/images/privacy_policiysvg.svg
+  static const String imagesPrivacyPoliciysvg = "assets/images/privacy_policiysvg.svg";
 
   /// Assets for imagesProfileCart
   /// assets/images/profile_cart.svg
@@ -593,6 +641,10 @@ class Assets {
   /// Assets for imagesSearch
   /// assets/images/search.svg
   static const String imagesSearch = "assets/images/search.svg";
+
+  /// Assets for imagesSearchBar
+  /// assets/images/search_bar.svg
+  static const String imagesSearchBar = "assets/images/search_bar.svg";
 
   /// Assets for imagesSendChat
   /// assets/images/send_chat.svg

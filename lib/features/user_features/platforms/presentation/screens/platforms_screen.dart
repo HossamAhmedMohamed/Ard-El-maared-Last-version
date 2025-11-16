@@ -2,7 +2,6 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/platforms/presentation/widgets/platform_sliver_app_bar.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,17 +9,30 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class PlatformsScreen extends StatelessWidget {
-  const PlatformsScreen({super.key});
-
+  const PlatformsScreen({super.key, this.scrollController});
+  final ScrollController? scrollController;
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     return CustomScrollView(
+      controller: scrollController,
       slivers: [
         SliverToBoxAdapter(child: SizedBox(height: 15.h)),
 
-        const PlatFormSliverAppBar(),
+        SliverToBoxAdapter(
+          child: Center(
+            child: Container(
+              width: 150.w,
+              height: 5.h,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15.r),
+                color: const Color(0xFF344054).withAlpha(50),
+              ),
+            ),
+          ),
+        ),
 
+        // const PlatFormSliverAppBar(),
         SliverToBoxAdapter(child: SizedBox(height: 30.h)),
 
         SliverToBoxAdapter(
@@ -36,81 +48,81 @@ class PlatformsScreen extends StatelessWidget {
                   ).copyWith(color: Colors.black, fontWeight: FontWeight.w500),
                 ),
 
-                Row(
-                  children: [
-                    Container(
-                      height: 35.h,
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          color: const Color(0xFF6C6C89),
-                          width: 1.w,
-                        ),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SvgPicture.asset(
-                            Assets.imagesSort,
-                            width: 16.w,
-                            height: 16.h,
-                            fit: BoxFit.contain,
-                          ),
+                // Row(
+                //   children: [
+                //     Container(
+                //       height: 35.h,
+                //       padding: EdgeInsets.symmetric(horizontal: 10.w),
+                //       decoration: BoxDecoration(
+                //         color: Colors.white,
+                //         border: Border.all(
+                //           color: const Color(0xFF6C6C89),
+                //           width: 1.w,
+                //         ),
+                //         borderRadius: BorderRadius.circular(10.r),
+                //       ),
+                //       child: Row(
+                //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //         children: [
+                //           SvgPicture.asset(
+                //             Assets.imagesSort,
+                //             width: 16.w,
+                //             height: 16.h,
+                //             fit: BoxFit.contain,
+                //           ),
 
-                          SizedBox(width: 5.w),
+                //           SizedBox(width: 5.w),
 
-                          Text(
-                            "ترتيب",
-                            style: AppStyle.styleRegular12(context).copyWith(
-                              fontFamily: "IBM Plex Sans Arabic",
-                              fontWeight: FontWeight.w400,
-                              color: const Color(0xFF6C6C89),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                //           Text(
+                //             "ترتيب",
+                //             style: AppStyle.styleRegular12(context).copyWith(
+                //               fontFamily: "IBM Plex Sans Arabic",
+                //               fontWeight: FontWeight.w400,
+                //               color: const Color(0xFF6C6C89),
+                //             ),
+                //           ),
+                //         ],
+                //       ),
+                //     ),
 
-                    SizedBox(width: 15.w),
+                //     SizedBox(width: 15.w),
 
-                    Container(
-                      height: 35.h,
-                      padding: EdgeInsets.symmetric(horizontal: 10.w),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          color: const Color(0xFF6C6C89),
-                          width: 1.w,
-                        ),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SvgPicture.asset(
-                            Assets.imagesFilter,
-                            width: 19.w,
-                            height: 19.h,
-                            fit: BoxFit.contain,
-                          ),
+                //     Container(
+                //       height: 35.h,
+                //       padding: EdgeInsets.symmetric(horizontal: 10.w),
+                //       decoration: BoxDecoration(
+                //         color: Colors.white,
+                //         border: Border.all(
+                //           color: const Color(0xFF6C6C89),
+                //           width: 1.w,
+                //         ),
+                //         borderRadius: BorderRadius.circular(10.r),
+                //       ),
+                //       child: Row(
+                //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //         children: [
+                //           SvgPicture.asset(
+                //             Assets.imagesFilter,
+                //             width: 19.w,
+                //             height: 19.h,
+                //             fit: BoxFit.contain,
+                //           ),
 
-                          SizedBox(width: 5.w),
+                //           SizedBox(width: 5.w),
 
-                          Text(
-                            "تصنيف",
-                            style: AppStyle.styleRegular12(context).copyWith(
-                              fontFamily: "IBM Plex Sans Arabic",
-                              fontWeight: FontWeight.w400,
-                              color: const Color(0xFF6C6C89),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                //           Text(
+                //             "تصنيف",
+                //             style: AppStyle.styleRegular12(context).copyWith(
+                //               fontFamily: "IBM Plex Sans Arabic",
+                //               fontWeight: FontWeight.w400,
+                //               color: const Color(0xFF6C6C89),
+                //             ),
+                //           ),
+                //         ],
+                //       ),
+                //     ),
+                //   ],
+                // ),
               ],
             ),
           ),
@@ -281,8 +293,9 @@ class PlatformsScreen extends StatelessWidget {
                                       ),
                                 ),
                                 onPressed: () {
-                                  GoRouter.of(context)
-                                      .push(AppRouter.platformDetailsScreen);
+                                  GoRouter.of(
+                                    context,
+                                  ).push(AppRouter.platformDetailsScreen);
                                 },
                               ),
                             ),

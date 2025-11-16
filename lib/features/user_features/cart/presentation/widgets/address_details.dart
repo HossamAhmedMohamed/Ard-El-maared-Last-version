@@ -1,7 +1,9 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class AddressDetails extends StatelessWidget {
   const AddressDetails({super.key, required this.screenWidth});
@@ -25,11 +27,16 @@ final double screenWidth;
                     color: Colors.black),
                 ),
 
-                Text(
-                  "تعديل العنوان",
-                  style: AppStyle.styleRegular12(
-                    context,
-                  ).copyWith(color: AppColors.accentBlue),
+                GestureDetector(
+                  onTap: () {
+                    GoRouter.of(context).push(AppRouter.shippingAddressScreen);
+                  },
+                  child: Text(
+                    "تعديل العنوان",
+                    style: AppStyle.styleRegular12(
+                      context,
+                    ).copyWith(color: AppColors.accentBlue),
+                  ),
                 ),
               ],
             ),

@@ -62,10 +62,10 @@ class OnBoardingScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: 15.h),
                     Image.asset(
-                      width: 50.w,
-                      height: 90.h,
+                      width: 81.w,
+                      height: 76.h,
                       fit: BoxFit.cover,
-                      Assets.imagesLogoPng,
+                      Assets.imagesNewwwwLogo,
                     ),
 
                     SizedBox(height: 8.h),

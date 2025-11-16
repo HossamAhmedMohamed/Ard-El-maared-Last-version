@@ -276,7 +276,7 @@ class _ProductsByCategoryScreenState extends State<ProductsByCategoryScreen> {
                                               ),
                                             ),
                                             child: Text(
-                                              // نستخدم displayList لعرض الاسم
+                                           
                                               displayList[index].name,
                                               style:
                                                   AppStyle.styleRegular12(

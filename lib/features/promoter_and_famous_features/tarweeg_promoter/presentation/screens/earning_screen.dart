@@ -3,7 +3,6 @@ import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/merchant_features/platform_merchant/presentation/widgets/charts_widget.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/home_promoter/presentation/widgets/fast_tarweeg_summary.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/logic/promoter_tarweej_product_cubit/promoter_tarwwj_product_cubit.dart';
-import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/widgets/date_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

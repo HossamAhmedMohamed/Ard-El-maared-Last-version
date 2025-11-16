@@ -6,6 +6,7 @@ import 'package:ardualmuearid/features/user_features/orders/presentation/widgets
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/status_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class OrderStatusScreenBody extends StatefulWidget {
   const OrderStatusScreenBody({super.key});
@@ -39,107 +40,123 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    return CustomScrollView(
-      slivers: [
-        CustomSliverAppBar(
-          appBarHeight: 60.h,
-          title: Text(
-            "طلباتي",
-            style: AppStyle.styleRegular14(context).copyWith(
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFF3F3D56),
-            ),
-          ),
-          actions: const [],
-          leading: const SizedBox(),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        SliverToBoxAdapter(
-          child: Container(
-            clipBehavior: Clip.antiAlias,
-            margin: EdgeInsets.symmetric(horizontal: 8.w),
-            padding: EdgeInsets.symmetric(vertical: 6.h),
-
-            decoration: ShapeDecoration(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(50.r),
-              ),
-              color: const Color(0xFFF4F4F4),
-            ),
-
-            child: screenWidth >= 480 ? Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: List.generate(
-                  categories.length,
-                  (index) => Padding(
-                    padding: EdgeInsets.only(
-                      left: index == categories.length - 1 ? 6.w : 0.w,
-                      right: 6.w,
-                    ),
-                    child: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      },
-
-                      child: StatusNavBar(
-                        isActive: currentIndex == index,
-                        title: categories[index].title,
-                        image: categories[index].image,
-                        index: index,
-                      ),
-                    ),
-                  ),
-                ),
-              ) : SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(
-                  categories.length,
-                  (index) => Padding(
-                    padding: EdgeInsets.only(
-                      left: index == categories.length - 1 ? 6.w : 0.w,
-                      right: 6.w,
-                    ),
-                    child: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          currentIndex = index;
-                        });
-                      },
-
-                      child: StatusNavBar(
-                        isActive: currentIndex == index,
-                        title: categories[index].title,
-                        image: categories[index].image,
-                        index: index,
-                      ),
-                    ),
-                  ),
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAFAFA),
+      body: CustomScrollView(
+        slivers: [
+          CustomSliverAppBar(
+            appBarHeight: 60.h,
+            title: Text(
+              "طلباتي",
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                color: const Color(0xFF3F3D56),
               ),
             ),
+            actions: [
+              GestureDetector(
+                onTap: () {
+                  GoRouter.of(context).pop(context);
+                },
+                child: Icon(
+                  Icons.arrow_forward,
+                  color: const Color(0xFF292D32),
+                  size: 24.sp,
+                ),
+              ),
+            ],
+            leading: const SizedBox(),
           ),
-        ),
 
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-        SliverList.builder(
-          itemCount: 10,
-          itemBuilder: (context, index) => Padding(
-            padding: EdgeInsets.only(bottom: 20.h),
-            child: CustomOrder(index: index),
+          SliverToBoxAdapter(
+            child: Container(
+              clipBehavior: Clip.antiAlias,
+              margin: EdgeInsets.symmetric(horizontal: 8.w),
+              padding: EdgeInsets.symmetric(vertical: 6.h),
+
+              decoration: ShapeDecoration(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(50.r),
+                ),
+                color: const Color(0xFFF4F4F4),
+              ),
+
+              child: screenWidth >= 480
+                  ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: List.generate(
+                        categories.length,
+                        (index) => Padding(
+                          padding: EdgeInsets.only(
+                            left: index == categories.length - 1 ? 6.w : 0.w,
+                            right: 6.w,
+                          ),
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                currentIndex = index;
+                              });
+                            },
+
+                            child: StatusNavBar(
+                              isActive: currentIndex == index,
+                              title: categories[index].title,
+                              image: categories[index].image,
+                              index: index,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: List.generate(
+                          categories.length,
+                          (index) => Padding(
+                            padding: EdgeInsets.only(
+                              left: index == categories.length - 1 ? 6.w : 0.w,
+                              right: 6.w,
+                            ),
+                            child: GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  currentIndex = index;
+                                });
+                              },
+
+                              child: StatusNavBar(
+                                isActive: currentIndex == index,
+                                title: categories[index].title,
+                                image: categories[index].image,
+                                index: index,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
           ),
-        ),
 
-        SliverToBoxAdapter(
-          child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
-        ),
-      ],
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
+          SliverList.builder(
+            itemCount: 10,
+            itemBuilder: (context, index) => Padding(
+              padding: EdgeInsets.only(bottom: 20.h),
+              child: CustomOrder(index: index),
+            ),
+          ),
+
+          SliverToBoxAdapter(
+            child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
+          ),
+        ],
+      ),
     );
   }
 }

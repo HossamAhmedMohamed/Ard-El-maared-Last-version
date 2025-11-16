@@ -36,6 +36,7 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_prom
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_second_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_third_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisement_payment_types_model.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
@@ -61,6 +62,7 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cub
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/update_cart_quantity_cubit/update_cart_quantity_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/screens/shipping_address_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/products_by_category_cubit/products_by_category_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/sub_categories_cubit/sub_categories_cubit.dart';
@@ -86,11 +88,18 @@ import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/pr
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/selecting_role.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/order_details.dart';
+import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/chat_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platform_details_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/common_questions_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/currencies_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/document_rules_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/edit_personal_information_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/privacy_policy_screen.dart';
+import 'package:ardualmuearid/features/user_features/search_products/data/repository/search_repository.dart';
+import 'package:ardualmuearid/features/user_features/search_products/presentation/logic/cubit/cubit/search_products_cubit.dart';
+import 'package:ardualmuearid/features/user_features/search_products/presentation/screens/search_screen.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -101,7 +110,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: AppRouter.promoterSelectingFromBottomNavBar,
+    initialLocation: AppRouter.selectingFromBottomNavBar,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -627,6 +636,52 @@ class RouterGenerator {
         path: AppRouter.addAdvertisementThirdPage,
         name: AppRouter.addAdvertisementThirdPage,
         builder: (context, state) => const AddAdvertisementThirdScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.addvertisementPaymentTypeScreen,
+        name: AppRouter.addvertisementPaymentTypeScreen,
+        builder: (context, state) => const AdvertisementPaymentTypes(),
+      ),
+
+      GoRoute(
+        path: AppRouter.searchScreen,
+        name: AppRouter.searchScreen,
+        builder: (context, state) => BlocProvider(
+          create: (context) => SearchProductsCubit(sl<SearchRepository>()),
+          child: const SearchScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.documentRulesScreen,
+        name: AppRouter.documentRulesScreen,
+        builder: (context, state) => const DocumentRulesScreen(),
+      ),
+
+
+        GoRoute(
+        path: AppRouter.commonQuestionsScreen,
+        name: AppRouter.commonQuestionsScreen,
+        builder: (context, state) => const CommonQuestionsScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.ordersScreen,
+        name: AppRouter.ordersScreen,
+        builder: (context, state) => const OrdersScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.currenciesScreen,
+        name: AppRouter.currenciesScreen,
+        builder: (context, state) => const CurrenciesScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.shippingAddressScreen,
+        name: AppRouter.shippingAddressScreen,
+        builder: (context, state) => const ShippingAddressScreen(),
       ),
     ],
   );

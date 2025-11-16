@@ -40,6 +40,7 @@ class AppRouter {
   static const String addAdvertisementFirstPage = '/addAdvertisementFirstPage';
   static const String addAdvertisementSecondPage = '/addAdvertisementSecondPage';
   static const String addAdvertisementThirdPage = '/addAdvertisementThirdPage';
+  static const String addvertisementPaymentTypeScreen = '/addvertisementTypeScreen';
 
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
   static const String competitionsScreen = '/competitionsScreen';
@@ -104,4 +105,14 @@ class AppRouter {
   static const String homeDeliveryScreen = '/homeDeliveryScreen';
   static const String allOrdersDeliveryScreen = '/allOrdersDeliveryScreen';
   static const String allOrderTrackingDeliveryScreen = '/allOrderTrackingDeliveryScreen';
+
+
+  static const String searchScreen = '/searchScreen';
+
+  static const String documentRulesScreen = '/documentRulesScreen';
+  static const String commonQuestionsScreen = '/commonQuestionsScreen';
+  static const String ordersScreen = '/ordersScreen';
+  static const String currenciesScreen = '/currenciesScreen';
+
+  static const String shippingAddressScreen = '/shippingAddressScreen';
 }

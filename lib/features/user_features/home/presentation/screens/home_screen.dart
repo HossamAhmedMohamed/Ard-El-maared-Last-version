@@ -16,9 +16,11 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/c
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/show_your_advertisement_widget.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -77,7 +79,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
         SliverToBoxAdapter(child: SizedBox(height: 15.h)),
         HomeSliverAppBar(
           onSearchTap: () {
-            // context.push(AppRouter.searchScreenWithProducts);
+            context.push(AppRouter.searchScreen);
           },
           readOnly: true,
         ),

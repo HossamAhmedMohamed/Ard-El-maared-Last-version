@@ -1,9 +1,8 @@
 import 'package:ardualmuearid/config/widgets/bottom_nav_bar.dart';
-import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisement_types.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/categories_screen.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/home_screen.dart';
-import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
-import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platforms_screen.dart';
+import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/map_screen_with_platforms.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/profile_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -25,12 +24,12 @@ class _SelectingFromBottomNavBarState extends State<SelectingFromBottomNavBar> {
     _pageController = PageController(initialPage: currentIndex);
   }
 
-  List<Widget> screens = const [
-    PlatformsScreen(),
-    CategoriesScreen(),
-    HomeScreen(),
-    AddAdvertisementFirstScreen(),
-    ProfileScreen(),
+  List<Widget> screens = [
+    const MapScreenWithPlatforms(),
+    const CategoriesScreen(),
+    const HomeScreen(),
+    const AdvertisementTypes(),
+    const ProfileScreen(),
     // ReelsScreen(),
     // MyCartScreen(),
   ];
