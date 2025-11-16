@@ -145,9 +145,9 @@ class Product {
       id: json['id'],
       merchantId: json['merchantId'],
       nameEn: json['name_en'],
-      nameAr: json['name_ar'],
+      nameAr: json['name'],
       descriptionEn: json['description_en'],
-      descriptionAr: json['description_ar'],
+      descriptionAr: json['description'],
       categoryId: json['categoryId'],
       subCategoryId: json['subCategoryId'],
       subCategory: json['subCategory'] != null

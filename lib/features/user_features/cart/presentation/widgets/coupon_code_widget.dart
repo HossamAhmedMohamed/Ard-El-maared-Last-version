@@ -23,63 +23,58 @@ class _CouponCodeWidgetState extends State<CouponCodeWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 15.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "كود الخصم",
+          style: AppStyle.styleSemiBold16(
+            context,
+          ).copyWith(color: Colors.black),
+        ),
+        
+        SizedBox(height: 10.h),
+        
+        Row(
           children: [
-            Text(
-              "كود الخصم",
-              style: AppStyle.styleSemiBold16(
-                context,
-              ).copyWith(color: Colors.black),
+            Expanded(
+              flex: 3,
+              child: SizedBox(
+                child: CustomTextFormField(
+                  hintText: "كود الخصم",
+                  controller: controller,
+                  onChanged: (value) {
+                    if (value.isNotEmpty && controller.text.isNotEmpty) {
+                      setState(() {});
+                    }
+                  },
+                ),
+              ),
             ),
-
-            SizedBox(height: 10.h),
-
-            Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: SizedBox(
-                    child: CustomTextFormField(
-                      hintText: "كود الخصم",
-                      controller: controller,
-                      onChanged: (value) {
-                        if (value.isNotEmpty && controller.text.isNotEmpty) {
-                          setState(() {});
-                        }
-                      },
-                    ),
+            SizedBox(width: 10.w),
+            Expanded(
+              child: CustomElevatedButtonWithoutGradient(
+                elevation: 0,
+                backgroundColor: AppColors.white,
+                borderColor: AppColors.accentBlue,
+        
+                verticalPadding: 10.h,
+                horizontalPadding: 4.w,
+                child: FittedBox(
+                  child: Text(
+                    "تأكيد",
+                    style: AppStyle.styleRegular16(
+                      context,
+                    ).copyWith(color:   AppColors.accentBlue
+                     ),
                   ),
                 ),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: CustomElevatedButtonWithoutGradient(
-                    elevation: 0,
-                    backgroundColor: AppColors.white,
-                    borderColor: AppColors.accentBlue,
-
-                    verticalPadding: 10.h,
-                    horizontalPadding: 4.w,
-                    child: FittedBox(
-                      child: Text(
-                        "تأكيد",
-                        style: AppStyle.styleRegular16(
-                          context,
-                        ).copyWith(color:   AppColors.accentBlue
-                         ),
-                      ),
-                    ),
-                    onPressed: () {},
-                  ),
-                ),
-              ],
+                onPressed: () {},
+              ),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

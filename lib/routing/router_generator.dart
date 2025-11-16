@@ -55,14 +55,17 @@ import 'package:ardualmuearid/features/user_features/auth/features/normal_login_
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/register_cubit/register_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/buyer_register_screen.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/screens/login.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/models/cart_models/cart_response_model.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/cart_items_total_and_count_cubit/cart_items_total_and_count_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/create_order_cubit/create_order_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/remove_from_cart_cubit/remove_from_cart_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/update_cart_quantity_cubit/update_cart_quantity_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/cart_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/check_out_screen.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/shipping_address_screen.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/screens/successfully_checkout_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/products_by_category_cubit/products_by_category_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/sub_categories_cubit/sub_categories_cubit.dart';
@@ -87,6 +90,7 @@ import 'package:ardualmuearid/features/user_features/notifications/presentation/
 import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/screens/merchant_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/selecting_role.dart';
+import 'package:ardualmuearid/features/user_features/orders/data/models/orders_response_model/order_response_model.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/order_details.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/chat_screen.dart';
@@ -334,23 +338,21 @@ class RouterGenerator {
         path: AppRouter.orderDetailsScreen,
         name: AppRouter.orderDetailsScreen,
         builder: (context, state) {
-          final extra = state.extra as Map<String, dynamic>;
-          return OrderDetailsScreen(
-            numberOfOrder: extra['numberOfOrder'] as String,
-            orderDate: extra['orderDate'] as DateTime,
-            totalPrice: extra['totalPrice'] as String,
-            deliveryCost: extra['deliveryCost'] as String,
-            paymentMethod: extra['paymentMethod'] as String,
-            shippingAddress: extra['shippingAddress'] as String,
-            currency: extra['currency'] as String,
-          );
+          final extra = state.extra as OrdersResponseModel;
+          return OrderDetailsScreen(order: extra);
         },
       ),
 
       GoRoute(
         path: AppRouter.checkoutScreen,
         name: AppRouter.checkoutScreen,
-        builder: (context, state) => const CheckOutScreen(),
+        builder: (context, state) {
+          final extra = state.extra as List<CartResponseModel>;
+          return BlocProvider(
+            create: (context) => CreateOrderCubit(sl<CartRepository>()),
+            child: CheckOutScreen(items: extra),
+          );
+        },
       ),
 
       GoRoute(
@@ -659,30 +661,37 @@ class RouterGenerator {
         builder: (context, state) => const DocumentRulesScreen(),
       ),
 
-
-        GoRoute(
+      GoRoute(
         path: AppRouter.commonQuestionsScreen,
         name: AppRouter.commonQuestionsScreen,
         builder: (context, state) => const CommonQuestionsScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.ordersScreen,
         name: AppRouter.ordersScreen,
         builder: (context, state) => const OrdersScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.currenciesScreen,
         name: AppRouter.currenciesScreen,
         builder: (context, state) => const CurrenciesScreen(),
       ),
 
-        GoRoute(
+      GoRoute(
         path: AppRouter.shippingAddressScreen,
         name: AppRouter.shippingAddressScreen,
         builder: (context, state) => const ShippingAddressScreen(),
       ),
+
+      GoRoute(
+        path: AppRouter.successfullyCheckoutScreen,
+        name: AppRouter.successfullyCheckoutScreen,
+        builder: (context, state) => const SuccessfullyCheckoutScreen(),
+      ),
+
+      
     ],
   );
 }

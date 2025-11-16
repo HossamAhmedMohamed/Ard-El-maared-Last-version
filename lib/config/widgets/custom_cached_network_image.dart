@@ -6,13 +6,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class CustomCachedNetworkImage extends StatelessWidget {
-  const CustomCachedNetworkImage({super.key, required this.imageUrl, this.fit});
+  const CustomCachedNetworkImage({super.key, required this.imageUrl, this.width, this.height , this.fit});
 
   final String imageUrl;
   final BoxFit? fit;
+  final double? width;
+  final double? height;
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
+      width: width,
+      height: height,
       fit: fit ?? BoxFit.cover,
       imageUrl: imageUrl,
       imageBuilder: (context, imageProvider) => Container(

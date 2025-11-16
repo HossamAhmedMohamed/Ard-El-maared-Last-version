@@ -2,11 +2,15 @@ import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/orders/data/models/order_filter_model.dart';
+import 'package:ardualmuearid/features/user_features/orders/presentation/logic/cubit/orders_cubit/orders_cubit.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/custom_order.dart';
+import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/custom_order_skeletonizer.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/status_nav_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class OrderStatusScreenBody extends StatefulWidget {
   const OrderStatusScreenBody({super.key});
@@ -36,6 +40,12 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
   ];
 
   int currentIndex = 0;
+
+  @override
+  void initState() {
+    context.read<OrdersCubit>().getAllOrders();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -144,12 +154,66 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
 
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-          SliverList.builder(
-            itemCount: 10,
-            itemBuilder: (context, index) => Padding(
-              padding: EdgeInsets.only(bottom: 20.h),
-              child: CustomOrder(index: index),
-            ),
+          BlocBuilder<OrdersCubit, OrdersState>(
+            builder: (context, state) {
+              if (state is OrdersLoading) {
+                return SliverList.builder(
+                  itemCount: 10,
+                  itemBuilder: (context, index) => Padding(
+                    padding: EdgeInsets.only(bottom: 20.h),
+                    child: Skeletonizer(
+                      enabled: true,
+                      child: CustomOrderSkeletonizer(index: index),
+                    ),
+                  ),
+                );
+              }
+
+              if (state is OrdersLoaded) {
+                final ordersList = state.ordersList;
+                return SliverList.builder(
+                  itemCount: ordersList.length,
+                  itemBuilder: (context, index) => Padding(
+                    padding: EdgeInsets.only(bottom: 20.h),
+                    child: CustomOrder(order: ordersList[index] ,),
+                  ),
+                );
+              }
+
+              if (state is OrdersError) {
+                return SliverToBoxAdapter(
+                  child: Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Icon(state.error.icon, color: Colors.red, size: 50),
+
+                        SizedBox(height: 20.h),
+                        Text(
+                          state.error.message,
+                          style: TextStyle(fontSize: 16.sp, color: Colors.red),
+                          textAlign: TextAlign.center,
+                        ),
+
+                        SizedBox(height: 10.h),
+
+                        ElevatedButton(
+                          onPressed: () {
+                            context.read<OrdersCubit>().getAllOrders();
+                          },
+                          child: Text(
+                            'Retry',
+                            style: TextStyle(fontSize: 16.sp),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              return const SliverToBoxAdapter(child: SizedBox.shrink());
+            },
           ),
 
           SliverToBoxAdapter(

@@ -9,6 +9,7 @@ import 'package:ardualmuearid/features/user_features/cart/data/data_source/cart_
 import 'package:ardualmuearid/features/user_features/categories/data/data_source/categories_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/data_source/wish_list_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/home/data/data_source/home_remote_data_source.dart';
+import 'package:ardualmuearid/features/user_features/orders/data/data_source/orders_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/search_products/data/data_source/search_remote_data_source.dart';
 
 Future<void> initNetworking() async {
@@ -49,5 +50,9 @@ Future<void> initNetworking() async {
 
     sl.registerLazySingleton<SearchRemoteDataSource>(
     () => SearchRemoteDataSource(apiConsumer: sl()),
+  );
+
+    sl.registerLazySingleton<OrdersRemoteDataSource>(
+    () => OrdersRemoteDataSource(apiConsumer: sl()),
   );
 }

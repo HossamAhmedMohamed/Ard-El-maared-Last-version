@@ -15,7 +15,7 @@ class GetWishListCubit extends Cubit<GetWishListState> {
     if (isClosed) return;
     emit(GetWishListLoading());
     final result = await wishListRepository.getWishList(
-      token: token!,
+      token: token ?? "",
       type: type,
     );
     if (isClosed) return;

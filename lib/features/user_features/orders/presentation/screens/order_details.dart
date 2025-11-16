@@ -2,6 +2,7 @@ import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/orders/data/models/orders_response_model/order_response_model.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/custom_order_details.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,25 +12,9 @@ import 'package:intl/intl.dart';
 import 'dart:ui' as ui;
 
 class OrderDetailsScreen extends StatefulWidget {
-  const OrderDetailsScreen({
-    super.key,
-    required this.numberOfOrder,
-    required this.orderDate,
-    required this.totalPrice,
-    required this.deliveryCost,
-    required this.paymentMethod,
-    required this.shippingAddress,
-    required this.currency,
-  });
+  const OrderDetailsScreen({super.key, required this.order});
 
-  // final List<OrderItemModel> items;
-  final String numberOfOrder;
-  final DateTime orderDate;
-  final String totalPrice;
-  final String currency;
-  final String deliveryCost;
-  final String paymentMethod;
-  final String shippingAddress;
+  final OrdersResponseModel order;
 
   @override
   State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
@@ -37,6 +22,15 @@ class OrderDetailsScreen extends StatefulWidget {
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   bool isShowMore = false;
+
+  Color _colorFromHex(String? hexColor) {
+    if (hexColor == null || hexColor.isEmpty) {
+      return Colors.grey;
+    }
+    final hexCode = hexColor.replaceAll('#', '');
+    return Color(int.parse('FF$hexCode', radix: 16));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -97,7 +91,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                widget.numberOfOrder,
+                                widget.order.orderNumber ?? "",
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppStyle.styleRegular14(context)
@@ -140,7 +134,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                       Text(
                         DateFormat('d MMMM h:mm a', 'ar')
-                            .format(DateTime.now())
+                            .format(widget.order.createdAt ?? DateTime.now())
                             .replaceAll('ص', 'صباحاً')
                             .replaceAll('م', 'مساءً'),
 
@@ -183,7 +177,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           vertical: 5.h,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFCAFFAD),
+                          color: widget.order.status == "CANCELLED"
+                              ? const Color(0xFFF8E9E9)
+                              : const Color(0xFFCAFFAD),
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                         child: Row(
@@ -191,34 +187,42 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             SvgPicture.asset(Assets.imagesDelivery),
                             SizedBox(width: 6.w),
                             Text(
-                              "جاري التوصيل",
-                              style: AppStyle.styleRegular13(context).copyWith(
-                                color: const Color(0xFF1E8100),
-                                fontWeight: FontWeight.w400,
+                              widget.order.status == "CANCELLED"
+                                  ? "تم الالغاء"
+                                  : widget.order.status == "PENDING"
+                                  ? "قيد التوصيل"
+                                  : widget.order.status == "DELIVERED"
+                                  ? "تم التوصيل"
+                                  : widget.order.status ?? "",
+                              style: AppStyle.styleRegular12(context).copyWith(
+                                color: widget.order.status == "CANCELLED"
+                                    ? const Color(0xFFB92123)
+                                    : const Color(0xFF1E8100),
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
                         ),
                       ),
 
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            Assets.imagesGreenCalender,
-                            width: 16.w,
-                            height: 16.h,
-                            fit: BoxFit.contain,
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            "تحصل عليه الثلاثاء 30 سبتمر",
-                            style: AppStyle.styleRegular13(context).copyWith(
-                              color: const Color(0xFF008000),
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ],
-                      ),
+                      // Row(
+                      //   children: [
+                      //     SvgPicture.asset(
+                      //       Assets.imagesGreenCalender,
+                      //       width: 16.w,
+                      //       height: 16.h,
+                      //       fit: BoxFit.contain,
+                      //     ),
+                      //     SizedBox(width: 6.w),
+                      //     Text(
+                      //       "تحصل عليه الثلاثاء 30 سبتمر",
+                      //       style: AppStyle.styleRegular13(context).copyWith(
+                      //         color: const Color(0xFF008000),
+                      //         fontWeight: FontWeight.w400,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                   SizedBox(height: 20.h),
@@ -239,7 +243,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                   // SizedBox(height: 8.h),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         "الطلبات",
@@ -248,10 +251,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         ).copyWith(color: const Color(0xFF3F3D56)),
                       ),
 
+                      SizedBox(width: 8.w),
+
                       Text(
-                        "4 عناصر",
-                        style: AppStyle.styleRegular15(context).copyWith(
-                          fontWeight: FontWeight.w400,
+                        "(${widget.order.items.length.toString()})",
+                        style: AppStyle.styleRegular16(context).copyWith(
+                          fontWeight: FontWeight.w700,
                           color: const Color(0xFF484C52),
                         ),
                       ),
@@ -265,18 +270,34 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           SliverToBoxAdapter(child: SizedBox(height: 25.h)),
 
           SliverList.builder(
-            itemCount: isShowMore ? 6 : 2,
+            itemCount: widget.order.items.length <= 2
+                ? 2
+                : isShowMore
+                ? widget.order.items.length
+                : 2,
             itemBuilder: (context, index) {
               return Padding(
                 padding: EdgeInsets.only(bottom: 15.h),
                 child: GestureDetector(
                   onTap: () {},
                   child: CustomOrderDetails(
-                    currency: widget.currency,
+                    currency: "EGP",
                     image: Assets.imagesPerfuiemOrange,
-                    title: "دزرت كوتشي رجالي رياضي تريكو",
-                    total: "40",
-                    quantity: "4",
+                    title: widget.order.items[index].product?.nameAr ?? "",
+                    discountedPrice:
+                        widget.order.items[index].product?.discountedPrice ??
+                        "",
+                    originalrice:
+                        widget.order.items[index].product?.price ?? "",
+                    quantity: widget.order.items[index].quantity.toString(),
+                    color: _colorFromHex(
+                      widget.order.items[index].variation?.colorCode ?? "",
+                    ),
+                    hexColor:
+                        widget.order.items[index].variation?.colorCode ?? "",
+                    size: widget.order.items[index].variation?.type == "size"
+                        ? widget.order.items[index].variation?.value ?? ""
+                        : "",
                   ),
                 ),
               );
@@ -285,56 +306,58 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
           SliverToBoxAdapter(child: SizedBox(height: 15.h)),
 
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+          if (widget.order.items.length > 2) ...[
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
 
-              child: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    isShowMore = !isShowMore;
-                  });
-                },
-                child: Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(15.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withAlpha(15),
-                        spreadRadius: 2,
-                        blurRadius: 4,
-                        offset: Offset(0, 2.h),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        isShowMore ? "عرض اقل" : "عرض الكل",
-                        style: AppStyle.styleRegular15(
-                          context,
-                        ).copyWith(color: const Color(0xFF484C52)),
-                      ),
-                      SizedBox(width: 8.w),
-                      Icon(
-                        isShowMore
-                            ? Icons.keyboard_arrow_up
-                            : Icons.keyboard_arrow_down,
-                        color: const Color(0xFF484C52),
-                        size: 24.sp,
-                      ),
-                    ],
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      isShowMore = !isShowMore;
+                    });
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(vertical: 10.h),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(15.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha(15),
+                          spreadRadius: 2,
+                          blurRadius: 4,
+                          offset: Offset(0, 2.h),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          isShowMore ? "عرض اقل" : "عرض الكل",
+                          style: AppStyle.styleRegular15(
+                            context,
+                          ).copyWith(color: const Color(0xFF484C52)),
+                        ),
+                        SizedBox(width: 8.w),
+                        Icon(
+                          isShowMore
+                              ? Icons.keyboard_arrow_up
+                              : Icons.keyboard_arrow_down,
+                          color: const Color(0xFF484C52),
+                          size: 24.sp,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
 
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+            SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          ],
 
           SliverToBoxAdapter(
             child: Padding(
@@ -365,7 +388,30 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       SizedBox(width: 10.w),
 
                       Text(
-                        "${(double.parse(widget.totalPrice)).toStringAsFixed(2)} ${widget.currency}",
+                        "${(double.parse(widget.order.subtotal ?? "0")).toStringAsFixed(2)} EGP",
+                        style: AppStyle.styleRegular16(
+                          context,
+                        ).copyWith(color: const Color(0xFF484C52)),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 14.h),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "تكلفة الضريبة :",
+                        style: AppStyle.styleRegular14(
+                          context,
+                        ).copyWith(color: AppColors.black),
+                      ),
+
+                      SizedBox(width: 10.w),
+
+                      Text(
+                        "${widget.order.taxAmount} EGP",
                         style: AppStyle.styleRegular16(
                           context,
                         ).copyWith(color: const Color(0xFF484C52)),
@@ -388,7 +434,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       SizedBox(width: 10.w),
 
                       Text(
-                        "${widget.deliveryCost} ${widget.currency}",
+                        "${widget.order.shippingCost} EGP",
                         style: AppStyle.styleRegular16(
                           context,
                         ).copyWith(color: const Color(0xFF484C52)),
@@ -411,7 +457,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       SizedBox(width: 10.w),
 
                       Text(
-                        "-10 ر.ق",
+                        "${widget.order.discountAmount} EGP",
                         style: AppStyle.styleRegular16(
                           context,
                         ).copyWith(color: const Color(0xFFEB001B)),
@@ -434,7 +480,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       SizedBox(width: 10.w),
 
                       Text(
-                        "${(double.parse(widget.totalPrice) + double.parse(widget.deliveryCost)).toStringAsFixed(2)} ${widget.currency}",
+                        "${(double.parse(widget.order.totalAmount ?? "0")).toStringAsFixed(2)} EGP",
                         style: AppStyle.styleRegular16(
                           context,
                         ).copyWith(color: const Color(0xFF484C52)),
@@ -453,25 +499,33 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         ).copyWith(color: AppColors.black),
                       ),
 
-                      Row(
-                        children: [
-                          Text(
-                            "**** **** **** 1234",
-                            textDirection: ui.TextDirection.ltr,
-                            style: AppStyle.styleRegular14(
-                              context,
-                            ).copyWith(color: const Color(0xFF484C52)),
-                          ),
+                      widget.order.paymentMethod == "CASH_ON_DELIVERY"
+                          ? Text(
+                              "نقدا عند الاستلام",
 
-                          SizedBox(width: 10.w),
-                          SvgPicture.asset(
-                            Assets.imagesMastercard,
-                            width: 25.w,
-                            height: 25.h,
-                            fit: BoxFit.contain,
-                          ),
-                        ],
-                      ),
+                              style: AppStyle.styleRegular14(
+                                context,
+                              ).copyWith(color: const Color(0xFF484C52)),
+                            )
+                          : Row(
+                              children: [
+                                Text(
+                                  "**** **** **** 1234",
+                                  textDirection: ui.TextDirection.ltr,
+                                  style: AppStyle.styleRegular14(
+                                    context,
+                                  ).copyWith(color: const Color(0xFF484C52)),
+                                ),
+
+                                SizedBox(width: 10.w),
+                                SvgPicture.asset(
+                                  Assets.imagesMastercard,
+                                  width: 25.w,
+                                  height: 25.h,
+                                  fit: BoxFit.contain,
+                                ),
+                              ],
+                            ),
                     ],
                   ),
                   SizedBox(height: 10.h),
@@ -493,7 +547,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Text(
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    "19 الشيخ احمد الصاوي متفرع من مكرم عبيد المنطقة السادسة مدينة نصر . القاهرة",
+                    "${widget.order.shippingAddress?.country}, ${widget.order.shippingAddress?.city}, ${widget.order.shippingAddress?.addressLine1} ${widget.order.shippingAddress?.addressLine2}",
                     style: AppStyle.styleRegular12(
                       context,
                     ).copyWith(color: const Color(0xFF6C6C6C)),

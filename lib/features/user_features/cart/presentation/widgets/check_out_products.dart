@@ -1,13 +1,14 @@
+import 'package:ardualmuearid/config/widgets/custom_cached_network_image.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
-import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/data/models/cart_models/cart_response_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class CheckoutProducts extends StatelessWidget {
-  const CheckoutProducts({super.key});
-
+  const CheckoutProducts({super.key, required this.cartItems});
+  final List<CartResponseModel> cartItems;
   @override
   Widget build(BuildContext context) {
     return SliverToBoxAdapter(
@@ -50,16 +51,17 @@ class CheckoutProducts extends StatelessWidget {
               child: Row(
                 children: [
                   Row(
-                    children: List.generate(3, (index) {
-                      return Image.asset(
-                        index == 2
-                            ? Assets.imagesPerfuiemOrange
-                            : Assets.imagesPerfuiemBlack,
-                        width: 57.w,
-                        height: 57.h,
-                        fit: BoxFit.cover,
-                      );
-                    }),
+                    children: List.generate(
+                      cartItems.length <= 3 ? cartItems.length : 3,
+                      (index) {
+                        return CustomCachedNetworkImage(
+                          width: 57.w,
+                          height: 57.h,
+                          fit: BoxFit.cover,
+                          imageUrl: cartItems[index].product?.mainImage ?? "",
+                        );
+                      },
+                    ),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
@@ -67,14 +69,16 @@ class CheckoutProducts extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "+2 اخرون",
+                          cartItems.length <= 3
+                              ? ""
+                              : "+${cartItems.length - 3} اخرون",
                           style: AppStyle.styleRegular14(
                             context,
                           ).copyWith(color: const Color(0xFF484C52)),
                         ),
                         SizedBox(height: 5.h),
                         Text(
-                          "اجمالي القطع : 5 قطع",
+                          "اجمالي القطع : ${cartItems.length} قطع",
                           style: AppStyle.styleRegular14(context).copyWith(
                             color: const Color(0xFF484C52),
                             fontWeight: FontWeight.w500,
