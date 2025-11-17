@@ -64,7 +64,7 @@ class _EditPersonalInformationScreenState
   File? _newlyPickedImageFile;
 
   void _showImageSourceDialog(BuildContext context) {
-  final cubit = context.read<UploadProfilePhotoCubit>(); // ✅ حفظ الـ cubit هنا
+  final cubit = context.read<UploadProfilePhotoCubit>(); 
   showDialog(
     context: context,
     builder: (BuildContext dialogContext) {
@@ -76,14 +76,14 @@ class _EditPersonalInformationScreenState
           ),
           elevation: 5,
           backgroundColor: Colors.white,
-          child: _buildDialogContent(dialogContext, cubit), // ✅ تمرير الـ cubit
+          child: _buildDialogContent(dialogContext, cubit), 
         ),
       );
     },
   );
 }
 
-Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) { // ✅ استقبال الـ cubit
+Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) {    
   return Container(
     padding: const EdgeInsets.all(24.0),
     child: Column(
@@ -101,7 +101,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
             GestureDetector(
               onTap: () {
                 GoRouter.of(context).pop();
-                cubit.pickAndUploadProfilePhoto(ImageSource.gallery); // ✅ استخدام الـ cubit مباشرة
+                cubit.pickAndUploadProfilePhoto(ImageSource.gallery); 
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -122,7 +122,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
             GestureDetector(
               onTap: () {
                 GoRouter.of(context).pop();
-                cubit.pickAndUploadProfilePhoto(ImageSource.camera); // ✅ استخدام الـ cubit مباشرة
+                cubit.pickAndUploadProfilePhoto(ImageSource.camera); 
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
