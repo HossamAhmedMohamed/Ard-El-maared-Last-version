@@ -79,7 +79,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
         SliverToBoxAdapter(child: SizedBox(height: 15.h)),
         HomeSliverAppBar(
           onSearchTap: () {
-            context.push(AppRouter.searchScreen);
+            context.push(AppRouter.searchProductsScreen);
           },
           readOnly: true,
         ),

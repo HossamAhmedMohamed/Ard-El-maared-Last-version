@@ -24,4 +24,22 @@ class SearchRemoteDataSource {
     );
     return response;
   }
+
+  Future<Response> searchRealEstates({
+    required String token,
+    required String query,
+    required int page,
+    required int limit,
+  }) async {
+    final response = await apiConsumer.get(
+      "${EndPoints.realEstate}/search",
+      headers: {"Authorization": "Bearer $token"},
+      queryParameters: {
+        "q": query,
+        "page": page,
+        "limit": limit
+      }
+    );
+    return response;
+  }
 }

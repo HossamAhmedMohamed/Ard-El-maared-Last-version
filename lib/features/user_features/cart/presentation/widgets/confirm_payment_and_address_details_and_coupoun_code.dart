@@ -123,6 +123,7 @@ class _ConfirmPaymentANdAddressDetailsAndCoupounCodeState
                     Fluttertoast.showToast(
                       gravity: ToastGravity.TOP,
                       textColor: Colors.white,
+                      toastLength: Toast.LENGTH_LONG,
                       backgroundColor: Colors.red,
                       fontSize: 16.sp,
                       msg: state.error.message,

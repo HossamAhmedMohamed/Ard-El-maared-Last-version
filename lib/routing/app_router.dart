@@ -107,7 +107,8 @@ class AppRouter {
   static const String allOrderTrackingDeliveryScreen = '/allOrderTrackingDeliveryScreen';
 
 
-  static const String searchScreen = '/searchScreen';
+  static const String searchProductsScreen = '/searchProductsScreen';
+  static const String searchRealEstatesScreen = '/searchRealEstatesScreen';
 
   static const String documentRulesScreen = '/documentRulesScreen';
   static const String commonQuestionsScreen = '/commonQuestionsScreen';

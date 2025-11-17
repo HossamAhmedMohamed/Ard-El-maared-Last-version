@@ -68,6 +68,8 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/screens/s
 import 'package:ardualmuearid/features/user_features/cart/presentation/screens/successfully_checkout_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/products_by_category_cubit/products_by_category_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/rea_estates_details_cubit/real_estates_details_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/real_estates_cubit/real_estates_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/sub_categories_cubit/sub_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/toggle_between_sub_categories_cubit/toggle_between_sub_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/products_by_category_screen.dart';
@@ -95,15 +97,20 @@ import 'package:ardualmuearid/features/user_features/orders/presentation/screens
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/chat_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platform_details_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/data/repository/profile_repository.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/logic/cubit/update_profile_cubit/update_profile_cubit.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/logic/cubit/upload_profile_photo_cubit/upload_profile_photo_cubit.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/common_questions_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/currencies_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/document_rules_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/edit_personal_information_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/privacy_policy_screen.dart';
-import 'package:ardualmuearid/features/user_features/search_products/data/repository/search_repository.dart';
-import 'package:ardualmuearid/features/user_features/search_products/presentation/logic/cubit/cubit/search_products_cubit.dart';
-import 'package:ardualmuearid/features/user_features/search_products/presentation/screens/search_screen.dart';
+import 'package:ardualmuearid/features/user_features/searching/data/repository/search_repository.dart';
+import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_estates_cubit/search_estates_cubit.dart';
+import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_products_cubit/search_products_cubit.dart';
+import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_estates_screen.dart';
+import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_products_screen.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -374,7 +381,27 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.editPersonalInfoScreen,
         name: AppRouter.editPersonalInfoScreen,
-        builder: (context, state) => const EditPersonalInformationScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    UpdateProfileCubit(sl<ProfileRepository>()),
+              ),
+              BlocProvider(
+                create: (context) =>
+                    UploadProfilePhotoCubit(sl<ProfileRepository>()),
+              ),
+            ],
+            child: EditPersonalInformationScreen(
+              fullName: extra['fullName'],
+              photo: extra['photo'],
+              email: extra['email'],
+              phone: extra['phone'],
+            ),
+          );
+        },
       ),
 
       GoRoute(
@@ -607,13 +634,34 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.realEstateScreen,
         name: AppRouter.realEstateScreen,
-        builder: (context, state) => const RealEstateCategoryScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => RealEstatesCubit(sl<CategoriesRepository>()),
+          child: const RealEstateCategoryScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.realEstateDetailsScreen,
         name: AppRouter.realEstateDetailsScreen,
-        builder: (context, state) => const RealStateDetailsScreen(),
+        builder: (context, state) {
+          final extra = state.extra as String;
+          return BlocProvider(
+            create: (context) =>
+                RealEstatesDetailsCubit(sl<CategoriesRepository>()),
+            child: RealStateDetailsScreen(estateId: extra),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: AppRouter.searchRealEstatesScreen,
+        name: AppRouter.searchRealEstatesScreen,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => SearchEstatesCubit(sl<SearchRepository>()),
+            child: const SearchEstatesScreen(),
+          );
+        },
       ),
 
       GoRoute(
@@ -647,11 +695,11 @@ class RouterGenerator {
       ),
 
       GoRoute(
-        path: AppRouter.searchScreen,
-        name: AppRouter.searchScreen,
+        path: AppRouter.searchProductsScreen,
+        name: AppRouter.searchProductsScreen,
         builder: (context, state) => BlocProvider(
           create: (context) => SearchProductsCubit(sl<SearchRepository>()),
-          child: const SearchScreen(),
+          child: const SearchProductsScreen(),
         ),
       ),
 
@@ -690,8 +738,6 @@ class RouterGenerator {
         name: AppRouter.successfullyCheckoutScreen,
         builder: (context, state) => const SuccessfullyCheckoutScreen(),
       ),
-
-      
     ],
   );
 }

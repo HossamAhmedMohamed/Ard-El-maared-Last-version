@@ -1,10 +1,8 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/models/cart_models/cart_response_model.dart';
-import 'package:ardualmuearid/features/user_features/cart/presentation/widgets/address_details.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/widgets/check_out_products.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/widgets/confirm_payment_and_address_details_and_coupoun_code.dart';
-import 'package:ardualmuearid/features/user_features/cart/presentation/widgets/coupon_code_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';

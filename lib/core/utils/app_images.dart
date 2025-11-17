@@ -58,9 +58,17 @@ class Assets {
   /// assets/images/add_to_cart.svg
   static const String imagesAddToCart = "assets/images/add_to_cart.svg";
 
+  /// Assets for imagesAirConditioning
+  /// assets/images/air_conditioning.svg
+  static const String imagesAirConditioning = "assets/images/air_conditioning.svg";
+
   /// Assets for imagesAuctionIcon
   /// assets/images/auction_icon.svg
   static const String imagesAuctionIcon = "assets/images/auction_icon.svg";
+
+  /// Assets for imagesBathroom
+  /// assets/images/bathroom.svg
+  static const String imagesBathroom = "assets/images/bathroom.svg";
 
   /// Assets for imagesBeautifullAccessories
   /// assets/images/beautifull_accessories.png
@@ -214,6 +222,10 @@ class Assets {
   /// assets/images/ei_plus.svg
   static const String imagesEiPlus = "assets/images/ei_plus.svg";
 
+  /// Assets for imagesElevator
+  /// assets/images/elevator.svg
+  static const String imagesElevator = "assets/images/elevator.svg";
+
   /// Assets for imagesEmptyCartX
   /// assets/images/empty_cart-x.png
   static const String imagesEmptyCartX = "assets/images/empty_cart-x.png";
@@ -229,6 +241,10 @@ class Assets {
   /// Assets for imagesEmptyNotification
   /// assets/images/empty_notification.png
   static const String imagesEmptyNotification = "assets/images/empty_notification.png";
+
+  /// Assets for imagesEmptyRealEstates
+  /// assets/images/empty_real_estates.png
+  static const String imagesEmptyRealEstates = "assets/images/empty_real_estates.png";
 
   /// Assets for imagesEstate1
   /// assets/images/estate_1.png
@@ -289,6 +305,14 @@ class Assets {
   /// Assets for imagesFlag
   /// assets/images/flag.svg
   static const String imagesFlag = "assets/images/flag.svg";
+
+  /// Assets for imagesFloatingNumbers
+  /// assets/images/floating_numbers.svg
+  static const String imagesFloatingNumbers = "assets/images/floating_numbers.svg";
+
+  /// Assets for imagesGarage
+  /// assets/images/garage.svg
+  static const String imagesGarage = "assets/images/garage.svg";
 
   /// Assets for imagesGiftCompetionsPhotoHome
   /// assets/images/gift_competions_photo_home.png
@@ -537,6 +561,10 @@ class Assets {
   /// Assets for imagesOrderCompleted
   /// assets/images/order_completed.svg
   static const String imagesOrderCompleted = "assets/images/order_completed.svg";
+
+  /// Assets for imagesPathroom
+  /// assets/images/pathroom.svg
+  static const String imagesPathroom = "assets/images/pathroom.svg";
 
   /// Assets for imagesPerfuiemBlack
   /// assets/images/perfuiem_black.png

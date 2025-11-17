@@ -2,63 +2,61 @@ import 'dart:async';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/core/cache/secure_cache_storage.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
-import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
-import 'package:ardualmuearid/features/user_features/search_products/data/repository/search_repository.dart';
+import 'package:ardualmuearid/features/user_features/categories/data/models/real_estates_model/get_all_real_estates_model.dart';
+import 'package:ardualmuearid/features/user_features/searching/data/repository/search_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-part 'search_products_state.dart';
+part 'search_estates_state.dart';
 
-class SearchProductsCubit extends Cubit<SearchProductsState> {
-  SearchProductsCubit(this.searchRepository) : super(SearchProductsInitial());
+class SearchEstatesCubit extends Cubit<SearchEstatesState> {
+  SearchEstatesCubit(this.searchRepository) : super(SearchEstatesInitial());
+
   final SearchRepository searchRepository;
 
   int currentPage = 1;
-  final int limit = 5;
+  final int limit = 10;
   bool hasMore = true;
   bool isLoading = false;
   bool isLoadingMore = false;
   bool hasLoadMoreError = false;
 
-  List<ProductResponseModel> allProducts = [];
+  List<RealEstateResponseModel> allEstates = [];
 
   Timer? _debounce;
 
-  Future<void> searchProducts({
+  Future<void> searchRealEstates({
     required String query,
     bool isLoadMore = false,
   }) async {
+    if (isClosed) return;
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
     if (isClosed) return;
-
- 
+    // Debounce
     if (_debounce?.isActive ?? false) _debounce?.cancel();
-
-    _debounce = Timer(const Duration(milliseconds: 500), () async {
+    _debounce = Timer(const Duration(milliseconds: 400), () async {
       if (query.isEmpty) {
-        allProducts.clear();
-        emit(SearchProductsInitial());
+        allEstates.clear();
+        emit(SearchEstatesInitial());
         return;
       }
 
       if (!hasMore && isLoadMore) return;
       if (isLoading) return;
-      if (isClosed) return;
 
       if (!isLoadMore) {
         currentPage = 1;
-        allProducts.clear();
+        allEstates.clear();
         hasMore = true;
         hasLoadMoreError = false;
         isLoading = true;
-        emit(SearchProductsLoading());
+        emit(SearchEstatesLoading());
       } else {
         isLoadingMore = true;
         hasLoadMoreError = false;
-        isLoading = true;
-        emit(SearchProductsLoaded(allProducts));
+        emit(SearchEstatesLoaded(estates: allEstates));
       }
 
-      final result = await searchRepository.searchProducts(
+      final response = await searchRepository.searchRealEstates(
         token: token ?? "",
         query: query,
         page: currentPage,
@@ -67,32 +65,30 @@ class SearchProductsCubit extends Cubit<SearchProductsState> {
 
       if (isClosed) return;
 
-      result.fold(
+      response.fold(
         (error) {
           isLoading = false;
+          isLoadingMore = false;
 
           if (isLoadMore) {
-            isLoadingMore = false;
             hasLoadMoreError = true;
-            emit(SearchProductsLoaded(allProducts));
+            emit(SearchEstatesLoaded(estates: allEstates));
           } else {
-            isLoadingMore = false;
-            hasLoadMoreError = false;
-            emit(SearchProductsError(error));
+            emit(SearchEstatesError(error: error));
           }
         },
-        (products) {
-          if (products.isEmpty) {
+        (list) {
+          isLoading = false;
+          isLoadingMore = false;
+
+          if (list.isEmpty) {
             hasMore = false;
           } else {
-            allProducts.addAll(products);
+            allEstates.addAll(list);
             currentPage++;
           }
 
-          isLoading = false;
-          isLoadingMore = false;
-          hasLoadMoreError = false;
-          emit(SearchProductsLoaded(allProducts));
+          emit(SearchEstatesLoaded(estates: allEstates));
         },
       );
     });
