@@ -1,16 +1,32 @@
+import 'package:ardualmuearid/config/widgets/custom_cached_network_image.dart';
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/profile/data/models/profile_selection_model.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/widgets/profile_header_skeletonizer.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/widgets/profile_screen_body.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-class ProfileScreen extends StatelessWidget {
+import '../logic/cubit/get_profile_cubit/get_profile_cubit.dart';
+
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    context.read<GetProfileCubit>().getMyProfile();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +81,6 @@ class ProfileScreen extends StatelessWidget {
       //   width: 20.w,
       //   height: 20.h,
       // ),
-
       ProfileSelectionModel(
         image: Assets.imagesLocation,
         title: "العنوان",
@@ -152,57 +167,78 @@ class ProfileScreen extends StatelessWidget {
             ),
             margin: EdgeInsets.symmetric(horizontal: 15.w),
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
-            child: Row(
-              children: [
-                ClipOval(
-                  child: Image.asset(
-                    width: 70.w,
-                    height: 70.h,
-                    fit: BoxFit.contain,
-                    Assets.imagesProfilePhoto,
-                  ),
-                ),
+            child: BlocBuilder<GetProfileCubit, GetProfileState>(
+              builder: (context, state) {
+                if (state is GetProfileLoading) {
+                  return const ProfileHeaderSkeletonizer();
+                }
 
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                if (state is GetProfileLoaded) {
+                  final profile = state.profile;
+                  return Row(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 2.h),
-                              Text(
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                "أحمد محمد",
-                                style: AppStyle.styleRegular16(context)
-                                    .copyWith(
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.w500,
-                                    ),
+                      ClipOval(
+                        child:
+                            profile.profilePicture == null ||
+                                profile.profilePicture!.isEmpty
+                            ? Image.asset(
+                                width: 60.w,
+                                height: 60.h,
+                                fit: BoxFit.cover,
+                                Assets.imagesProfilePhoto,
+                              )
+                            : CustomCachedNetworkImage(
+                                height: 60.h,
+                                width: 60.w,
+                                fit: BoxFit.cover,
+                                imageUrl: profile.profilePicture ?? "",
                               ),
-                              SizedBox(height: 3.h),
+                      ),
 
-                              Text(
-                                "مستخدم",
-                                style: AppStyle.styleRegular12(context)
-                                    .copyWith(
-                                      color: const Color(0xFF545454),
-                                      fontWeight: FontWeight.w500,
+                      SizedBox(width: 10.w),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(height: 2.h),
+                                    Text(
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      profile.username,
+                                      style: AppStyle.styleRegular16(context)
+                                          .copyWith(
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                     ),
-                              ),
-                            ],
-                          ),
-                        ],
+                                    SizedBox(height: 3.h),
+
+                                    Text(
+                                      profile.role,
+                                      style: AppStyle.styleRegular12(context)
+                                          .copyWith(
+                                            color: const Color(0xFF545454),
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ],
-                  ),
-                ),
-              ],
+                  );
+                }
+                return const SizedBox();
+              },
             ),
           ),
         ),

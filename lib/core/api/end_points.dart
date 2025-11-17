@@ -21,13 +21,15 @@ class EndPoints {
   static String get removeFromCart => 'cart/';
   static String get getCartItems => 'cart';
 
-
   static String get registerPromoter => 'auth/register/celebrity';
 
-  static String get getPromotersReportsEarining => 'celebrities/reports/earnings';
+  static String get getPromotersReportsEarining =>
+      'celebrities/reports/earnings';
 
   static String get getPromotedProducts => 'celebrities/promoted-products';
 
   static String get orders => 'orders';
-   
+  static String get realEstate => 'real-estate';
+  static String get myProfile => 'users/me';
+  static String get uploadProfilePicture => 'users/me/profile-picture';
 }

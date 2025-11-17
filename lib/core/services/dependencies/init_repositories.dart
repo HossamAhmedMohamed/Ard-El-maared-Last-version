@@ -8,7 +8,8 @@ import 'package:ardualmuearid/features/user_features/categories/data/repository/
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/orders/data/repository/orders_repository.dart';
-import 'package:ardualmuearid/features/user_features/search_products/data/repository/search_repository.dart';
+import 'package:ardualmuearid/features/user_features/profile/data/repository/profile_repository.dart';
+import 'package:ardualmuearid/features/user_features/searching/data/repository/search_repository.dart';
 
 Future<void> initRepositories() async {
   sl.registerLazySingleton<LoginAndRegisterRepo>(
@@ -51,5 +52,9 @@ Future<void> initRepositories() async {
 
   sl.registerLazySingleton<OrdersRepository>(
     () => OrdersRepository(remoteDataSource: sl()),
+  );
+
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepository(remoteDataSource: sl()),
   );
 }

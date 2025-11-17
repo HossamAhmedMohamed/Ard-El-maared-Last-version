@@ -2,7 +2,7 @@ import 'package:ardualmuearid/config/widgets/custom_text_form_field.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/products_by_categories_grid_item_building.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_view_item_skeletonizer.dart';
-import 'package:ardualmuearid/features/user_features/search_products/presentation/logic/cubit/cubit/search_products_cubit.dart';
+import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_products_cubit/search_products_cubit.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,14 +11,14 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+class SearchProductsScreen extends StatefulWidget {
+  const SearchProductsScreen({super.key});
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  State<SearchProductsScreen> createState() => _SearchProductsScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _SearchProductsScreenState extends State<SearchProductsScreen> {
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
 

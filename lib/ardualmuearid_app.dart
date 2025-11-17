@@ -3,6 +3,8 @@ import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_r
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
+import 'package:ardualmuearid/features/user_features/profile/data/repository/profile_repository.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/logic/cubit/get_profile_cubit/get_profile_cubit.dart';
 import 'package:ardualmuearid/generated/l10n.dart';
 import 'package:ardualmuearid/routing/router_generator.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +24,10 @@ class ArdualmuearidApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => GetCartItemsCubit(sl<CartRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) => GetProfileCubit(sl<ProfileRepository>()),
         ),
       ],
       child: ScreenUtilInit(

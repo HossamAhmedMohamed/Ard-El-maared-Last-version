@@ -1,19 +1,19 @@
 class LoginResponseModel {
   final String accessToken;
   final String? role;
-  final String? accountType;
+  final String? userName;
 
   LoginResponseModel({
     required this.accessToken,
       this.role,
-      this.accountType,
+      this.userName,
   });
 
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
     return LoginResponseModel(
       accessToken: json['accessToken'] as String,
       role: json['role'] ?? '',
-      accountType: json['accountType'] ?? '',
+      userName: json['username'] ?? '',
     );
   }
 
@@ -21,7 +21,7 @@ class LoginResponseModel {
     return {
       'accessToken': accessToken,
       'role': role,
-      'accountType': accountType,
+      'username': userName,
     };
   }
 }

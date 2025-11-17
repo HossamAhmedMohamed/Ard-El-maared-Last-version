@@ -22,7 +22,7 @@ class CategoriesRemoteDataSource {
   Future<Response> getProductByCategory({
     required String token,
     required String categoryId,
-     String? subCategoryId,
+    String? subCategoryId,
     required int page,
     required int limit,
   }) async {
@@ -38,6 +38,30 @@ class CategoriesRemoteDataSource {
       EndPoints.homeProducts,
       headers: {"Authorization": "Bearer $token"},
       queryParameters: params,
+    );
+    return response;
+  }
+
+  Future<Response> getAllRealEstates({
+    required String token,
+    required int page,
+    required int limit,
+  }) async {
+    final response = await apiConsumer.get(
+      EndPoints.realEstate,
+      headers: {"Authorization": "Bearer $token"},
+      queryParameters: {"page": page, "limit": limit},
+    );
+    return response;
+  }
+
+  Future<Response> getSingleRealEstate({
+    required String token,
+    required String id,
+  }) async {
+    final response = await apiConsumer.get(
+      "${EndPoints.realEstate}/$id",
+      headers: {"Authorization": "Bearer $token"},
     );
     return response;
   }
