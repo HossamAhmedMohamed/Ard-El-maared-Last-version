@@ -32,4 +32,5 @@ class EndPoints {
   static String get realEstate => 'real-estate';
   static String get myProfile => 'users/me';
   static String get uploadProfilePicture => 'users/me/profile-picture';
+  static String get contests => 'contests';
 }

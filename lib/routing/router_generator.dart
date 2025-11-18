@@ -76,8 +76,13 @@ import 'package:ardualmuearid/features/user_features/categories/presentation/scr
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_filter_screen.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/models/competitions_and_answers_model/user_answer_model.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/models/competitions_response_model/competitions_response_model.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/repository/competitions_repository.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/logic/competitions_cubit/competitions_cubit.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/about_competitions_screen.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_questions.dart';
+import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_result.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/competitions_screen.dart';
 import 'package:ardualmuearid/features/user_features/competitions/presentation/screens/right_answer_screen.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
@@ -200,19 +205,37 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.competitionsScreen,
         name: AppRouter.competitionsScreen,
-        builder: (context, state) => const CompetitionsScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => CompetitionsCubit(sl<CompetitionsRepository>()),
+          child: const CompetitionsScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.aboutCompetitionsScreen,
         name: AppRouter.aboutCompetitionsScreen,
-        builder: (context, state) => const AboutCompetitionsScreen(),
+        builder: (context, state) {
+          final extra = state.extra as CompetitionsResponseModel;
+          return AboutCompetitionsScreen(competition: extra);
+        },
       ),
 
       GoRoute(
         path: AppRouter.competitionsQuestions,
         name: AppRouter.competitionsQuestions,
-        builder: (context, state) => const CompetitionsQuestions(),
+        builder: (context, state) {
+          final extra = state.extra as CompetitionsResponseModel;
+          return CompetitionsQuestions(competition: extra);
+        },
+      ),
+
+      GoRoute(
+        path: AppRouter.competitionsResult,
+        name: AppRouter.competitionsResult,
+        builder: (context, state) {
+          final extra = state.extra as CompetitionResultModel;
+          return CompetitionResultView(result: extra);
+        },
       ),
 
       GoRoute(

@@ -13,68 +13,74 @@ class EmptyCartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
-      slivers:[
+      slivers: [
         const CustomCartSliverAppBar(),
         SliverToBoxAdapter(child: SizedBox(height: 150.h)),
-         SliverToBoxAdapter(
-           child: Padding(
-                   padding: EdgeInsets.symmetric(horizontal: 30.w),
-                   child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: EdgeInsets.all(4.r),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12.r),
-                  border: Border.all(color: const Color(0xFFDEDEDE), width: 1.w),
-                ),
-                child: Image.asset(
-                  Assets.imagesEmptyCartX,
-                  fit: BoxFit.contain,
-                  width: 60.w,
-                  height: 60.h,
-                ),
-              ),
-                   
-              SizedBox(height: 20.h),
-              Text(
-                "لا توجد طلبات",
-                style: AppStyle.styleRegular16(context).copyWith(
-                  color: const Color(0xFF3F3D56),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-                   
-              SizedBox(height: 8.h),
-              Text(
-                "استكشف منتجاتنا واطلب الان",
-                style: AppStyle.styleRegular16(context).copyWith(
-                  color: const Color(0xFF6C6C89),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-                   
-              SizedBox(height: 30.h),
-                   
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal:  30.w ),
-                child: CustomElevatedButton(
-                  child: Text(
-                    "تسوق الان",
-                    style: AppStyle.styleRegular16(
-                      context,
-                    ).copyWith(color: Colors.white),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 30.w),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(4.r),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: const Color(0xFFDEDEDE),
+                      width: 1.w,
+                    ),
                   ),
-                  onPressed: () {
-                    GoRouter.of(context).goNamed(AppRouter.selectingFromBottomNavBar);
-                  },
+                  child: Image.asset(
+                    Assets.imagesEmptyCartX,
+                    fit: BoxFit.contain,
+                    width: 60.w,
+                    height: 60.h,
+                  ),
                 ),
-              ),
-            ],
-                   ),
-                 ),
-         )],
+
+                SizedBox(height: 20.h),
+                Text(
+                  "لا توجد طلبات",
+                  style: AppStyle.styleRegular16(context).copyWith(
+                    color: const Color(0xFF3F3D56),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                SizedBox(height: 8.h),
+                Text(
+                  "استكشف منتجاتنا واطلب الان",
+                  style: AppStyle.styleRegular16(context).copyWith(
+                    color: const Color(0xFF6C6C89),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                SizedBox(height: 30.h),
+
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 30.w),
+                  child: CustomElevatedButton(
+                    child: Text(
+                      "تسوق الان",
+                      style: AppStyle.styleRegular16(
+                        context,
+                      ).copyWith(color: Colors.white),
+                    ),
+                    onPressed: () {
+                      GoRouter.of(
+                        context,
+                      ).goNamed(AppRouter.selectingFromBottomNavBar);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:ardualmuearid/features/user_features/auth/features/forget_passwo
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/repository/login_and_register_repo.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/repository/categories_repository.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/repository/competitions_repository.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/orders/data/repository/orders_repository.dart';
@@ -24,12 +25,11 @@ Future<void> initRepositories() async {
     () => HomeRepository(remoteDataSource: sl()),
   );
 
-
   sl.registerLazySingleton<CategoriesRepository>(
     () => CategoriesRepository(remoteDataSource: sl()),
   );
 
-    sl.registerLazySingleton<CartRepository>(
+  sl.registerLazySingleton<CartRepository>(
     () => CartRepository(remoteDataSource: sl()),
   );
 
@@ -37,12 +37,11 @@ Future<void> initRepositories() async {
     () => WishListRepository(remoteDataSource: sl()),
   );
 
-    sl.registerLazySingleton<AuthPromoterRepository>(
+  sl.registerLazySingleton<AuthPromoterRepository>(
     () => AuthPromoterRepository(remoteDataSource: sl()),
   );
 
-
-    sl.registerLazySingleton<TarweejPromoterRepository>(
+  sl.registerLazySingleton<TarweejPromoterRepository>(
     () => TarweejPromoterRepository(remoteDataSource: sl()),
   );
 
@@ -56,5 +55,9 @@ Future<void> initRepositories() async {
 
   sl.registerLazySingleton<ProfileRepository>(
     () => ProfileRepository(remoteDataSource: sl()),
+  );
+
+  sl.registerLazySingleton<CompetitionsRepository>(
+    () => CompetitionsRepository(remoteDataSource: sl()),
   );
 }
