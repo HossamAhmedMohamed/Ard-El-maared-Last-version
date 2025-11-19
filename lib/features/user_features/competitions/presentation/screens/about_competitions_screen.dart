@@ -2,16 +2,16 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/user_features/competitions/presentation/widgets/timer_competitions_widget.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/models/competitions_response_model/competitions_response_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:go_router/go_router.dart';
 
 class AboutCompetitionsScreen extends StatelessWidget {
-  const AboutCompetitionsScreen({super.key});
+  const AboutCompetitionsScreen({super.key, required this.competition});
 
+  final CompetitionsResponseModel competition;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,7 +53,7 @@ class AboutCompetitionsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "مسابقة الشهر",
+                     competition.title,
                     style: AppStyle.styleBold20(context).copyWith(
                       color: AppColors.accentBlue,
                       fontWeight: FontWeight.w700,
@@ -61,39 +61,39 @@ class AboutCompetitionsScreen extends StatelessWidget {
                     ),
                   ),
 
-                  Row(
-                    children: [
-                      SpinKitPouringHourGlass(
-                        strokeWidth: 1.w,
-                        color: const Color(0xFF3F3D56),
-                        size: 25.sp,
-                      ),
+                  // Row(
+                  //   children: [
+                  //     SpinKitPouringHourGlass(
+                  //       strokeWidth: 1.w,
+                  //       color: const Color(0xFF3F3D56),
+                  //       size: 25.sp,
+                  //     ),
 
-                      SizedBox(width: 5.w),
-                      Text(
-                        "تنتهي بعد",
-                        style: AppStyle.styleRegular13(context).copyWith(
-                          color: const Color(0xFF3F3D56),
-                          fontFamily: "Almarai",
-                        ),
-                      ),
+                  //     SizedBox(width: 5.w),
+                  //     Text(
+                  //       "تنتهي بعد",
+                  //       style: AppStyle.styleRegular13(context).copyWith(
+                  //         color: const Color(0xFF3F3D56),
+                  //         fontFamily: "Almarai",
+                  //       ),
+                  //     ),
 
-                      SizedBox(width: 10.w),
-                      TimerCompetitionsWidget(
-                        initialDuration: const Duration(
-                          hours: 13,
-                          minutes: 34,
-                          seconds: 2,
-                        ),
+                  //     SizedBox(width: 10.w),
+                  //     TimerCompetitionsWidget(
+                  //       initialDuration: const Duration(
+                  //         hours: 13,
+                  //         minutes: 34,
+                  //         seconds: 2,
+                  //       ),
 
-                        onClose: () {
-                          // Handle close
-                        },
+                  //       onClose: () {
+                  //         // Handle close
+                  //       },
 
-                        textColor: const Color(0xFF3F3D56),
-                      ),
-                    ],
-                  ),
+                  //       textColor: const Color(0xFF3F3D56),
+                  //     ),
+                  //   ],
+                  // ),
                 ],
               ),
             ),
@@ -126,7 +126,7 @@ class AboutCompetitionsScreen extends StatelessWidget {
                     SizedBox(height: 10.h),
 
                     Text(
-                      "لا تفوت الفرصة! شارك الآن في مسابقتنا المميزة واربح جوائز مذهلة لكل مشارك مبدع.",
+                      competition.description,
                       style: AppStyle.styleBold14(context).copyWith(
                         fontFamily: "Almarai",
                         fontWeight: FontWeight.w700,
@@ -166,7 +166,7 @@ class AboutCompetitionsScreen extends StatelessWidget {
                     SizedBox(height: 10.h),
 
                     Text(
-                      "كوبون خصم بقيمة 500 جنيه ",
+                      "كوبون خصم بقيمة  ${competition.prizeAmount} جنيه ",
                       style: AppStyle.styleBold14(context).copyWith(
                         fontFamily: "Almarai",
                         fontWeight: FontWeight.w700,
@@ -199,17 +199,17 @@ class AboutCompetitionsScreen extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      GoRouter.of(context).push(AppRouter.competitionsQuestions);
+                      GoRouter.of(
+                        context,
+                      ).push(
+                        extra: competition,
+                        AppRouter.competitionsQuestions);
                     },
                   ),
-                  
                 ],
               ),
             ),
           ),
-
-
-       
         ],
       ),
     );

@@ -7,6 +7,7 @@ import 'package:ardualmuearid/features/user_features/auth/features/forget_passwo
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/data/data_source/login_and_register_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/data_source/cart_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/data_source/categories_remote_data_source.dart';
+import 'package:ardualmuearid/features/user_features/competitions/data/data_source/remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/data_source/wish_list_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/home/data/data_source/home_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/orders/data/data_source/orders_remote_data_source.dart';
@@ -59,5 +60,9 @@ Future<void> initNetworking() async {
 
     sl.registerLazySingleton<ProfileRemoteDataSource>(
     () => ProfileRemoteDataSource(apiConsumer: sl()),
+  );
+
+    sl.registerLazySingleton<CompetitionsRemoteDataSource>(
+    () => CompetitionsRemoteDataSource(apiConsumer: sl()),
   );
 }

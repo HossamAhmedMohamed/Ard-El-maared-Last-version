@@ -117,4 +117,5 @@ class AppRouter {
 
   static const String shippingAddressScreen = '/shippingAddressScreen';
   static const String successfullyCheckoutScreen = '/successfullyCheckoutScreen';
+  static const String competitionsResult = '/competitionsResult';
 }
