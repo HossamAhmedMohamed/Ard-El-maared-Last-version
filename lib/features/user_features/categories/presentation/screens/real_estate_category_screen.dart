@@ -1,11 +1,7 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
-import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/real_estates_cubit/real_estates_cubit.dart';
-import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/advertisements_estates.dart';
-import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_categories_widget.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_sliver_list_view.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

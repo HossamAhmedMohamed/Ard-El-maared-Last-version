@@ -33,10 +33,15 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_prom
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/product_for_promoting_screen.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/promoted_platforms.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/promoted_products.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/data/models/advertisements_model/ads_model.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/data/repository/advertisements_repository.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/logic/cubit/get_ads_cubit/get_advertisements_cubit.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_second_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_third_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisement_payment_types_model.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisements_details_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisements_views_screen.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
@@ -200,6 +205,25 @@ class RouterGenerator {
         path: AppRouter.privacyPolicyScreen,
         name: AppRouter.privacyPolicyScreen,
         builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.advertisementsViews,
+        name: AppRouter.advertisementsViews,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              GetAdvertisementsCubit(sl<AdvertisementsRepository>()),
+          child: const AdvertisementsViewsScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.advertisementsViewsDetails,
+        name: AppRouter.advertisementsViewsDetails,
+        builder: (context, state) {
+          final extra = state.extra as AdvertisementsModel;
+          return AdvertisementsDetailsScreen(ad: extra);
+        },
       ),
 
       GoRoute(
