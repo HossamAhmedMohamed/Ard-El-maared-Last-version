@@ -55,11 +55,7 @@ class AuctionDetailsItemWidget extends StatelessWidget {
                   // ,
                 ),
 
-               
-
                 SizedBox(height: 12.h),
-
-                 
 
                 SizedBox(height: 40.h),
 
@@ -71,7 +67,8 @@ class AuctionDetailsItemWidget extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          auction.seller.profilePicture == null || auction.seller.profilePicture == ""
+                          auction.seller.profilePicture == null ||
+                                  auction.seller.profilePicture == ""
                               ? Icon(
                                   Icons.person,
                                   color: AppColors.black,
@@ -91,7 +88,7 @@ class AuctionDetailsItemWidget extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  auction.seller.username ,
+                                  auction.seller.username,
                                   style: AppStyle.styleRegular14(context)
                                       .copyWith(
                                         fontFamily: "Almarai",
@@ -104,7 +101,7 @@ class AuctionDetailsItemWidget extends StatelessWidget {
                                 Row(
                                   children: [
                                     Text(
-                                      auction.seller.totalPoints ,
+                                      auction.seller.totalPoints,
                                       style: AppStyle.styleRegular12(context)
                                           .copyWith(
                                             color: const Color(0xFF484C52),
@@ -138,7 +135,7 @@ class AuctionDetailsItemWidget extends StatelessWidget {
                             children: [
                               InkWell(
                                 onTap: () async {
-                                  final phone = auction.seller.phone ;
+                                  final phone = auction.seller.phone;
                                   final url = Uri.parse("https://wa.me/$phone");
 
                                   if (await canLaunchUrl(url)) {
