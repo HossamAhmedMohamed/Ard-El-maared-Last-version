@@ -35,4 +35,5 @@ class EndPoints {
   static String get contests => 'contests';
 
   static String get ads => 'announcements';
+  static String get auctions => 'auctions/items';
 }

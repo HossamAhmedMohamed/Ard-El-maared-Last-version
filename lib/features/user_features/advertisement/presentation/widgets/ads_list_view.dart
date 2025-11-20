@@ -48,14 +48,17 @@ class AdsListView extends StatelessWidget {
             itemCount: ads.length + extraItems,
             itemBuilder: (context, index) {
               if (index < ads.length) {
-                return GestureDetector(
-                  onTap: () {
-                    GoRouter.of(context).push(
-                      AppRouter.advertisementsViewsDetails,
-                      extra: ads[index],
-                    );
-                  },
-                  child: AdsViewBuilding(ad: ads[index]),
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 30.h),
+                  child: GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).push(
+                        AppRouter.advertisementsViewsDetails,
+                        extra: ads[index],
+                      );
+                    },
+                    child: AdsViewBuilding(ad: ads[index]),
+                  ),
                 );
               } else if (isLoadingMore) {
                 return const Skeletonizer(

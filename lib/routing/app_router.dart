@@ -67,6 +67,9 @@ class AppRouter {
   static const String chooseDeliveryCompanyScreen =
       '/chooseDeliveryCompanyScreen';
 
+      static const String advertisementCategoryIfProduct = '/advertisementCategoryIfProduct';
+      static const String sendAddSuccess = '/sendAddSuccess';
+
   //Promoter&Famous
 
   static const String promoterOnBoarding = '/promoterOnBoarding';

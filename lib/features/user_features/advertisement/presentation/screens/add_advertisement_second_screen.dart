@@ -1,3 +1,5 @@
+
+
 import 'package:ardualmuearid/config/widgets/build_form_labeled.dart';
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
@@ -9,11 +11,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-class AddAdvertisementSecondScreen extends StatelessWidget {
-  const AddAdvertisementSecondScreen({super.key});
+class AddAdvertisementSecondScreen extends StatefulWidget {
+  const AddAdvertisementSecondScreen({
+    super.key,
+    this.categoryId,
+    this.type,
+    required this.countries,
+    required this.cities,
+  });
+  final String? categoryId;
+  final String? type;
+  final List<String> countries;
+  final List<String> cities;
+
+  @override
+  State<AddAdvertisementSecondScreen> createState() =>
+      _AddAdvertisementSecondScreenState();
+}
+
+class _AddAdvertisementSecondScreenState
+    extends State<AddAdvertisementSecondScreen> {
+  final TextEditingController addressController = TextEditingController();
+  final TextEditingController priceController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+
+  @override
+  void dispose() {
+    addressController.dispose();
+    priceController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
@@ -55,11 +86,17 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   BuildFormLabeled(
+                    onChanged: (value) {
+                      setState(() {
+                        addressController.text = value;
+                      });
+                    },
                     style: AppStyle.styleRegular14(
                       context,
                     ).copyWith(fontFamily: "Almarai", color: Colors.black),
                     label: "عنوان الاعلان",
                     hintText: "ادخل عنوان الاعلان",
+                    controller: addressController,
                   ),
 
                   SizedBox(height: 25.h),
@@ -78,30 +115,36 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
                       SizedBox(height: 8.h),
                       // Input field
                       CustomTextFormField(
+                        onChanged: (value) {
+                          setState(() {
+                            priceController.text = value;
+                          });
+                        },
                         style: AppStyle.styleRegular14(
                           context,
                         ).copyWith(color: Colors.black, fontFamily: "Almarai"),
                         hintText: "اكتب سعر المنتج",
+                        controller: priceController,
                         prefixIcon: Padding(
                           padding: EdgeInsets.only(right: 12.w, left: 10.w),
                           child: Text(
-                            "RS",
+                            "KWD",
                             style: AppStyle.styleRegular14(context).copyWith(
                               color: Colors.black,
                               fontFamily: "Almarai",
                             ),
                           ),
                         ),
-                        suffixIcon: Padding(
-                          padding: EdgeInsets.only(top: 12.h, left: 10.w),
-                          child: Text(
-                            "ريال سعودي",
-                            style: AppStyle.styleRegular14(context).copyWith(
-                              color: Colors.black,
-                              fontFamily: "Almarai",
-                            ),
-                          ),
-                        ),
+                        // suffixIcon: Padding(
+                        //   padding: EdgeInsets.only(top: 12.h, left: 10.w),
+                        //   child: Text(
+                        //     "",
+                        //     style: AppStyle.styleRegular14(context).copyWith(
+                        //       color: Colors.black,
+                        //       fontFamily: "Almarai",
+                        //     ),
+                        //   ),
+                        // ),
                       ),
                     ],
                   ),
@@ -133,6 +176,12 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 8.h),
                       CustomTextFormField(
+                        onChanged: (value) {
+                          setState(() {
+                            descriptionController.text = value;
+                          });
+                        },
+                        controller: descriptionController,
                         hintText: "يمكنك كتابه وصف لاعلان هنا",
                         style: AppStyle.styleRegular14(
                           context,
@@ -163,9 +212,33 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
                 children: [
                   CustomElevatedButton(
                     verticalPadding: 12.h,
-                    gradient: const LinearGradient(
-                      colors: [AppColors.accentBlue, AppColors.accentBlue],
+                    gradient: LinearGradient(
+                      colors:
+                          addressController.text.isEmpty ||
+                              priceController.text.isEmpty ||
+                              descriptionController.text.isEmpty
+                          ? [Colors.grey, Colors.grey]
+                          : [AppColors.accentBlue, AppColors.accentBlue],
                     ),
+                    onPressed:
+                        addressController.text.isEmpty ||
+                            priceController.text.isEmpty ||
+                            descriptionController.text.isEmpty
+                        ? () {}
+                        : () {
+                            GoRouter.of(context).push(
+                              extra: {
+                                "categoryId": widget.categoryId,
+                                "type": widget.type,
+                                "countries": widget.countries,
+                                "cities": widget.cities,
+                                "address": addressController.text,
+                                "price": priceController.text,
+                                "description": descriptionController.text,
+                              },
+                              AppRouter.addAdvertisementThirdPage,
+                            );
+                          },
                     child: Row(
                       children: [
                         Text(
@@ -182,11 +255,6 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    onPressed: () {
-                      GoRouter.of(
-                        context,
-                      ).push(AppRouter.addAdvertisementThirdPage);
-                    },
                   ),
 
                   SizedBox(height: 25.h),
@@ -220,7 +288,6 @@ class AddAdvertisementSecondScreen extends StatelessWidget {
               ),
             ),
           ),
-         
 
           SliverToBoxAdapter(
             child: SizedBox(height: MediaQuery.of(context).viewInsets.bottom),

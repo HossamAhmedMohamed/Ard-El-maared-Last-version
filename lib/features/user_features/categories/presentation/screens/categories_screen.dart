@@ -124,7 +124,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                categories[index].slug,
+                                categories[index].name,
                                 style: AppStyle.styleRegular13(context)
                                     .copyWith(
                                       fontWeight: FontWeight.w500,

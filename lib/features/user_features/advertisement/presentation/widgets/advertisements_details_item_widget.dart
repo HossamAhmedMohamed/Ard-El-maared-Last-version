@@ -33,8 +33,9 @@ class AdvertisementsDetailsItemWidget extends StatelessWidget {
                 Text(
                   ad.titleAr,
 
-                  style: AppStyle.styleRegular15(context).copyWith(
+                  style: AppStyle.styleRegular16(context).copyWith(
                     color: const Color(0xFF3F3D56),
+                    fontWeight: FontWeight.w600,
                     fontFamily: "Almarai",
                   ),
                   // textDirection: TextDirection.ltr
@@ -46,7 +47,7 @@ class AdvertisementsDetailsItemWidget extends StatelessWidget {
                 Text(
                   ad.descriptionAr,
 
-                  style: AppStyle.styleRegular12(context).copyWith(
+                  style: AppStyle.styleRegular14(context).copyWith(
                     color: const Color(0xFF3F3D56),
                     fontFamily: "Almarai",
                   ),

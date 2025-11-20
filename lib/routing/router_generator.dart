@@ -35,18 +35,24 @@ import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_prom
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/presentation/screens/promoted_products.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/data/models/advertisements_model/ads_model.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/data/repository/advertisements_repository.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/logic/cubit/add_ad_cubit/add_ad_cubit.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/logic/cubit/get_ads_cubit/get_advertisements_cubit.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_first_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_second_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/add_advertisement_third_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/ads_success_screen.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisement_category_if_product.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisement_payment_types_model.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisements_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/screens/advertisements_views_screen.dart';
-import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_details.dart';
+import 'package:ardualmuearid/features/user_features/auctions/data/models/get_auction_model.dart';
+import 'package:ardualmuearid/features/user_features/auctions/data/repository/auctions_repository.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/logic/cubit/get_auctions_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/newer_auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/repository/forget_password_user_repo.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/forget_pass_cubit/forget_password_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/reset_pass_cubit/reset_password_cubit.dart';
@@ -215,6 +221,12 @@ class RouterGenerator {
               GetAdvertisementsCubit(sl<AdvertisementsRepository>()),
           child: const AdvertisementsViewsScreen(),
         ),
+      ),
+
+      GoRoute(
+        path: AppRouter.advertisementCategoryIfProduct,
+        name: AppRouter.advertisementCategoryIfProduct,
+        builder: (context, state) => const AdvertisementCategoryIfProduct(),
       ),
 
       GoRoute(
@@ -454,13 +466,19 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.auctionScreen,
         name: AppRouter.auctionScreen,
-        builder: (context, state) => const AuctionScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) => GetAuctionsCubit(sl<AuctionsRepository>()),
+          child: const AuctionScreen(),
+        ),
       ),
 
       GoRoute(
         path: AppRouter.auctionDetailsScreen,
         name: AppRouter.auctionDetailsScreen,
-        builder: (context, state) => const AuctionDetails(),
+        builder: (context, state) {
+          final extra = state.extra as GetAuctionModel;
+          return  NewerAuctionDetails(auction: extra,);
+        },
       ),
 
       GoRoute(
@@ -720,25 +738,59 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.addAdvertisementFirstPage,
         name: AppRouter.addAdvertisementFirstPage,
-        builder: (context, state) => const AddAdvertisementFirstScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return AddAdvertisementFirstScreen(
+            categoryId: extra['categoryId'],
+            type: extra['type'],
+          );
+        },
       ),
 
       GoRoute(
         path: AppRouter.addAdvertisementSecondPage,
         name: AppRouter.addAdvertisementSecondPage,
-        builder: (context, state) => const AddAdvertisementSecondScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return AddAdvertisementSecondScreen(
+            categoryId: extra['categoryId'],
+            type: extra['type'],
+            countries: extra['countries'],
+            cities: extra['cities'],
+          );
+        },
       ),
 
       GoRoute(
         path: AppRouter.addAdvertisementThirdPage,
         name: AppRouter.addAdvertisementThirdPage,
-        builder: (context, state) => const AddAdvertisementThirdScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return BlocProvider(
+            create: (context) => AddAdCubit(sl<AdvertisementsRepository>()),
+            child: AddAdvertisementThirdScreen(
+              categoryId: extra['categoryId'],
+              type: extra['type'],
+              countries: extra['countries'],
+              cities: extra['cities'],
+              address: extra['address'],
+              price: extra['price'],
+              description: extra['description'],
+            ),
+          );
+        },
       ),
 
       GoRoute(
         path: AppRouter.addvertisementPaymentTypeScreen,
         name: AppRouter.addvertisementPaymentTypeScreen,
         builder: (context, state) => const AdvertisementPaymentTypes(),
+      ),
+
+      GoRoute(
+        path: AppRouter.sendAddSuccess,
+        name: AppRouter.sendAddSuccess,
+        builder: (context, state) => const AdsSuccessScreen(),
       ),
 
       GoRoute(

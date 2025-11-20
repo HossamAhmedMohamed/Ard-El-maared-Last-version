@@ -12,7 +12,7 @@ class BuildFormLabeled extends StatelessWidget {
     this.suffixIcon,
     this.controller,
     this.isShownIcon,
-    this.style, this.validator,
+    this.style, this.validator, this.onChanged,
   });
   final TextStyle? style;
   final String label;
@@ -21,6 +21,7 @@ class BuildFormLabeled extends StatelessWidget {
   final TextEditingController? controller;
   final bool? isShownIcon;
   final String? Function(String?)? validator;
+  final Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +56,7 @@ class BuildFormLabeled extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         CustomTextFormField(
+          onChanged: onChanged,
           controller: controller,
           obscureText: false,
           hintText: hintText,

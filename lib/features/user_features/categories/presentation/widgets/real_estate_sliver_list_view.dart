@@ -52,15 +52,18 @@ class RealEstateSliverListView extends StatelessWidget {
             itemCount: realEstates.length + extraItems,
             itemBuilder: (context, index) {
               if (index < realEstates.length) {
-                return GestureDetector(
-                  onTap: () {
-                    GoRouter.of(context).push(
-                      AppRouter.realEstateDetailsScreen,
-                      extra: realEstates[index].id,
-                    );
-                  },
-                  child: RealEstateListViewBuilding(
-                    realEstate: realEstates[index],
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 30.h),
+                  child: GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).push(
+                        AppRouter.realEstateDetailsScreen,
+                        extra: realEstates[index].id,
+                      );
+                    },
+                    child: RealEstateListViewBuilding(
+                      realEstate: realEstates[index],
+                    ),
                   ),
                 );
               } else if (isLoadingMore) {

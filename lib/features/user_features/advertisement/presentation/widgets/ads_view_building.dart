@@ -54,7 +54,14 @@ class _AdsViewBuildingState extends State<AdsViewBuilding> {
             borderRadius: BorderRadius.circular(16),
           ),
           child: widget.ad.imageUrls.isEmpty || widget.ad.imageUrls == []
-              ? const Center(child: Text("لا يوجد صور لهذا الاعلان"))
+              ? Center(
+                  child: Text(
+                    "لا يوجد صور لهذا الاعلان",
+                    style: AppStyle.styleRegular14(
+                      context,
+                    ).copyWith(color: Colors.black, fontFamily: "Almarai"),
+                  ),
+                )
               : PageView.builder(
                   controller: pageController,
                   onPageChanged: (index) {
@@ -75,7 +82,27 @@ class _AdsViewBuildingState extends State<AdsViewBuilding> {
                 ),
         ),
 
-        const SizedBox(height: 20),
+        SizedBox(height: 10.h),
+
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            widget.ad.imageUrls.length,
+            (index) => Container(
+              margin: EdgeInsets.symmetric(horizontal: 2.w),
+              width: currentIndex == index ? 26.w : 7.w,
+              height: currentIndex == index ? 5.h : 7.h,
+              decoration: BoxDecoration(
+                color: currentIndex == index
+                    ? AppColors.accentBlue
+                    : const Color(0xFFD8D8D8),
+                borderRadius: BorderRadius.circular(4.r),
+              ),
+            ),
+          ),
+        ),
+
+        SizedBox(height: 20.h),
 
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -85,8 +112,9 @@ class _AdsViewBuildingState extends State<AdsViewBuilding> {
               Text(
                 widget.ad.titleAr,
 
-                style: AppStyle.styleRegular15(context).copyWith(
+                style: AppStyle.styleRegular16(context).copyWith(
                   color: const Color(0xFF3F3D56),
+                  fontWeight: FontWeight.w600,
                   fontFamily: "Almarai",
                 ),
                 // textDirection: TextDirection.ltr
@@ -98,7 +126,7 @@ class _AdsViewBuildingState extends State<AdsViewBuilding> {
               Text(
                 widget.ad.descriptionAr,
 
-                style: AppStyle.styleRegular12(context).copyWith(
+                style: AppStyle.styleRegular14(context).copyWith(
                   color: const Color(0xFF3F3D56),
                   fontFamily: "Almarai",
                 ),

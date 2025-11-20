@@ -40,7 +40,7 @@ Widget buildItem({
           SizedBox(
             width: screenWidth >= 800 ? 150.w : 73.w,
             child: Text(
-              item.slug,
+              item.name,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

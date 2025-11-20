@@ -1,17 +1,23 @@
-import 'package:ardualmuearid/config/widgets/build_form_labeled.dart';
-import 'package:ardualmuearid/config/widgets/country_city_helper_widget.dart';
+
+
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/widgets/countries_and_governorates_fields.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class AddAdvertisementFirstScreen extends StatefulWidget {
-  const AddAdvertisementFirstScreen({super.key});
-
+  const AddAdvertisementFirstScreen({
+    super.key,
+    this.categoryId,
+    required this.type,
+  });
+  final String? categoryId;
+  final String type;
   @override
   State<AddAdvertisementFirstScreen> createState() =>
       _AddAdvertisementFirstScreenState();
@@ -19,14 +25,15 @@ class AddAdvertisementFirstScreen extends StatefulWidget {
 
 class _AddAdvertisementFirstScreenState
     extends State<AddAdvertisementFirstScreen> {
-  final TextEditingController countryController = TextEditingController();
-  final TextEditingController cityController = TextEditingController();
+  List<Map<String, String>> selectedCountries = [];
+  List<Map<String, String>> selectedStates = [];
 
-  @override
-  void dispose() {
-    countryController.dispose();
-    cityController.dispose();
-    super.dispose();
+  List<String> getCountryNames() {
+    return selectedCountries.map((country) => country['name']!).toList();
+  }
+
+  List<String> getStateNames() {
+    return selectedStates.map((state) => state['name']!).toList();
   }
 
   @override
@@ -66,34 +73,17 @@ class _AddAdvertisementFirstScreenState
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BuildFormLabeled(
-                    style: AppStyle.styleRegular14(
-                      context,
-                    ).copyWith(fontFamily: "Almarai", color: Colors.black),
-                    label: "اختر فئة الاعلان",
-                    hintText: "ادخل فئة الاعلان الذي تريده",
-                  ),
-
-                  SizedBox(height: 25.h),
-
-                  CountryStateCityWidget(
-                    stateLabel: "اختر المحافظة",
-                    countryLabel: "اختر الدولة التي تريد ان يظهر الاعلان بها",
-                    stateHint: "اختر المحافظة",
-                    stateValidator: "من فضلك اختر المحافظة",
-                    labelStyle: AppStyle.styleRegular14(
-                      context,
-                    ).copyWith(fontFamily: "Almarai", color: Colors.black),
-                    hintStyle: AppStyle.styleRegular14(
-                      context,
-                    ).copyWith(fontFamily: "Almarai", color: Colors.black),
-                    countryController: countryController,
-                    stateController: cityController,
-                  ),
-                ],
+              child: CountriesAndGovernoratesFields(
+                onCountriesChanged: (countries) {
+                  setState(() {
+                    selectedCountries = countries;
+                  });
+                },
+                onStatesChanged: (states) {
+                  setState(() {
+                    selectedStates = states;
+                  });
+                },
               ),
             ),
           ),
@@ -108,9 +98,26 @@ class _AddAdvertisementFirstScreenState
                 children: [
                   CustomElevatedButton(
                     verticalPadding: 12.h,
-                    gradient: const LinearGradient(
-                      colors: [AppColors.accentBlue, AppColors.accentBlue],
+                    gradient: LinearGradient(
+                      colors:
+                          selectedCountries.isEmpty || selectedStates.isEmpty
+                          ? [Colors.grey, Colors.grey]
+                          : [AppColors.accentBlue, AppColors.accentBlue],
                     ),
+                    onPressed:
+                        selectedCountries.isEmpty || selectedStates.isEmpty
+                        ? () {}
+                        : () {
+                            GoRouter.of(context).push(
+                              extra: {
+                                "type": widget.type,
+                                "categoryId": widget.categoryId,
+                                "countries": getCountryNames(),
+                                "cities": getStateNames(),
+                              },
+                              AppRouter.addAdvertisementSecondPage,
+                            );
+                          },
                     child: Row(
                       children: [
                         Text(
@@ -127,14 +134,9 @@ class _AddAdvertisementFirstScreenState
                         ),
                       ],
                     ),
-                    onPressed: () {
-                      GoRouter.of(
-                        context,
-                      ).push(AppRouter.addAdvertisementSecondPage);
-                    },
                   ),
 
-                    SizedBox(height: 25.h),
+                  SizedBox(height: 25.h),
 
                   CustomElevatedButton(
                     verticalPadding: 12.h,

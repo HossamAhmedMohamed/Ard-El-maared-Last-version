@@ -1,15 +1,37 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
-import 'package:ardualmuearid/core/utils/app_colors.dart';
-import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/logic/cubit/get_auctions_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/widgets/auction_sliver_grid_building.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class AuctionScreen extends StatelessWidget {
+class AuctionScreen extends StatefulWidget {
   const AuctionScreen({super.key});
+
+  @override
+  State<AuctionScreen> createState() => _AuctionScreenState();
+}
+
+class _AuctionScreenState extends State<AuctionScreen> {
+  final ScrollController _scrollController = ScrollController();
+  @override
+  void initState() {
+    context.read<GetAuctionsCubit>().getAuctions();
+    _scrollController.addListener(_onScroll);
+    super.initState();
+  }
+
+  void _onScroll() {
+    final cubit = context.read<GetAuctionsCubit>();
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent) {
+      if (cubit.hasMore && !cubit.isLoadingMore && !cubit.hasLoadMoreError) {
+        cubit.getAuctions(isLoadMore: true);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +41,7 @@ class AuctionScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFFAFAFA),
       resizeToAvoidBottomInset: false,
       body: CustomScrollView(
+        controller: _scrollController,
         slivers: [
           CustomSliverAppBar(
             appBarHeight: 60.h,
@@ -64,95 +87,95 @@ class AuctionScreen extends StatelessWidget {
                         ),
                       ),
 
-                      Row(
-                        children: [
-                          Container(
-                            height: 35.h,
-                            padding: EdgeInsets.symmetric(horizontal: 10.w),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              border: Border.all(
-                                color: const Color(0xFF6C6C89),
-                                width: 1.w,
-                              ),
-                              borderRadius: BorderRadius.circular(10.r),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                SvgPicture.asset(
-                                  Assets.imagesSort,
-                                  width: 16.w,
-                                  height: 16.h,
-                                  fit: BoxFit.contain,
-                                ),
+                      // Row(
+                      //   children: [
+                      //     Container(
+                      //       height: 35.h,
+                      //       padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      //       decoration: BoxDecoration(
+                      //         color: Colors.white,
+                      //         border: Border.all(
+                      //           color: const Color(0xFF6C6C89),
+                      //           width: 1.w,
+                      //         ),
+                      //         borderRadius: BorderRadius.circular(10.r),
+                      //       ),
+                      //       child: Row(
+                      //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //         children: [
+                      //           SvgPicture.asset(
+                      //             Assets.imagesSort,
+                      //             width: 16.w,
+                      //             height: 16.h,
+                      //             fit: BoxFit.contain,
+                      //           ),
 
-                                SizedBox(width: 5.w),
+                      //           SizedBox(width: 5.w),
 
-                                Text(
-                                  "ترتيب",
-                                  style: AppStyle.styleRegular12(context)
-                                      .copyWith(
-                                        fontFamily: "IBM Plex Sans Arabic",
-                                        fontWeight: FontWeight.w400,
-                                        color: const Color(0xFF6C6C89),
-                                      ),
-                                ),
-                              ],
-                            ),
-                          ),
+                      //           Text(
+                      //             "ترتيب",
+                      //             style: AppStyle.styleRegular12(context)
+                      //                 .copyWith(
+                      //                   fontFamily: "IBM Plex Sans Arabic",
+                      //                   fontWeight: FontWeight.w400,
+                      //                   color: const Color(0xFF6C6C89),
+                      //                 ),
+                      //           ),
+                      //         ],
+                      //       ),
+                      //     ),
 
-                          SizedBox(width: 15.w),
+                      //     SizedBox(width: 15.w),
 
-                          Container(
-                            height: 35.h,
-                            padding: EdgeInsets.symmetric(horizontal: 10.w),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              border: Border.all(
-                                color: const Color(0xFF6C6C89),
-                                width: 1.w,
-                              ),
-                              borderRadius: BorderRadius.circular(10.r),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                SvgPicture.asset(
-                                  Assets.imagesFilter,
-                                  width: 19.w,
-                                  height: 19.h,
-                                  fit: BoxFit.contain,
-                                ),
+                      //     Container(
+                      //       height: 35.h,
+                      //       padding: EdgeInsets.symmetric(horizontal: 10.w),
+                      //       decoration: BoxDecoration(
+                      //         color: Colors.white,
+                      //         border: Border.all(
+                      //           color: const Color(0xFF6C6C89),
+                      //           width: 1.w,
+                      //         ),
+                      //         borderRadius: BorderRadius.circular(10.r),
+                      //       ),
+                      //       child: Row(
+                      //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //         children: [
+                      //           SvgPicture.asset(
+                      //             Assets.imagesFilter,
+                      //             width: 19.w,
+                      //             height: 19.h,
+                      //             fit: BoxFit.contain,
+                      //           ),
 
-                                SizedBox(width: 5.w),
+                      //           SizedBox(width: 5.w),
 
-                                Text(
-                                  "تصنيف",
-                                  style: AppStyle.styleRegular12(context)
-                                      .copyWith(
-                                        fontFamily: "IBM Plex Sans Arabic",
-                                        fontWeight: FontWeight.w400,
-                                        color: const Color(0xFF6C6C89),
-                                      ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
+                      //           Text(
+                      //             "تصنيف",
+                      //             style: AppStyle.styleRegular12(context)
+                      //                 .copyWith(
+                      //                   fontFamily: "IBM Plex Sans Arabic",
+                      //                   fontWeight: FontWeight.w400,
+                      //                   color: const Color(0xFF6C6C89),
+                      //                 ),
+                      //           ),
+                      //         ],
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
 
-                  SizedBox(height: 25.h),
+                  // SizedBox(height: 25.h),
 
-                  Text(
-                    "علي وشك الانتهاء !",
-                    style: AppStyle.styleBold20(context).copyWith(
-                      color: const Color(0xFFD80027),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  // Text(
+                  //   "علي وشك الانتهاء !",
+                  //   style: AppStyle.styleBold20(context).copyWith(
+                  //     color: const Color(0xFFD80027),
+                  //     fontWeight: FontWeight.w500,
+                  //   ),
+                  // ),
                 ],
               ),
             ),
@@ -165,34 +188,35 @@ class AuctionScreen extends StatelessWidget {
             sliver: AuctionSliverGridViewBuilding(
               screenWidth: screenWidth,
               screenHeight: screenHeight,
+               
             ),
           ),
 
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: Text(
-                "الاكثر رواجاً",
-                style: AppStyle.styleBold20(context).copyWith(
-                  color: AppColors.accentBlue,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-          ),
+          // SliverToBoxAdapter(
+          //   child: Padding(
+          //     padding: EdgeInsets.symmetric(horizontal: 15.w),
+          //     child: Text(
+          //       "الاكثر رواجاً",
+          //       style: AppStyle.styleBold20(context).copyWith(
+          //         color: AppColors.accentBlue,
+          //         fontWeight: FontWeight.w500,
+          //       ),
+          //     ),
+          //   ),
+          // ),
 
-          SliverToBoxAdapter(child: SizedBox(height: 25.h)),
+          // SliverToBoxAdapter(child: SizedBox(height: 25.h)),
 
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            sliver: AuctionSliverGridViewBuilding(
-              screenWidth: screenWidth,
-              screenHeight: screenHeight,
-              containerTimerColor: const Color(0xFF008000),
-            ),
-          ),
+          // SliverPadding(
+          //   padding: EdgeInsets.symmetric(horizontal: 15.w),
+          //   sliver: AuctionSliverGridViewBuilding(
+          //     screenWidth: screenWidth,
+          //     screenHeight: screenHeight,
+          //     containerTimerColor: const Color(0xFF008000),
+          //   ),
+          // ),
 
           SliverToBoxAdapter(child: SizedBox(height: 25.h)),
         ],
