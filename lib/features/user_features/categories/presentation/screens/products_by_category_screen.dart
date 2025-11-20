@@ -301,7 +301,7 @@ class _ProductsByCategoryScreenState extends State<ProductsByCategoryScreen> {
                           screenWidth: screenWidth,
                           screenHeight: screenHeight,
                           categoryId: widget.categoryId,
-                          // نمرر القيمة التي حسبناها في الأعلى
+                         
                           subCategoryId: currentSubCategoryId,
                         ),
                       ],

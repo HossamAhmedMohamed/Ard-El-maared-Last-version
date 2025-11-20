@@ -14,7 +14,7 @@ class ApiErrorModel {
   static String _parseErrorMessage(Map<String, dynamic> json) {
     try {
       if (json['message'] != null && json['message'] is List) {
-        final errors = json['message'];
+        final errors = json['message'] as List;
         return errors.map((e) => e.toString()).join('\n');
       } else if (json['message'] != null) {
         return json['message'];

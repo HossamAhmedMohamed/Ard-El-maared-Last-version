@@ -17,11 +17,8 @@ class AdvertisementTypes extends StatefulWidget {
 class _AdvertisementTypesState extends State<AdvertisementTypes> {
   int selectedQuestion = -1;
 
-  List<String> ads =[
-    "منصة",
-    "منتج",
-    "عقار"
-  ];
+  List<String> ads = ["منصة", "منتج", "عقار"];
+  List<String> adsEn = ["store", "product", "real-estate"];
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
@@ -147,9 +144,29 @@ class _AdvertisementTypesState extends State<AdvertisementTypes> {
               children: [
                 CustomElevatedButton(
                   verticalPadding: 12.h,
-                  gradient: const LinearGradient(
-                    colors: [AppColors.accentBlue, AppColors.accentBlue],
+                  gradient: LinearGradient(
+                    colors: selectedQuestion == -1
+                        ? [Colors.grey, Colors.grey]
+                        : [AppColors.accentBlue, AppColors.accentBlue],
                   ),
+                  onPressed: selectedQuestion == -1
+                      ? () {}
+                      : () {
+                          if (selectedQuestion == 1) {
+                            GoRouter.of(
+                              context,
+                            ).push(AppRouter.advertisementCategoryIfProduct);
+                          } else {
+                            GoRouter.of(
+                              context,
+                            ).push(
+                              extra: {
+                                "categoryId": "",
+                                "type": adsEn[selectedQuestion],
+                              },
+                              AppRouter.addAdvertisementFirstPage);
+                          }
+                        },
                   child: Row(
                     children: [
                       Text(
@@ -166,11 +183,6 @@ class _AdvertisementTypesState extends State<AdvertisementTypes> {
                       ),
                     ],
                   ),
-                  onPressed: () {
-                    GoRouter.of(
-                      context,
-                    ).push(AppRouter.addvertisementPaymentTypeScreen);
-                  },
                 ),
 
                 SizedBox(height: screenWidth >= 800 ? 130.h : 120.h),

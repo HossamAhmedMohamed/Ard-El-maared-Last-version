@@ -1,6 +1,4 @@
 class AppRouter {
-
-
   //User
 
   static const String onBoading = '/onboarding';
@@ -38,17 +36,21 @@ class AppRouter {
   static const String realStateSearchScreen = '/realEstateSearchScreen';
   static const String realEstateFilterScreen = '/realEstateFilterScreen';
   static const String addAdvertisementFirstPage = '/addAdvertisementFirstPage';
-  static const String addAdvertisementSecondPage = '/addAdvertisementSecondPage';
+  static const String addAdvertisementSecondPage =
+      '/addAdvertisementSecondPage';
   static const String addAdvertisementThirdPage = '/addAdvertisementThirdPage';
-  static const String addvertisementPaymentTypeScreen = '/addvertisementTypeScreen';
+  static const String addvertisementPaymentTypeScreen =
+      '/addvertisementTypeScreen';
 
   static const String privacyPolicyScreen = '/privacyPolicyScreen';
   static const String competitionsScreen = '/competitionsScreen';
   static const String aboutCompetitionsScreen = '/aboutCompetitionsScreen';
 
-
   static const String competitionsQuestions = '/competitionsQuestions';
   static const String rightQuestion = '/rightQuestion';
+  static const String advertisementsViews = '/advertisementsViews';
+  static const String advertisementsViewsDetails =
+      '/advertisementsViewsDetails';
 
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';
@@ -65,6 +67,9 @@ class AppRouter {
   static const String chooseDeliveryCompanyScreen =
       '/chooseDeliveryCompanyScreen';
 
+      static const String advertisementCategoryIfProduct = '/advertisementCategoryIfProduct';
+      static const String sendAddSuccess = '/sendAddSuccess';
+
   //Promoter&Famous
 
   static const String promoterOnBoarding = '/promoterOnBoarding';
@@ -75,27 +80,21 @@ class AppRouter {
   static const String promoterProductDetailsScreen =
       '/promoterProductDetailsScreen';
 
+  static const String productForPromotingScreen = '/productForPromotingScreen';
 
-      static const String productForPromotingScreen =
-      '/productForPromotingScreen';
+  static const String createCodeForPromoting = '/createCodeForPromoting';
 
-      static const String createCodeForPromoting =
-      '/createCodeForPromoting';
-
-      static const String promoterPlatformDetailsScreen =
+  static const String promoterPlatformDetailsScreen =
       '/promoterPlatformDetailsScreen';
 
-      static const String platformForPromotingScreen =
+  static const String platformForPromotingScreen =
       '/platformForPromotingScreen';
 
-      static const String promoterEarningScreen = '/promoterEarningScreen';
-      static const String promotedProductsScreen = '/promotedProductsScreen';
-      static const String promotedPlatformsScreen = '/promotedPlatformsScreen';
+  static const String promoterEarningScreen = '/promoterEarningScreen';
+  static const String promotedProductsScreen = '/promotedProductsScreen';
+  static const String promotedPlatformsScreen = '/promotedPlatformsScreen';
 
-
-
-      //Delivery company
-
+  //Delivery company
 
   static const String deliveryOnBoarding = '/deliveryOnBoarding';
   static const String deliveryRegisterFirstPage = '/deliveryRegisterFirstPage';
@@ -104,8 +103,8 @@ class AppRouter {
   static const String deliveryPendingRegister = '/deliveryPendingRegister';
   static const String homeDeliveryScreen = '/homeDeliveryScreen';
   static const String allOrdersDeliveryScreen = '/allOrdersDeliveryScreen';
-  static const String allOrderTrackingDeliveryScreen = '/allOrderTrackingDeliveryScreen';
-
+  static const String allOrderTrackingDeliveryScreen =
+      '/allOrderTrackingDeliveryScreen';
 
   static const String searchProductsScreen = '/searchProductsScreen';
   static const String searchRealEstatesScreen = '/searchRealEstatesScreen';
@@ -116,6 +115,7 @@ class AppRouter {
   static const String currenciesScreen = '/currenciesScreen';
 
   static const String shippingAddressScreen = '/shippingAddressScreen';
-  static const String successfullyCheckoutScreen = '/successfullyCheckoutScreen';
+  static const String successfullyCheckoutScreen =
+      '/successfullyCheckoutScreen';
   static const String competitionsResult = '/competitionsResult';
 }
