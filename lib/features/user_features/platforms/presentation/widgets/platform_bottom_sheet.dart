@@ -130,7 +130,9 @@ class _DraggableBottomSheetState extends State<DraggableBottomSheet> {
                     ),
                   ],
                 ),
-                child: PlatformsScreen(scrollController: scrollController),
+                child:
+              
+                 PlatformsScreen(scrollController: scrollController),
               ),
             ),
           ],

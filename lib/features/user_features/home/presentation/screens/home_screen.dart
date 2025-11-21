@@ -74,160 +74,171 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(child: SizedBox(height: 15.h)),
-        HomeSliverAppBar(
-          onSearchTap: () {
-            context.push(AppRouter.searchProductsScreen);
-          },
-          readOnly: true,
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 10.h)),
-        const ShowYourAdvertisementWidget(),
-
-        SliverToBoxAdapter(child: SizedBox(height: 25.h)),
-        SliverToBoxAdapter(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "المعارض",
-                      style: AppStyle.styleSemiBold20(
-                        context,
-                      ).copyWith(color: AppColors.black),
+    return RefreshIndicator(
+      color: AppColors.accentBlue,
+      onRefresh: () async{
+        context.read<HomeCategoriesCubit>().getCategories();
+        context.read<HomeBrandsCubit>().fetchAllBrands();
+        context.read<ProductsHomeCubit>().getProducts();
+        context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
+        context.read<GetCartItemsCubit>().getCartItems();
+  
+      },
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 15.h)),
+          HomeSliverAppBar(
+            onSearchTap: () {
+              context.push(AppRouter.searchProductsScreen);
+            },
+            readOnly: true,
+          ),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
+          const ShowYourAdvertisementWidget(),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 25.h)),
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "المعارض",
+                        style: AppStyle.styleSemiBold20(
+                          context,
+                        ).copyWith(color: AppColors.black),
+                      ),
+      
+                      // Text(
+                      //   "عرض الكل",
+                      //   style: AppStyle.styleRegular13(context).copyWith(
+                      //     fontWeight: FontWeight.w500,
+                      //     color: const Color(0xFF989898),
+                      //   ),
+                      // ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+      
+          CategoriesHomeWidget(screenWidth: screenWidth),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+      
+          AuctionsAndCompetetionsWidget(screenWidth: screenWidth),
+      
+          // SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+      
+          // SliverToBoxAdapter(
+          //   child: Padding(
+          //     padding: EdgeInsets.symmetric(horizontal: 15.w),
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //       children: [
+          //         Text(
+          //           "احدث المنتجات",
+          //           style: AppStyle.styleSemiBold20(
+          //             context,
+          //           ).copyWith(color: AppColors.black),
+          //         ),
+      
+          //         Text(
+          //           "عرض الكل",
+          //           style: AppStyle.styleRegular13(context).copyWith(
+          //             fontWeight: FontWeight.w500,
+          //             color: const Color(0xFF989898),
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
+      
+          // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+      
+          // SliverPadding(
+          //   padding: EdgeInsets.symmetric(horizontal: 15.w),
+          //   sliver: SliverGridViewBuilding(
+          //     screenWidth: screenWidth,
+          //     screenHeight: screenHeight,
+          //   ),
+          // ),
+          SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+      
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "احدث المنتجات",
+                    style: AppStyle.styleSemiBold20(
+                      context,
+                    ).copyWith(color: AppColors.black),
+                  ),
+      
+                  Text(
+                    "عرض الكل",
+                    style: AppStyle.styleRegular13(context).copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF989898),
                     ),
-
-                    // Text(
-                    //   "عرض الكل",
-                    //   style: AppStyle.styleRegular13(context).copyWith(
-                    //     fontWeight: FontWeight.w500,
-                    //     color: const Color(0xFF989898),
-                    //   ),
-                    // ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        CategoriesHomeWidget(screenWidth: screenWidth),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        AuctionsAndCompetetionsWidget(screenWidth: screenWidth),
-
-        // SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-
-        // SliverToBoxAdapter(
-        //   child: Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: 15.w),
-        //     child: Row(
-        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //       children: [
-        //         Text(
-        //           "احدث المنتجات",
-        //           style: AppStyle.styleSemiBold20(
-        //             context,
-        //           ).copyWith(color: AppColors.black),
-        //         ),
-
-        //         Text(
-        //           "عرض الكل",
-        //           style: AppStyle.styleRegular13(context).copyWith(
-        //             fontWeight: FontWeight.w500,
-        //             color: const Color(0xFF989898),
-        //           ),
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // ),
-
-        // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        // SliverPadding(
-        //   padding: EdgeInsets.symmetric(horizontal: 15.w),
-        //   sliver: SliverGridViewBuilding(
-        //     screenWidth: screenWidth,
-        //     screenHeight: screenHeight,
-        //   ),
-        // ),
-        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "احدث المنتجات",
-                  style: AppStyle.styleSemiBold20(
-                    context,
-                  ).copyWith(color: AppColors.black),
-                ),
-
-                Text(
-                  "عرض الكل",
-                  style: AppStyle.styleRegular13(context).copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF989898),
-                  ),
-                ),
-              ],
             ),
           ),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        NewerProducts(screenWidth: screenWidth, screenHeight: screenHeight),
-
-        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "أفضل الماركات",
-                  style: AppStyle.styleSemiBold20(
-                    context,
-                  ).copyWith(color: AppColors.black),
-                ),
-
-                Text(
-                  "عرض الكل",
-                  style: AppStyle.styleRegular13(context).copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF989898),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+      
+          NewerProducts(screenWidth: screenWidth, screenHeight: screenHeight),
+      
+          SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+      
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "أفضل الماركات",
+                    style: AppStyle.styleSemiBold20(
+                      context,
+                    ).copyWith(color: AppColors.black),
                   ),
-                ),
-              ],
+      
+                  Text(
+                    "عرض الكل",
+                    style: AppStyle.styleRegular13(context).copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF989898),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-
-        SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-
-        BrandsWidget(screenWidth: screenWidth, screenHeight: screenHeight),
-
-        SliverToBoxAdapter(
-          child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
-        ),
-      ],
+      
+          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+      
+          BrandsWidget(screenWidth: screenWidth, screenHeight: screenHeight),
+      
+          SliverToBoxAdapter(
+            child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
+          ),
+        ],
+      ),
     );
   }
 }

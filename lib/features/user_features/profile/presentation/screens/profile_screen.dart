@@ -1,5 +1,7 @@
 import 'package:ardualmuearid/config/widgets/custom_cached_network_image.dart';
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
+import 'package:ardualmuearid/core/cache/secure_cache_storage.dart';
+import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/profile/data/models/profile_selection_model.dart';
@@ -64,15 +66,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     ];
 
     List<ProfileSelectionModel> secondSelections = [
-      ProfileSelectionModel(
-        image: Assets.imagesCurrencyDollar,
-        title: "العملة",
-        onTap: () {
-          GoRouter.of(context).push(AppRouter.currenciesScreen);
-        },
-        width: 24.w,
-        height: 24.h,
-      ),
+      // ProfileSelectionModel(
+      //   image: Assets.imagesCurrencyDollar,
+      //   title: "العملة",
+      //   onTap: () {
+      //     GoRouter.of(context).push(AppRouter.currenciesScreen);
+      //   },
+      //   width: 24.w,
+      //   height: 24.h,
+      // ),
 
       // ProfileSelectionModel(
       //   image: Assets.imagesFlag,
@@ -254,40 +256,52 @@ class _ProfileScreenState extends State<ProfileScreen> {
         SliverToBoxAdapter(child: SizedBox(height: 15.h)),
 
         SliverToBoxAdapter(
-          child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 15.w),
-            padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 15.w),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10.r),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withAlpha(15),
-                  spreadRadius: 2,
-                  blurRadius: 4,
-                  offset: Offset(0, 2.h),
-                ),
-              ],
-            ),
+          child: GestureDetector(
+            onTap: () async {
+              Future.wait([
+                sl<SecureCacheHelper>().removeData(key: 'accessToken'),
+                sl<SecureCacheHelper>().removeData(key: 'role'),
+                sl<SecureCacheHelper>().removeData(key: 'userName'),
+                sl<SecureCacheHelper>().removeData(key: 'email'),
+              ]);
+              GoRouter.of(context).go(AppRouter.login);
+            },
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 15.w),
+              padding: EdgeInsets.symmetric(vertical: 13.h, horizontal: 15.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(15),
+                    spreadRadius: 2,
+                    blurRadius: 4,
+                    offset: Offset(0, 2.h),
+                  ),
+                ],
+              ),
 
-            child: Row(
-              children: [
-                SvgPicture.asset(
-                  Assets.imagesLogout,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.contain,
-                ),
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    Assets.imagesLogout,
+                    width: 24.w,
+                    height: 24.h,
+                    fit: BoxFit.contain,
+                  ),
 
-                SizedBox(width: 10.w),
+                  SizedBox(width: 10.w),
 
-                Text(
-                  "تسجيل الخروج",
-                  style: AppStyle.styleRegular14(
-                    context,
-                  ).copyWith(fontWeight: FontWeight.w400, color: Colors.black),
-                ),
-              ],
+                  Text(
+                    "تسجيل الخروج",
+                    style: AppStyle.styleRegular14(context).copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

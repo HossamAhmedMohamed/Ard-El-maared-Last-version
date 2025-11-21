@@ -5,7 +5,6 @@ import 'package:ardualmuearid/features/user_features/orders/data/models/order_fi
 import 'package:ardualmuearid/features/user_features/orders/presentation/logic/cubit/orders_cubit/orders_cubit.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/custom_order.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/custom_order_skeletonizer.dart';
-import 'package:ardualmuearid/features/user_features/orders/presentation/widgets/status_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -80,79 +79,79 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
 
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
-          SliverToBoxAdapter(
-            child: Container(
-              clipBehavior: Clip.antiAlias,
-              margin: EdgeInsets.symmetric(horizontal: 8.w),
-              padding: EdgeInsets.symmetric(vertical: 6.h),
+          // SliverToBoxAdapter(
+          //   child: Container(
+          //     clipBehavior: Clip.antiAlias,
+          //     margin: EdgeInsets.symmetric(horizontal: 8.w),
+          //     padding: EdgeInsets.symmetric(vertical: 6.h),
 
-              decoration: ShapeDecoration(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(50.r),
-                ),
-                color: const Color(0xFFF4F4F4),
-              ),
+          //     decoration: ShapeDecoration(
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(50.r),
+          //       ),
+          //       color: const Color(0xFFF4F4F4),
+          //     ),
 
-              child: screenWidth >= 480
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: List.generate(
-                        categories.length,
-                        (index) => Padding(
-                          padding: EdgeInsets.only(
-                            left: index == categories.length - 1 ? 6.w : 0.w,
-                            right: 6.w,
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                currentIndex = index;
-                              });
-                            },
+          //     child: screenWidth >= 480
+          //         ? Row(
+          //             mainAxisAlignment: MainAxisAlignment.spaceAround,
+          //             children: List.generate(
+          //               categories.length,
+          //               (index) => Padding(
+          //                 padding: EdgeInsets.only(
+          //                   left: index == categories.length - 1 ? 6.w : 0.w,
+          //                   right: 6.w,
+          //                 ),
+          //                 child: GestureDetector(
+          //                   onTap: () {
+          //                     setState(() {
+          //                       currentIndex = index;
+          //                     });
+          //                   },
 
-                            child: StatusNavBar(
-                              isActive: currentIndex == index,
-                              title: categories[index].title,
-                              image: categories[index].image,
-                              index: index,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
-                  : SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: List.generate(
-                          categories.length,
-                          (index) => Padding(
-                            padding: EdgeInsets.only(
-                              left: index == categories.length - 1 ? 6.w : 0.w,
-                              right: 6.w,
-                            ),
-                            child: GestureDetector(
-                              onTap: () {
-                                setState(() {
-                                  currentIndex = index;
-                                });
-                              },
+          //                   child: StatusNavBar(
+          //                     isActive: currentIndex == index,
+          //                     title: categories[index].title,
+          //                     image: categories[index].image,
+          //                     index: index,
+          //                   ),
+          //                 ),
+          //               ),
+          //             ),
+          //           )
+          //         : SingleChildScrollView(
+          //             scrollDirection: Axis.horizontal,
+          //             child: Row(
+          //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //               children: List.generate(
+          //                 categories.length,
+          //                 (index) => Padding(
+          //                   padding: EdgeInsets.only(
+          //                     left: index == categories.length - 1 ? 6.w : 0.w,
+          //                     right: 6.w,
+          //                   ),
+          //                   child: GestureDetector(
+          //                     onTap: () {
+          //                       setState(() {
+          //                         currentIndex = index;
+          //                       });
+          //                     },
 
-                              child: StatusNavBar(
-                                isActive: currentIndex == index,
-                                title: categories[index].title,
-                                image: categories[index].image,
-                                index: index,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-            ),
-          ),
+          //                     child: StatusNavBar(
+          //                       isActive: currentIndex == index,
+          //                       title: categories[index].title,
+          //                       image: categories[index].image,
+          //                       index: index,
+          //                     ),
+          //                   ),
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //   ),
+          // ),
 
-          SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+          // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
 
           BlocBuilder<OrdersCubit, OrdersState>(
             builder: (context, state) {

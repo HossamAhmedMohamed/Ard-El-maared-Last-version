@@ -86,7 +86,7 @@ class CustomOrder extends StatelessWidget {
                     ),
                     SizedBox(height: 7.h),
                     Text(
-                      "الكمية : ${order.items?.length.toString()}",
+                      "الكمية : ${order.items.length.toString()}",
                       style: AppStyle.styleRegular14(
                         context,
                       ).copyWith(color: const Color(0xFF484C52)),
