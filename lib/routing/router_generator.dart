@@ -127,6 +127,7 @@ import 'package:ardualmuearid/features/user_features/searching/presentation/logi
 import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_products_cubit/search_products_cubit.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_estates_screen.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_products_screen.dart';
+import 'package:ardualmuearid/main_production.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -137,7 +138,9 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: AppRouter.selectingFromBottomNavBar,
+    initialLocation: isLoggedInUser
+        ? AppRouter.selectingFromBottomNavBar
+        : AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
     },
@@ -358,6 +361,13 @@ class RouterGenerator {
               BlocProvider(
                 create: (context) => ToggleBetweenSubCategoriesCubit(),
               ),
+              BlocProvider(
+                create: (context) => AddOrRemoveFromWishlistCubit(
+                    sl<HomeRepository>()),
+              ),
+              BlocProvider(
+                create: (context) => AddToCartCubit(sl<CartRepository>()),
+              ),
             ],
             child: ProductsByCategoryScreen(
               categoryId: extra['categoryId'],
@@ -477,7 +487,7 @@ class RouterGenerator {
         name: AppRouter.auctionDetailsScreen,
         builder: (context, state) {
           final extra = state.extra as GetAuctionModel;
-          return  NewerAuctionDetails(auction: extra,);
+          return NewerAuctionDetails(auction: extra);
         },
       ),
 

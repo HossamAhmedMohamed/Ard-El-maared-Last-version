@@ -81,39 +81,39 @@ class HomeSliverAppBar extends StatelessWidget {
                     ],
                   ),
 
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.place_outlined,
-                            size: 20.sp,
-                            color: const Color(0xFF6C6C89),
-                          ),
+                  // Column(
+                  //   crossAxisAlignment: CrossAxisAlignment.start,
+                  //   children: [
+                  //     Row(
+                  //       children: [
+                  //         Icon(
+                  //           Icons.place_outlined,
+                  //           size: 20.sp,
+                  //           color: const Color(0xFF6C6C89),
+                  //         ),
 
-                          SizedBox(width: 10.w),
+                  //         SizedBox(width: 10.w),
 
-                          Text(
-                            "توصيل الي",
-                            style: AppStyle.styleRegular13(
-                              context,
-                            ).copyWith(color: const Color(0xFF6C6C89)),
-                          ),
-                        ],
-                      ),
+                  //         Text(
+                  //           "توصيل الي",
+                  //           style: AppStyle.styleRegular13(
+                  //             context,
+                  //           ).copyWith(color: const Color(0xFF6C6C89)),
+                  //         ),
+                  //       ],
+                  //     ),
 
-                      Padding(
-                        padding: EdgeInsets.only(right: 30.w),
-                        child: Text(
-                          "شارع الملك فيصل",
-                          style: AppStyle.styleRegular13(
-                            context,
-                          ).copyWith(color: Colors.black),
-                        ),
-                      ),
-                    ],
-                  ),
+                  //     Padding(
+                  //       padding: EdgeInsets.only(right: 30.w),
+                  //       child: Text(
+                  //         "شارع الملك فيصل",
+                  //         style: AppStyle.styleRegular13(
+                  //           context,
+                  //         ).copyWith(color: Colors.black),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                 ],
               ),
 

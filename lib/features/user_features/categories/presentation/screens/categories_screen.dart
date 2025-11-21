@@ -7,9 +7,11 @@ import 'package:ardualmuearid/features/user_features/categories/presentation/wid
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class CategoriesScreen extends StatelessWidget {
   const CategoriesScreen({super.key});
@@ -93,7 +95,16 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                   ),
                   delegate: SliverChildBuilderDelegate((context, index) {
                     return GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        GoRouter.of(
+                                  context,
+                                ).push(AppRouter.productsByCategoryScreen,
+                                extra: {
+                                  "categoryId": categories[index].id,
+                                  "appBarTitle": categories[index].name
+                                }
+                                );
+                      },
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [

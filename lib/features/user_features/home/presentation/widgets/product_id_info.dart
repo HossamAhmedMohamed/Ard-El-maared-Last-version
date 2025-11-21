@@ -89,63 +89,63 @@ class ProductIdInfo extends StatelessWidget {
           ),
         ),
 
-        Row(
-          children: [
-            InkWell(
-              onTap: () {
-                showQRDialog(context);
-              },
-              child: Container(
-                width: 40.w,
-                height: 40.h,
-                padding: EdgeInsets.all(3.r),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xFFD1D1DB),
-                    width: 1.w,
-                  ),
-                ),
-                child: Center(
-                  child: SvgPicture.asset(
-                    Assets.imagesQrSvg,
-                    width: 28.w,
-                    height: 28.h,
-                  ),
-                ),
-              ),
-            ),
+        // Row(
+        //   children: [
+        //     InkWell(
+        //       onTap: () {
+        //         showQRDialog(context);
+        //       },
+        //       child: Container(
+        //         width: 40.w,
+        //         height: 40.h,
+        //         padding: EdgeInsets.all(3.r),
+        //         decoration: BoxDecoration(
+        //           color: Colors.white,
+        //           shape: BoxShape.circle,
+        //           border: Border.all(
+        //             color: const Color(0xFFD1D1DB),
+        //             width: 1.w,
+        //           ),
+        //         ),
+        //         child: Center(
+        //           child: SvgPicture.asset(
+        //             Assets.imagesQrSvg,
+        //             width: 28.w,
+        //             height: 28.h,
+        //           ),
+        //         ),
+        //       ),
+        //     ),
 
-            SizedBox(width: 15.w),
+        //     SizedBox(width: 15.w),
 
-            InkWell(
-              onTap: () {},
-              child: Container(
-                width: 40.w,
-                height: 40.h,
-                padding: EdgeInsets.all(3.r),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xFFD1D1DB),
-                    width: 1.w,
-                  ),
-                ),
-                child: Center(
-                  child: SvgPicture.asset(
-                    Assets.imagesShareSvg,
-                    width: 24.w,
-                    height: 24.h,
-                  ),
-                ),
-              ),
-            ),
+        //     InkWell(
+        //       onTap: () {},
+        //       child: Container(
+        //         width: 40.w,
+        //         height: 40.h,
+        //         padding: EdgeInsets.all(3.r),
+        //         decoration: BoxDecoration(
+        //           color: Colors.white,
+        //           shape: BoxShape.circle,
+        //           border: Border.all(
+        //             color: const Color(0xFFD1D1DB),
+        //             width: 1.w,
+        //           ),
+        //         ),
+        //         child: Center(
+        //           child: SvgPicture.asset(
+        //             Assets.imagesShareSvg,
+        //             width: 24.w,
+        //             height: 24.h,
+        //           ),
+        //         ),
+        //       ),
+        //     ),
 
-            SizedBox(width: 10.w),
-          ],
-        ),
+        //     SizedBox(width: 10.w),
+        //   ],
+        // ),
       ],
     );
   }

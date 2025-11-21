@@ -84,25 +84,25 @@ class CustomSliverAppBar extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // SizedBox(width: 16.w),
-                SizedBox(
-                  height: 35.h,
-                  child: Stack(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          GoRouter.of(
-                            context,
-                          ).push(AppRouter.notificationScreen);
-                        },
-                        child: SvgPicture.asset(
-                          Assets.imagesNotifications,
-                          width: 28.w,
-                          height: 28.h,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                // SizedBox(
+                //   height: 35.h,
+                //   child: Stack(
+                //     children: [
+                //       GestureDetector(
+                //         onTap: () {
+                //           GoRouter.of(
+                //             context,
+                //           ).push(AppRouter.notificationScreen);
+                //         },
+                //         child: SvgPicture.asset(
+                //           Assets.imagesNotifications,
+                //           width: 28.w,
+                //           height: 28.h,
+                //         ),
+                //       ),
+                //     ],
+                //   ),
+                // ),
 
                 SizedBox(width: 16.w),
 

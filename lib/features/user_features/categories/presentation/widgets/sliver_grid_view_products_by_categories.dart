@@ -1,5 +1,8 @@
+import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/products_by_category_cubit/products_by_category_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/products_by_categories_grid_item_building.dart';
+import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_view_item_skeletonizer.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -46,12 +49,12 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
           final bool isLoadingMore = cubit.isLoadingMore;
           final bool hasLoadMoreError = cubit.hasLoadMoreError;
 
-            int extraItems = 0;
-            if (isLoadingMore) {
-              extraItems = 2;
-            } else if (hasLoadMoreError) {
-              extraItems = 1;
-            }
+          int extraItems = 0;
+          if (isLoadingMore) {
+            extraItems = 2;
+          } else if (hasLoadMoreError) {
+            extraItems = 1;
+          }
 
           return SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -68,24 +71,28 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
                   final product = products[index];
                   return GestureDetector(
                     onTap: () {
-                      GoRouter.of(context).push(
-                        AppRouter.productDetailsScreen,
-                        extra: product.id,
-                      );
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouter.productDetailsScreen, extra: product.id);
                     },
-                    child: ProductsByCategoriesGridItemBuilding(
-                      averageRating: product.avgRating,
-                      productId: product.id,
-                      currencyCode: "RS",
-                      currencySymbol: "RS",
-                      imageUrl: product.mainImage ?? '',
-                      productName: product.nameAr,
-                      originalPrice: product.price,
-                      outPrice: product.discountedPrice,
-                      onAddtoCartTap: () {},
-                      onWishListTap: () {},
-                      isInWishList: false,
-                      reviewCount: 0,
+                    child: BlocProvider(
+                      create: (context) =>
+                          AddOrRemoveFromWishlistCubit(sl<HomeRepository>())
+                            ..checkIsInWishList(product.id, "product"),
+                      child: ProductsByCategoriesGridItemBuilding(
+                        averageRating: product.avgRating,
+                        productId: product.id,
+                        currencyCode: "RS",
+                        currencySymbol: "RS",
+                        imageUrl: product.mainImage ?? '',
+                        productName: product.nameAr,
+                        originalPrice: product.price,
+                        outPrice: product.discountedPrice,
+                        onAddtoCartTap: () {},
+                        onWishListTap: () {},
+                        isInWishList: false,
+                        reviewCount: 0,
+                      ),
                     ),
                   );
                 } else if (isLoadingMore) {
@@ -117,8 +124,8 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
                       ],
                     ),
                   );
-                } 
-                 return const SizedBox();
+                }
+                return const SizedBox();
               },
             ),
           );

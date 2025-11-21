@@ -57,7 +57,7 @@ class CategoriesHomeWidget extends StatelessWidget {
                                 ).push(AppRouter.productsByCategoryScreen,
                                 extra: {
                                   "categoryId": firstRow[index].id,
-                                  "appBarTitle": firstRow[index].slug
+                                  "appBarTitle": firstRow[index].name
                                 }
                                 );
                               },
@@ -78,7 +78,7 @@ class CategoriesHomeWidget extends StatelessWidget {
                                 ).push(AppRouter.productsByCategoryScreen,
                                 extra: {
                                   "categoryId": secondRow[index].id,
-                                  "appBarTitle": secondRow[index].slug
+                                  "appBarTitle": secondRow[index].name
                                 }
                                 );
                               },

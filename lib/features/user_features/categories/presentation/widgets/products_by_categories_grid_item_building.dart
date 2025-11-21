@@ -1,10 +1,16 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
+import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class ProductsByCategoriesGridItemBuilding extends StatelessWidget {
@@ -81,63 +87,150 @@ class ProductsByCategoriesGridItemBuilding extends StatelessWidget {
                 Positioned(
                   left: 10.w,
                   top: 8.h,
-                  child: InkWell(
-                    onTap: onWishListTap,
-                    child: Container(
-                      width: 31.w,
-                      height: 31.h,
-                      padding: EdgeInsets.all(3.r),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xFFD1D1DB),
-                          width: 1.w,
-                        ),
+                  child:
+                      BlocBuilder<
+                        AddOrRemoveFromWishlistCubit,
+                        AddOrRemoveFromWishlistState
+                      >(
+                        builder: (context, state) {
+                          bool isInWishlist = false;
+
+                          if (state is CheckIsInWishListLoaded) {
+                            isInWishlist = state.isInWishlist;
+                          } else if (state is AddToWishlistLoaded) {
+                            isInWishlist = true;
+                          } else if (state is RemoveFromWishlistLoaded) {
+                            isInWishlist = false;
+                          }
+                          return InkWell(
+                            onTap: () {
+                              if (isInWishlist) {
+                                context
+                                    .read<AddOrRemoveFromWishlistCubit>()
+                                    .removeFromWishList(productId, "product");
+                              } else {
+                                context
+                                    .read<AddOrRemoveFromWishlistCubit>()
+                                    .addToWishList(productId, "product");
+                              }
+                            },
+                            child: Container(
+                              width: 31.w,
+                              height: 31.h,
+                              padding: EdgeInsets.all(3.r),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: const Color(0xFFD1D1DB),
+                                  width: 1.w,
+                                ),
+                              ),
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  isInWishlist
+                                      ? Assets.imagesNewwwActiveHeart
+                                      : Assets.imagesNewwwInactiveHeart,
+                                  width: 20.w,
+                                  height: 20.h,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          isInWishList
-                              ? Assets.imagesNewwwActiveHeart
-                              : Assets.imagesNewwwInactiveHeart,
-                          width: 20.w,
-                          height: 20.h,
-                        ),
-                      ),
-                    ),
-                  ),
                 ),
 
                 Positioned(
                   left: 10.w,
                   bottom: 12.h,
-                  child: GestureDetector(
-                    onTap: () {
-                      // GoRouter.of(
-                      //   context,
-                      // ).push(AppRouter.productDetails, extra: productId);
+                  child: BlocConsumer<AddToCartCubit, AddToCartState>(
+                    listener: (context, state) {
+                      if (state is AddToCartSuccess &&
+                          state.productId == productId) {
+                        context.read<GetCartItemsCubit>().getCartItems();
+                        Fluttertoast.showToast(
+                          gravity: ToastGravity.TOP,
+                          backgroundColor: AppColors.accentBlue,
+                          textColor: Colors.white,
+                          fontSize: 16.sp,
+                          msg: "تمت اضافة المنتج للسلة",
+                        );
+                      }
                     },
-                    child: Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withAlpha(70),
-                            spreadRadius: 1,
-                            blurRadius: 1,
-                            offset: Offset(0, 2.h),
+                    builder: (context, state) {
+                      if (state is AddToCartSuccess &&
+                          state.productId == productId) {
+                        return GestureDetector(
+                              onTap: () {
+                                context.read<AddToCartCubit>().addToCart(
+                                  productId: productId,
+                                  quantity: 1,
+                                );
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(6.r),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.grey.withAlpha(70),
+                                      spreadRadius: 1,
+                                      blurRadius: 1,
+                                      offset: Offset(0, 2.h),
+                                    ),
+                                  ],
+                                ),
+                                child: SvgPicture.asset(
+                                  Assets.imagesAddToCart,
+                                  width: 30.w,
+                                  height: 30.h,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            )
+                            .animate()
+                            .shake(hz: 4, rotation: 0.1, duration: 300.ms)
+                            .then(delay: 100.ms)
+                            .slideY(
+                              begin: -0.3,
+                              duration: 400.ms,
+                              curve: Curves.bounceOut,
+                            );
+                      }
+                      return GestureDetector(
+                        onTap: () async {
+                          await context.read<AddToCartCubit>().addToCart(
+                            productId: productId,
+                            quantity: 1,
+                          );
+
+                          context.read<GetCartItemsCubit>().getCartItems();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(6.r),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.withAlpha(70),
+                                spreadRadius: 1,
+                                blurRadius: 1,
+                                offset: Offset(0, 2.h),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: SvgPicture.asset(
-                        Assets.imagesAddToCart,
-                        width: 30.w,
-                        height: 30.h,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
+                          child: SvgPicture.asset(
+                            Assets.imagesAddToCart,
+                            width: 30.w,
+                            height: 30.h,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
 
@@ -275,18 +368,17 @@ class ProductsByCategoriesGridItemBuilding extends StatelessWidget {
                     children: [
                       Text(
                         averageRating,
-                        style: AppStyle.styleRegular14(
-                          context,
-                        ).copyWith(
+                        style: AppStyle.styleRegular14(context).copyWith(
                           fontFamily: "Almarai",
-                          color: const Color(0xFF484C52)),
+                          color: const Color(0xFF484C52),
+                        ),
                       ),
                       SizedBox(width: 2.w),
                       Icon(Icons.star, color: Colors.amber, size: 17.sp),
 
                       SizedBox(width: 4.w),
                       Text(
-                         "$reviewCount",
+                        "$reviewCount",
                         style: AppStyle.styleRegular12(context).copyWith(
                           fontFamily: "Almarai",
                           color: const Color(0xFF6C6C89),

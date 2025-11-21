@@ -377,9 +377,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                             SizedBox(height: 20.h),
 
-                            const ProductIdMerchantInfo(),
+                            // const ProductIdMerchantInfo(),
 
-                            SizedBox(height: 20.h),
+                            // SizedBox(height: 20.h),
 
                             ProductIdRatings(screenWidth: screenWidth),
 
