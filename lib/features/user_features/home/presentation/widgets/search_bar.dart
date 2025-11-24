@@ -27,7 +27,7 @@ class SearchAppBar extends StatelessWidget {
       onTap: onTap,
       onChanged: onChanged,
       controller: searchController,
-      hintText: hintText ?? "هل تبحث عن منصة معينة ؟",
+      hintText: hintText ?? "هل تبحث عن شئ معين ؟",
       readOnly: readOnly,
       prefixIcon: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),

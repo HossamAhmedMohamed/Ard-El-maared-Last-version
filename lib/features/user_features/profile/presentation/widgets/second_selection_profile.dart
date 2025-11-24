@@ -53,18 +53,20 @@ class _SecondSelectionProfileState extends State<SecondSelectionProfile> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(widget.secondSelections.length, (index) {
           return InkWell(
-            onTap: () async {
-              if (index == 0) {
-                final result = await GoRouter.of(
-                  context,
-                ).push(AppRouter.currenciesScreen);
-
-                if (result == true) {
-                  getCurrency();
-                }
-              } else {
+            onTap:
+             () async {
                 widget.secondSelections[index].onTap?.call();
-              }
+              // if (index == 0) {
+              //   final result = await GoRouter.of(
+              //     context,
+              //   ).push(AppRouter.currenciesScreen);
+
+              //   if (result == true) {
+              //     getCurrency();
+              //   }
+              // } else {
+              //   widget.secondSelections[index].onTap?.call();
+              // }
             },
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

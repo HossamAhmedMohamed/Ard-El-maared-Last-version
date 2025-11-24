@@ -39,15 +39,17 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
       body: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(child: SizedBox(height: 15.h)),
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
 
             title: Text(
               "تفاصيل الطلب",
-              style: AppStyle.styleRegular14(
+              style: AppStyle.styleRegular16(
                 context,
-              ).copyWith(color: AppColors.black, fontWeight: FontWeight.w400),
+              ).copyWith(
+                  fontFamily: "Almarai",
+                color: AppColors.black, fontWeight: FontWeight.w600),
             ),
 
             leading: const SizedBox(),

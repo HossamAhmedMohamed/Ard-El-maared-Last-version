@@ -38,10 +38,14 @@ class HomeRemoteDataSource {
     return response;
   }
 
-  Future<Response> getAllBrands({required String token}) async {
+  Future<Response> getAllBrands({required String token , required int page , required int limit}) async {
     final response = await apiConsumer.get(
       EndPoints.homeBrands,
       headers: {"Authorization": "Bearer $token"},
+      queryParameters: {
+        "page": page,
+        "limit": limit
+      }
     );
     return response;
   }

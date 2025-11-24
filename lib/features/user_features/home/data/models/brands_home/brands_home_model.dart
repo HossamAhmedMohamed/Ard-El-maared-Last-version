@@ -2,7 +2,7 @@
 
 class BrandResponseModel {
   final String id;
-  final String name;
+  final String? name;
   final String slug;
   final String? description;
   final String? logoPublicId;
@@ -30,7 +30,7 @@ class BrandResponseModel {
       slug: json['slug'] ?? '',
       description: json['description'],
       logoPublicId: json['logoPublicId'],
-      logoUrl: json['logoUrl'],
+      logoUrl: json['logoUrl'] ?? "",
       isActive: json['isActive'] ?? false,
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',

@@ -14,7 +14,7 @@ class ProductsByCategoryCubit extends Cubit<ProductsByCategoryState> {
   final CategoriesRepository categoriesRepository;
 
   int currentPage = 1;
-  final int limit = 5;
+  final int limit = 6;
   bool hasMore = true;
   bool isLoading = false;
   bool isLoadingMore = false;

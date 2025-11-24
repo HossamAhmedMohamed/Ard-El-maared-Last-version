@@ -30,17 +30,20 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
     return BlocBuilder<ProductsByCategoryCubit, ProductsByCategoryState>(
       builder: (context, state) {
         if (state is ProductsByCategoryLoading) {
-          return SliverGrid.builder(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: screenWidth > 800 ? 3 : 2,
-              childAspectRatio: (0.22.w / 0.36.h).clamp(0.5, 1),
-              crossAxisSpacing: 15.w,
-              mainAxisSpacing: 10.h,
-            ),
-            itemCount: 6,
-            itemBuilder: (context, index) => const Skeletonizer(
-              enabled: true,
-              child: GridItemBuildingSkeleton(),
+          return SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: screenWidth > 800 ? 3 : 2,
+                childAspectRatio: (0.19.w / 0.36.h).clamp(0.5, 1),
+                crossAxisSpacing: 15.w,
+                mainAxisSpacing: 10.h,
+              ),
+              itemCount: 6,
+              itemBuilder: (context, index) => const Skeletonizer(
+                enabled: true,
+                child: GridItemBuildingSkeleton(),
+              ),
             ),
           );
         } else if (state is ProductsByCategoryLoaded) {
@@ -96,11 +99,9 @@ class SliverGridViewProductsByCategories extends StatelessWidget {
                     ),
                   );
                 } else if (isLoadingMore) {
-                  return const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(16.0),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
+                  return const Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Center(child: CircularProgressIndicator()),
                   );
                 } else if (hasLoadMoreError) {
                   return Padding(

@@ -152,9 +152,9 @@ class _LoginFormUserState extends State<LoginFormUser> {
 
           SizedBox(height: 50.h),
 
-          const SocialLoginSection(),
+          // const SocialLoginSection(),
 
-          SizedBox(height: 20.h),
+          // SizedBox(height: 20.h),
         ],
       ),
     );

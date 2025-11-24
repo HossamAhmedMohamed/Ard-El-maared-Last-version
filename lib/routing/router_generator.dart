@@ -102,8 +102,14 @@ import 'package:ardualmuearid/features/user_features/favourite/presentation/scre
 import 'package:ardualmuearid/features/user_features/home/data/models/products_response_model/product_response_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/product_details.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_all_brands.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_all_products.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_single_brand.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/screens/merchant_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
@@ -362,8 +368,8 @@ class RouterGenerator {
                 create: (context) => ToggleBetweenSubCategoriesCubit(),
               ),
               BlocProvider(
-                create: (context) => AddOrRemoveFromWishlistCubit(
-                    sl<HomeRepository>()),
+                create: (context) =>
+                    AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
               ),
               BlocProvider(
                 create: (context) => AddToCartCubit(sl<CartRepository>()),
@@ -846,6 +852,50 @@ class RouterGenerator {
         path: AppRouter.successfullyCheckoutScreen,
         name: AppRouter.successfullyCheckoutScreen,
         builder: (context, state) => const SuccessfullyCheckoutScreen(),
+      ),
+
+      GoRoute(
+        path: AppRouter.showAllProducts,
+        name: AppRouter.showAllProducts,
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (context) => HomeCategoriesCubit(sl<HomeRepository>()),
+            ),
+            BlocProvider(
+              create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+            ),
+
+            BlocProvider(
+              create: (context) => ProductsHomeCubit(sl<HomeRepository>()),
+            ),
+
+            BlocProvider(
+              create: (context) =>
+                  AddOrRemoveFromWishlistCubit(sl<HomeRepository>()),
+            ),
+
+            BlocProvider(
+              create: (context) => AddToCartCubit(sl<CartRepository>()),
+            ),
+          ],
+          child: const ShowAllProductsScreen(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.showBrands,
+        name: AppRouter.showBrands,
+        builder: (context, state) => BlocProvider(
+          create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+          child: const ShowAllBrands(),
+        ),
+      ),
+
+      GoRoute(
+        path: AppRouter.showSingleBrand,
+        name: AppRouter.showSingleBrand,
+        builder: (context, state) => const ShowSingleBrand(),
       ),
     ],
   );

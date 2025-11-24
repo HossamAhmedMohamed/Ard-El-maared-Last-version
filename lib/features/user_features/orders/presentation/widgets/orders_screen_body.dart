@@ -53,13 +53,15 @@ class _OrderStatusScreenBodyState extends State<OrderStatusScreenBody> {
       backgroundColor: const Color(0xFFFAFAFA),
       body: CustomScrollView(
         slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "طلباتي",
-              style: AppStyle.styleRegular14(context).copyWith(
-                fontWeight: FontWeight.w500,
+              style: AppStyle.styleRegular16(context).copyWith(
+                fontWeight: FontWeight.w600,
                 color: const Color(0xFF3F3D56),
+                fontFamily: "Almarai",
               ),
             ),
             actions: [

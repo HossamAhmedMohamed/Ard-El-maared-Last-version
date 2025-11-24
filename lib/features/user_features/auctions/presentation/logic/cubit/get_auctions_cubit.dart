@@ -13,7 +13,7 @@ class GetAuctionsCubit extends Cubit<GetAuctionsState> {
   final AuctionsRepository auctionsRepository;
 
   int currentPage = 1;
-  final int limit = 10;
+  final int limit = 8;
 
   bool hasMore = true;
   bool isLoading = false;

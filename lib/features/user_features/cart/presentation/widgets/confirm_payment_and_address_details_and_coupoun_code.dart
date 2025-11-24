@@ -146,15 +146,15 @@ class _ConfirmPaymentANdAddressDetailsAndCoupounCodeState
                   return ElevatedButton(
                     onPressed: () {
                       if (shippingAddress == null) {
-                        Fluttertoast.showToast(
-                          gravity: ToastGravity.TOP,
-                          textColor: Colors.white,
-                          backgroundColor: Colors.red,
-                          msg: "يرجى تحديد العنوان",
-                        );
-                      }
-
-                      if (state is CreateOrderSuccess) {
+                        if (shippingAddress == null) {
+                          Fluttertoast.showToast(
+                            gravity: ToastGravity.TOP,
+                            textColor: Colors.white,
+                            backgroundColor: Colors.red,
+                            msg: "يرجى تحديد العنوان",
+                          );
+                        }
+                        return;
                       } else {
                         context.read<CreateOrderCubit>().createOrder(
                           fullName: shippingAddress!.fullName,

@@ -1,4 +1,4 @@
-import 'dart:convert';
+ 
 import 'dart:developer';
 import 'dart:io';
 import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
@@ -65,15 +65,16 @@ class _AddAdvertisementThirdScreenState
       resizeToAvoidBottomInset: false,
       body: CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "اضافة صور",
               style: AppStyle.styleRegular16(context).copyWith(
-                fontWeight: FontWeight.w400,
-                color: const Color(0xFF3F3D56),
-                fontFamily: "Almarai",
-              ),
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF3F3D56),
+              fontFamily: "Almarai",
+            ),
             ),
 
             leading: const SizedBox(),

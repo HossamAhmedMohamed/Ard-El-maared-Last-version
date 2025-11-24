@@ -69,7 +69,7 @@ class BrandsWidget extends StatelessWidget {
                 height: 210.h,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  children: List.generate(brands.length, (index) {
+                  children: List.generate(brands.length >= 20 ? 20 : brands.length, (index) {
                     return Padding(
                       padding: EdgeInsets.only(
                         right: 15.w,
@@ -83,7 +83,7 @@ class BrandsWidget extends StatelessWidget {
                             aspectRatio: 167.w / 210.h,
                             child: CustomCachedNetworkImage(
                               imageUrl: brands[index].logoUrl ?? '',
-                              fit: BoxFit.cover,
+                              fit: BoxFit.fill,
                             ),
                           ),
                         ),

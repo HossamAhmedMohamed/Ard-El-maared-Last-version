@@ -44,6 +44,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
     final screenWidth = MediaQuery.of(context).size.width;
     return CustomScrollView(
       slivers: [
+        SliverToBoxAdapter(child: SizedBox(height: 10.h)),
         CustomSliverAppBar(
           appBarHeight: 60.h,
           leading: const SizedBox(),
@@ -51,9 +52,10 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
 
           title: Text(
             "المعارض",
-            style: AppStyle.styleRegular14(context).copyWith(
-              fontWeight: FontWeight.w500,
+            style: AppStyle.styleRegular16(context).copyWith(
+              fontWeight: FontWeight.w700,
               color: const Color(0xFF3F3D56),
+              fontFamily: "Almarai",
             ),
           ),
         ),
@@ -96,14 +98,13 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                   delegate: SliverChildBuilderDelegate((context, index) {
                     return GestureDetector(
                       onTap: () {
-                        GoRouter.of(
-                                  context,
-                                ).push(AppRouter.productsByCategoryScreen,
-                                extra: {
-                                  "categoryId": categories[index].id,
-                                  "appBarTitle": categories[index].name
-                                }
-                                );
+                        GoRouter.of(context).push(
+                          AppRouter.productsByCategoryScreen,
+                          extra: {
+                            "categoryId": categories[index].id,
+                            "appBarTitle": categories[index].name,
+                          },
+                        );
                       },
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -111,7 +112,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                           Container(
                             width: screenWidth >= 800 ? 150.w : 73.w,
                             height: screenWidth >= 800 ? 150.h : 71.h,
-                            padding: EdgeInsets.all(3.r),
+
                             decoration: BoxDecoration(
                               color: Colors.white,
                               border: Border.all(
@@ -123,7 +124,7 @@ class _CategoriesScreenBodyState extends State<CategoriesScreenBody> {
                             child: Center(
                               child: CustomCachedNetworkImage(
                                 imageUrl: categories[index].imageUrl,
-                                fit: BoxFit.contain,
+                                fit: BoxFit.cover,
                               ),
                             ),
                           ),

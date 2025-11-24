@@ -7,7 +7,6 @@ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/register_cubit/register_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/privacy_policy.dart';
-import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/social_selection.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -190,9 +189,9 @@ class _RegisterFormUserState extends State<RegisterFormUser> {
 
           SizedBox(height: 50.h),
 
-          const SocialLoginSection(),
+          // const SocialLoginSection(),
 
-          SizedBox(height: 20.h),
+          // SizedBox(height: 20.h),
         ],
       ),
     );

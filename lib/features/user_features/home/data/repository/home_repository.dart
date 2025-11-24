@@ -67,9 +67,11 @@ class HomeRepository {
 
   Future<Either<ApiErrorModel, List<BrandResponseModel>>> getAllBrands({
     required String token,
+    required int page,
+    required int limit,
   }) async {
     try {
-      final response = await remoteDataSource.getAllBrands(token: token);
+      final response = await remoteDataSource.getAllBrands(token: token , page: page , limit: limit);
 
       final List<BrandResponseModel> brands = (response.data["data"] as List)
           .map((brand) => BrandResponseModel.fromJson(brand))

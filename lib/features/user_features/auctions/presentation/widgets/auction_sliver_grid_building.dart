@@ -1,5 +1,6 @@
 import 'package:ardualmuearid/features/user_features/auctions/presentation/logic/cubit/get_auctions_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/widgets/auction_grid_items_building.dart';
+import 'package:ardualmuearid/features/user_features/auctions/presentation/widgets/empty_auctions.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/grid_view_item_skeletonizer.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -49,6 +50,10 @@ class AuctionSliverGridViewBuilding extends StatelessWidget {
             extraItems = 1;
           }
 
+          if (products.isEmpty) {
+            return const EmptyAuctions();
+          }
+
           return SliverPadding(
             padding: EdgeInsets.symmetric(horizontal: 15.w),
             sliver: SliverGrid.builder(
@@ -64,18 +69,16 @@ class AuctionSliverGridViewBuilding extends StatelessWidget {
                   final product = products[index];
                   return GestureDetector(
                     onTap: () {
-                      GoRouter.of(context).push(
-                        extra: product,
-                        AppRouter.auctionDetailsScreen);
+                      GoRouter.of(
+                        context,
+                      ).push(extra: product, AppRouter.auctionDetailsScreen);
                     },
                     child: AuctionGridItemBuilding(auction: product),
                   );
                 } else if (isLoadingMore) {
-                  return const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(16.0),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
+                  return const Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Center(child: CircularProgressIndicator()),
                   );
                 } else if (hasLoadMoreError) {
                   return Padding(

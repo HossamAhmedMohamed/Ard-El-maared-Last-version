@@ -95,12 +95,13 @@ class _RealEstateCategoryScreenState extends State<RealEstateCategoryScreen> {
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "العقارات",
               style: AppStyle.styleRegular16(context).copyWith(
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w600,
                 color: const Color(0xFF3F3D56),
                 fontFamily: "Almarai",
               ),
@@ -136,7 +137,6 @@ class _RealEstateCategoryScreenState extends State<RealEstateCategoryScreen> {
           // ),
 
           // SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-
           const RealEstateSliverListView(),
 
           // SliverToBoxAdapter(
@@ -218,7 +218,6 @@ class _RealEstateCategoryScreenState extends State<RealEstateCategoryScreen> {
           //   screenWidth: screenWidth,
           //   screenHeight: screenHeight,
           // ),
-
           SliverToBoxAdapter(child: SizedBox(height: 100.h)),
         ],
       ),

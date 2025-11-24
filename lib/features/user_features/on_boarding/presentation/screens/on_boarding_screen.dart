@@ -105,9 +105,12 @@ class OnBoardingScreen extends StatelessWidget {
                               ).copyWith(color: AppColors.white),
                             ),
                             onPressed: () {
-                              GoRouter.of(
+                                GoRouter.of(
                                 context,
-                              ).push(AppRouter.selectingRole);
+                              ).push(AppRouter.buyerRegister);
+                              // GoRouter.of(
+                              //   context,
+                              // ).push(AppRouter.selectingRole);
                             },
                           ),
 

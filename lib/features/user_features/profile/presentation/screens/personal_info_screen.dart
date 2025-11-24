@@ -42,6 +42,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
             final profile = state.profile;
             return CustomScrollView(
               slivers: [
+                SliverToBoxAdapter(child: SizedBox(height: 10.h)),
                 CustomSliverAppBar(
                   appBarHeight: 60.h,
                   title: Text(
@@ -104,6 +105,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
 
                         Center(
                           child: Container(
+                            padding: EdgeInsets.all(3.r),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               border: Border.all(
@@ -112,22 +114,22 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               ),
                             ),
                             child: ClipOval(
-                              child:   profile.profilePicture == null ||
-                                    profile.profilePicture!.isEmpty
-                                ? Image.asset(
-                                    Assets.imagesProfilePhoto,
-                                    height: 148.h,
-                                    width: 148.w,
-                                    fit: BoxFit.cover,
-                                  )
-                                : CustomCachedNetworkImage(
-                                    height: 148.h,
-                                    width: 148.w,
-                                    fit: BoxFit.cover,
-                                    imageUrl: profile.profilePicture ?? "",
-                                  ),
+                              child:
+                                  profile.profilePicture == null ||
+                                      profile.profilePicture!.isEmpty
+                                  ? Image.asset(
+                                      Assets.imagesProfilePhoto,
+                                      height: 148.h,
+                                      width: 148.w,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : CustomCachedNetworkImage(
+                                      height: 148.h,
+                                      width: 148.w,
+                                      fit: BoxFit.cover,
+                                      imageUrl: profile.profilePicture ?? "",
+                                    ),
                             ),
-                              
                           ),
                         ),
 

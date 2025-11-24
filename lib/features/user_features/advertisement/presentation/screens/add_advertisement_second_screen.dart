@@ -51,15 +51,16 @@ class _AddAdvertisementSecondScreenState
 
       body: CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "تفاصيل اعلان",
               style: AppStyle.styleRegular16(context).copyWith(
-                fontWeight: FontWeight.w400,
-                color: const Color(0xFF3F3D56),
-                fontFamily: "Almarai",
-              ),
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF3F3D56),
+              fontFamily: "Almarai",
+            ),
             ),
 
             leading: const SizedBox(),

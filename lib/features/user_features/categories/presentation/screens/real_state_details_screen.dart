@@ -32,13 +32,16 @@ class _RealStateDetailsScreenState extends State<RealStateDetailsScreen> {
       resizeToAvoidBottomInset: false,
       body: CustomScrollView(
         slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "تفاصيل العقار",
               style: AppStyle.styleRegular16(
                 context,
-              ).copyWith(fontFamily: "Almarai", color: const Color(0xFF3F3D56)),
+              ).copyWith(
+                  fontWeight: FontWeight.w600,
+                fontFamily: "Almarai", color: const Color(0xFF3F3D56)),
             ),
 
             leading: const SizedBox(),

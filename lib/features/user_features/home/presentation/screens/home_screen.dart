@@ -1,5 +1,6 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
+import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/add_to_cart_cubit/add_to_cart_cubit.dart';
@@ -15,6 +16,7 @@ import 'package:ardualmuearid/features/user_features/home/presentation/widgets/b
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/categories_home_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/home_sliver_appbar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/newer_products.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/show_your_advertisement_widget.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -76,27 +78,78 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
     final screenHeight = MediaQuery.of(context).size.height;
     return RefreshIndicator(
       color: AppColors.accentBlue,
-      onRefresh: () async{
+      onRefresh: () async {
         context.read<HomeCategoriesCubit>().getCategories();
         context.read<HomeBrandsCubit>().fetchAllBrands();
         context.read<ProductsHomeCubit>().getProducts();
         context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
         context.read<GetCartItemsCubit>().getCartItems();
-  
       },
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(child: SizedBox(height: 15.h)),
-          HomeSliverAppBar(
-            onSearchTap: () {
-              context.push(AppRouter.searchProductsScreen);
-            },
-            readOnly: true,
+          const HomeSliverAppBar(),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 25.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Divider(
+                  //     height: 1,
+                  //     thickness: 1,
+                  //     color: Colors.grey.shade300,
+                  //   ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Image.asset(
+                            Assets.imagesWaveHandPng,
+                            width: 25.w,
+                            height: 25.h,
+                          ),
+
+                          SizedBox(width: 10.w),
+
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: 'مرحبا بك ',
+                                  style: AppStyle.styleRegular15(context)
+                                      .copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        color: const Color(0xFF6C6C89),
+                                      ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 20.h),
+                  SearchAppBar(
+                    readOnly: true,
+                    onTap: () {
+                      context.push(AppRouter.searchProductsScreen);
+                    },
+                  ),
+
+                  SizedBox(height: 15.h),
+                ],
+              ),
+            ),
           ),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           const ShowYourAdvertisementWidget(),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 25.h)),
           SliverToBoxAdapter(
             child: Column(
@@ -113,7 +166,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
                           context,
                         ).copyWith(color: AppColors.black),
                       ),
-      
+
                       // Text(
                       //   "عرض الكل",
                       //   style: AppStyle.styleRegular13(context).copyWith(
@@ -127,17 +180,17 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
               ],
             ),
           ),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-      
+
           CategoriesHomeWidget(screenWidth: screenWidth),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-      
+
           AuctionsAndCompetetionsWidget(screenWidth: screenWidth),
-      
+
           // SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-      
+
           // SliverToBoxAdapter(
           //   child: Padding(
           //     padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -150,7 +203,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
           //             context,
           //           ).copyWith(color: AppColors.black),
           //         ),
-      
+
           //         Text(
           //           "عرض الكل",
           //           style: AppStyle.styleRegular13(context).copyWith(
@@ -162,9 +215,9 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
           //     ),
           //   ),
           // ),
-      
+
           // SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-      
+
           // SliverPadding(
           //   padding: EdgeInsets.symmetric(horizontal: 15.w),
           //   sliver: SliverGridViewBuilding(
@@ -173,7 +226,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
           //   ),
           // ),
           SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-      
+
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -186,25 +239,30 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
                       context,
                     ).copyWith(color: AppColors.black),
                   ),
-      
-                  Text(
-                    "عرض الكل",
-                    style: AppStyle.styleRegular13(context).copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF989898),
+
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).push(AppRouter.showAllProducts);
+                    },
+                    child: Text(
+                      "عرض الكل",
+                      style: AppStyle.styleRegular13(context).copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFF989898),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-      
+
           NewerProducts(screenWidth: screenWidth, screenHeight: screenHeight),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 30.h)),
-      
+
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -217,23 +275,28 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
                       context,
                     ).copyWith(color: AppColors.black),
                   ),
-      
-                  Text(
-                    "عرض الكل",
-                    style: AppStyle.styleRegular13(context).copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: const Color(0xFF989898),
+
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(context).push(AppRouter.showBrands);
+                    },
+                    child: Text(
+                      "عرض الكل",
+                      style: AppStyle.styleRegular13(context).copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFF989898),
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-      
+
           SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-      
+
           BrandsWidget(screenWidth: screenWidth, screenHeight: screenHeight),
-      
+
           SliverToBoxAdapter(
             child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
           ),

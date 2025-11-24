@@ -27,6 +27,7 @@ class _NewerProductsState extends State<NewerProducts> {
   final ScrollController _scrollController = ScrollController();
 
   @override
+
   void initState() {
     _scrollController.addListener(_onScroll);
     super.initState();

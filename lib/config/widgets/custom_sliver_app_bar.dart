@@ -29,6 +29,7 @@ class CustomSliverAppBar extends StatelessWidget {
     this.bottom,
     this.stretch,
     this.toolbarHeight,
+    this.isShownShadow,
   });
 
   final Widget title;
@@ -48,6 +49,7 @@ class CustomSliverAppBar extends StatelessWidget {
   final double? toolbarHeight;
   final Widget? bottom;
   final bool? stretch;
+  final bool? isShownShadow;
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -60,7 +62,7 @@ class CustomSliverAppBar extends StatelessWidget {
       snap: true,
       stretch: stretch ?? false,
       pinned: pinned ?? false,
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFFAFAFA),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(12.r)),
       ),
@@ -103,7 +105,6 @@ class CustomSliverAppBar extends StatelessWidget {
                 //     ],
                 //   ),
                 // ),
-
                 SizedBox(width: 16.w),
 
                 SizedBox(
@@ -169,16 +170,16 @@ class CustomSliverAppBar extends StatelessWidget {
 
       flexibleSpace: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: const Color(0xFFFAFAFA),
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(12.r)),
-          boxShadow: [
+          boxShadow: isShownShadow ?? true ?  [
             BoxShadow(
-              color: Colors.black.withAlpha(15),
-              spreadRadius: 2,
-              blurRadius: 4,
-              offset: Offset(0, 2.h),
+              color: Colors.black.withAlpha(10),
+              spreadRadius: 0,
+              blurRadius: 10,
+              offset: Offset(0, 8.h),
             ),
-          ],
+          ] : [],
         ),
         child: flexibleSpace,
       ),

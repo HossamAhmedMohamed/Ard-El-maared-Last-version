@@ -53,12 +53,13 @@ class _AdvertisementsViewsScreenState extends State<AdvertisementsViewsScreen> {
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
               "الاعلانات المشاهدة",
               style: AppStyle.styleRegular16(context).copyWith(
-                fontWeight: FontWeight.w400,
+                fontWeight: FontWeight.w600,
                 color: const Color(0xFF3F3D56),
                 fontFamily: "Almarai",
               ),

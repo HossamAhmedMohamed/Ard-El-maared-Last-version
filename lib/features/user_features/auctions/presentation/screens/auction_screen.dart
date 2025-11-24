@@ -43,6 +43,7 @@ class _AuctionScreenState extends State<AuctionScreen> {
       body: CustomScrollView(
         controller: _scrollController,
         slivers: [
+            SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(

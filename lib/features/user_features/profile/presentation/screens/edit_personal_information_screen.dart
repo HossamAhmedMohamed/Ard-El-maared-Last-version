@@ -176,6 +176,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
       resizeToAvoidBottomInset: false,
       body: CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(
@@ -256,6 +257,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
                           alignment: Alignment.bottomRight,
                           children: [
                             Container(
+                                padding: EdgeInsets.all(3.r),
                               height: 148.h,
                               width: 148.w,
                               decoration: BoxDecoration(

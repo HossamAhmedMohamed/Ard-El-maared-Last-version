@@ -11,7 +11,7 @@ class ProductsHomeCubit extends Cubit<ProductsHomeState> {
   final HomeRepository homeRepository;
 
   int currentPage = 1;
-  final int limit = 5;
+  final int limit = 6;
   bool hasMore = true;
   bool isLoading = false;
   bool isLoadingMore = false;

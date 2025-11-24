@@ -106,7 +106,7 @@ class BuyerRegisterScreen extends StatelessWidget {
                                     width: 41.w,
                                     height: 68.h,
                                     fit: BoxFit.cover,
-                                    Assets.imagesLogoPng,
+                                    Assets.imagesColoredLogo,
                                   ),
                                   SizedBox(height: 12.h),
                                   FittedBox(

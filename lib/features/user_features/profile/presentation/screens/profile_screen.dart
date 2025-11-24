@@ -144,13 +144,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return CustomScrollView(
       slivers: [
+        SliverToBoxAdapter(child: SizedBox(height: 10.h)),
         CustomSliverAppBar(
           appBarHeight: 60.h,
           title: Text(
             "حسابي",
-            style: AppStyle.styleRegular14(context).copyWith(
-              fontWeight: FontWeight.w500,
+              style: AppStyle.styleRegular16(context).copyWith(
+              fontWeight: FontWeight.w700,
               color: const Color(0xFF3F3D56),
+              fontFamily: "Almarai",
             ),
           ),
 

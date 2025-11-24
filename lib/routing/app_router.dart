@@ -118,4 +118,8 @@ class AppRouter {
   static const String successfullyCheckoutScreen =
       '/successfullyCheckoutScreen';
   static const String competitionsResult = '/competitionsResult';
+  static const String showAllProducts = '/showAllProducts';
+
+  static const String showBrands = '/showAllBrands';
+  static const String showSingleBrand = '/showSingleBrand';
 }

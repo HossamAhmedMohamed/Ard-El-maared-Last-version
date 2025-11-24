@@ -31,6 +31,7 @@ class _CompetitionsScreenState extends State<CompetitionsScreen> {
 
       body: CustomScrollView(
         slivers: [
+          SliverToBoxAdapter(child: SizedBox(height: 10.h)),
           CustomSliverAppBar(
             appBarHeight: 60.h,
             title: Text(

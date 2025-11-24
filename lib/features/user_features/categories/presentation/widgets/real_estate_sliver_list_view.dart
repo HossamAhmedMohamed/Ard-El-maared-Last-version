@@ -53,7 +53,9 @@ class RealEstateSliverListView extends StatelessWidget {
             itemBuilder: (context, index) {
               if (index < realEstates.length) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: 30.h),
+                  padding: EdgeInsets.only(  bottom: 30.h,
+                    right: 15.w,
+                    left: 15.w,),
                   child: GestureDetector(
                     onTap: () {
                       GoRouter.of(context).push(

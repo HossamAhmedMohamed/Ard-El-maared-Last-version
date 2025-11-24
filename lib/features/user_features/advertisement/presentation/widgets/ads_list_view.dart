@@ -1,6 +1,6 @@
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/logic/cubit/get_ads_cubit/get_advertisements_cubit.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/presentation/widgets/ads_view_building.dart';
-import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/empty_real_states.dart';
+import 'package:ardualmuearid/features/user_features/advertisement/presentation/widgets/empty_ads.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_skeletonize.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -42,14 +42,18 @@ class AdsListView extends StatelessWidget {
           }
 
           if (ads.isEmpty) {
-            return const EmptyRealStates();
+            return const EmptyAds();
           }
           return SliverList.builder(
             itemCount: ads.length + extraItems,
             itemBuilder: (context, index) {
               if (index < ads.length) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: 30.h),
+                  padding: EdgeInsets.only(
+                    bottom: 30.h,
+                    right: 15.w,
+                    left: 15.w,
+                  ),
                   child: GestureDetector(
                     onTap: () {
                       GoRouter.of(context).push(

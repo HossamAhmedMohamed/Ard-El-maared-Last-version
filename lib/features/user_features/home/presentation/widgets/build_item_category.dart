@@ -32,7 +32,7 @@ Widget buildItem({
             child: Center(
               child: CustomCachedNetworkImage(
                 imageUrl: item.imageUrl,
-                fit: BoxFit.contain,
+                fit: BoxFit.cover,
               ),
             ),
           ),
