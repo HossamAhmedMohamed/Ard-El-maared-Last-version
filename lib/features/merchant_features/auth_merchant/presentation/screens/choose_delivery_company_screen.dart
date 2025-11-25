@@ -2,16 +2,17 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button_without_grad
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/models/delivery_company_model.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/get_shipping_compaines_cubit/get_shipping_compaines_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/compaines_widget.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class ChooseDeliveryCompanyScreen extends StatefulWidget {
-  const ChooseDeliveryCompanyScreen({super.key});
-
+  const ChooseDeliveryCompanyScreen({super.key, required this.data});
+  final Map<String, dynamic> data;
   @override
   State<ChooseDeliveryCompanyScreen> createState() =>
       _ChooseDeliveryCompanyScreenState();
@@ -20,36 +21,12 @@ class ChooseDeliveryCompanyScreen extends StatefulWidget {
 class _ChooseDeliveryCompanyScreenState
     extends State<ChooseDeliveryCompanyScreen> {
   int? selectedRoleIndex;
-  // late AnimationController _animationController;
+  String companyId = "";
 
-  static List<DeliveryCompanyModel> companies = [
-    DeliveryCompanyModel(
-      name: "شركة تربو للشحن",
-      image: Assets.imagesTurboCompany,
-      rate: "4.5",
-      pricePerKilogram: '50 EGP',
-      deliveryTime: '2–5 أيام',
-    ),
-    DeliveryCompanyModel(
-      name: "شركة بوسطه للشحن",
-      image: Assets.imagesBostaCompany,
-      rate: "4.7",
-      pricePerKilogram: '46 EGP',
-      deliveryTime: '3–5 أيام',
-    ),
-    DeliveryCompanyModel(
-      name: "شركة الايمان للشحن الدولي",
-      image: Assets.imagesTruckCompany,
-      rate: "4.0",
-      pricePerKilogram: '40 EGP',
-      deliveryTime: 'خلال اسبوع',
-    ),
-  ];
-
-  void _selectRole(int index) {
-    setState(() {
-      selectedRoleIndex = index;
-    });
+  @override
+  void initState() {
+    context.read<GetShippingCompainesCubit>().getShippingCompaines();
+    super.initState();
   }
 
   @override
@@ -215,7 +192,9 @@ class _ChooseDeliveryCompanyScreenState
                                                     ),
 
                                                     TextSpan(
-                                                      text: "مصر",
+                                                      text:
+                                                          widget.data["country"]
+                                                              as String,
                                                       style:
                                                           AppStyle.styleRegular16(
                                                             context,
@@ -231,232 +210,16 @@ class _ChooseDeliveryCompanyScreenState
                                             ],
                                           ),
                                           SizedBox(height: 10.h),
-                                          Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: List.generate(companies.length, (
-                                              index,
-                                            ) {
-                                              final isSelected =
-                                                  selectedRoleIndex == index;
 
-                                              return GestureDetector(
-                                                onTap: () => _selectRole(index),
-                                                child: AnimatedContainer(
-                                                  duration: const Duration(
-                                                    milliseconds: 300,
-                                                  ),
-                                                  curve: Curves.easeInOut,
-                                                  margin: EdgeInsets.symmetric(
-                                                    vertical: 12.h,
-                                                  ),
-                                                  padding: EdgeInsets.symmetric(
-                                                    horizontal: 10.w,
-                                                    vertical: 10.h,
-                                                  ),
-                                                  decoration: BoxDecoration(
-                                                    color: isSelected
-                                                        ? const Color(
-                                                            0xFFE8F4FD,
-                                                          )
-                                                        : Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                          16.r,
-                                                        ),
-                                                    border: Border.all(
-                                                      color: isSelected
-                                                          ? AppColors.accentBlue
-                                                          : const Color(
-                                                              0xFFDEDEDE,
-                                                            ),
-                                                      width: isSelected
-                                                          ? 1.5.w
-                                                          : 1.w,
-                                                    ),
-                                                    boxShadow: isSelected
-                                                        ? [
-                                                            BoxShadow(
-                                                              color:
-                                                                  const Color(
-                                                                    0xFF2196F3,
-                                                                  ).withAlpha(
-                                                                    15,
-                                                                  ),
-                                                              blurRadius: 8,
-                                                              offset:
-                                                                  const Offset(
-                                                                    0,
-                                                                    2,
-                                                                  ),
-                                                            ),
-                                                          ]
-                                                        : null,
-                                                  ),
-                                                  child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Image.asset(
-                                                        width: 53.w,
-                                                        height: 53.h,
-                                                        fit: BoxFit.contain,
-                                                        companies[index].image,
-                                                      ),
-
-                                                      SizedBox(width: 15.w),
-                                                      Expanded(
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Text(
-                                                              companies[index]
-                                                                  .name,
-                                                              style: AppStyle.styleRegular16(context).copyWith(
-                                                                color:
-                                                                    isSelected
-                                                                    ? AppColors
-                                                                          .accentBlue
-                                                                    : const Color(
-                                                                        0xFF3F3D56,
-                                                                      ),
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
-                                                            ),
-                                                            SizedBox(
-                                                              height: 6.h,
-                                                            ),
-                                                            Row(
-                                                              children: [
-                                                                Text(
-                                                                  companies[index]
-                                                                      .rate,
-                                                                  style:
-                                                                      AppStyle.styleRegular14(
-                                                                        context,
-                                                                      ).copyWith(
-                                                                        color: const Color(
-                                                                          0xFF484C52,
-                                                                        ),
-                                                                      ),
-                                                                ),
-
-                                                                Icon(
-                                                                  Icons.star,
-                                                                  color: Colors
-                                                                      .amber,
-                                                                  size: 15.sp,
-                                                                ),
-
-                                                                SizedBox(
-                                                                  width: 4.w,
-                                                                ),
-                                                                Text(
-                                                                  "(50  تقييم)",
-                                                                  style:
-                                                                      AppStyle.styleRegular14(
-                                                                        context,
-                                                                      ).copyWith(
-                                                                        color: const Color(
-                                                                          0xFFF9B023,
-                                                                        ),
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-
-                                                            SizedBox(
-                                                              height: 6.h,
-                                                            ),
-
-                                                            Row(
-                                                              children: [
-                                                                SvgPicture.asset(
-                                                                  width: 20.w,
-                                                                  height: 20.h,
-                                                                  fit: BoxFit
-                                                                      .contain,
-                                                                  Assets
-                                                                      .imagesDeliveryMerchantProfile,
-                                                                ),
-
-                                                                SizedBox(
-                                                                  width: 10.w,
-                                                                ),
-
-                                                                Text(
-                                                                  companies[index]
-                                                                      .deliveryTime,
-                                                                  style:
-                                                                      AppStyle.styleRegular14(
-                                                                        context,
-                                                                      ).copyWith(
-                                                                        color: const Color(
-                                                                          0xFF484C52,
-                                                                        ),
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-
-                                                      SizedBox(width: 10.w),
-
-                                                      Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .center,
-                                                        children: [
-                                                          SizedBox(
-                                                            height: 10.h,
-                                                          ),
-                                                          Text(
-                                                            textDirection:
-                                                                TextDirection
-                                                                    .ltr,
-                                                            companies[index]
-                                                                .pricePerKilogram,
-                                                            style:
-                                                                AppStyle.styleSemiBold20(
-                                                                  context,
-                                                                ).copyWith(
-                                                                  color: const Color(
-                                                                    0xFF3F3D56,
-                                                                  ),
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                ),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 10.h,
-                                                          ),
-
-                                                          Text(
-                                                            "لكل 1 كجم",
-                                                            style:
-                                                                AppStyle.styleRegular13(
-                                                                  context,
-                                                                ).copyWith(
-                                                                  color: const Color(
-                                                                    0xFF6C6C89,
-                                                                  ),
-                                                                ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              );
-                                            }),
+                                          CompainesWidget(
+                                            selectedRoleIndex:
+                                                selectedRoleIndex,
+                                            onRoleSelected: (index , companies) {
+                                              setState(() {
+                                                selectedRoleIndex = index;
+                                                companyId = companies[index].id;
+                                              });
+                                            },
                                           ),
                                         ],
                                       ),
@@ -497,17 +260,32 @@ class _ChooseDeliveryCompanyScreenState
                                       verticalPadding: 13.h,
                                       onPressed: selectedRoleIndex != null
                                           ? () {
-                                              GoRouter.of(context).push(
-                                                AppRouter
-                                                    .merchantSelectingFromBottomNavBar,
-                                              );
+                                              GoRouter.of(
+                                                
+                                                context,
+                                              ).push(
+                                                extra: {
+                                                  "firstPage": widget.data,
+                                                  "companyId": companyId
+                                                },
+                                                AppRouter.storeTrialType);
                                             }
                                           : () {},
-                                      child: Text(
-                                        "ارسال بياناتك",
-                                        style: AppStyle.styleBold16(
-                                          context,
-                                        ).copyWith(color: Colors.white),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            "الخطوة التالي",
+                                            style: AppStyle.styleSemiBold20(
+                                              context,
+                                            ).copyWith(color: AppColors.white),
+                                          ),
+                                          SizedBox(width: 10.w),
+                                          Icon(
+                                            color: Colors.white,
+                                            Icons.arrow_forward_ios,
+                                            size: 20.sp,
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
