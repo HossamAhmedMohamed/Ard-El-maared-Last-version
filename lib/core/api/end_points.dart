@@ -40,4 +40,6 @@ class EndPoints {
 
 
   static String get shippingCompanies => 'shipping/companies';
+
+  static String get createStore => 'admin/merchants/stores';
 }

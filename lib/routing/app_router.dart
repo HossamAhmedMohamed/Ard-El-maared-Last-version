@@ -11,8 +11,8 @@ class AppRouter {
   static const String successResetPassword = '/successResetPassword';
   static const String merchantOnBoarding = '/merchantOnBoarding';
   static const String merchantRegisterFirstPage = '/merchantRegisterFirstPage';
-  static const String merchantRegisterSecondPage =
-      '/merchantRegisterSecondPage';
+  static const String merchantCreateStore =
+      '/merchantCreateStore';
   static const String merchantRegisterThirdPage = '/merchantRegisterThirdPage';
   static const String pendingMerchantRegisterScreen =
       '/pendingMerchantregister';

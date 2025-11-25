@@ -33,4 +33,15 @@ class MerchantAuthRepo {
       return Left(ApiErrorHandler.handle(e));
     }
   }
+
+  Future<Either<ApiErrorModel, dynamic>> createStore({
+    required Map<String, dynamic> data,
+  }) async {
+    try {
+      final response = await remoteDataSource.createStore(data: data);
+      return Right(response.data);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
 }
