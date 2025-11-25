@@ -241,7 +241,7 @@ class _StoreTrialTypesScreenState extends State<StoreTrialTypesScreen> {
                                                 is MerchantRegisterSuccess) {
                                               GoRouter.of(context).go(
                                                 AppRouter
-                                                    .pendingMerchantRegisterScreen,
+                                                    .merchantCreateStore,
                                               );
                                             }
 
@@ -308,10 +308,12 @@ class _StoreTrialTypesScreenState extends State<StoreTrialTypesScreen> {
                                                     ? SizedBox(
                                                         height: 20.h,
                                                         width: 20.w,
-                                                      child: const CircularProgressIndicator(
-                                                          color: AppColors.white,
-                                                        ),
-                                                    )
+                                                        child:
+                                                            const CircularProgressIndicator(
+                                                              color: AppColors
+                                                                  .white,
+                                                            ),
+                                                      )
                                                     : Text(
                                                         "ارسال بياناتك",
                                                         style:

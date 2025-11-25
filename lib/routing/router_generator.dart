@@ -10,6 +10,7 @@ import 'package:ardualmuearid/features/delivery_company_features/home_delivery/p
 import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/home_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/on_boarding_delivery/presentation/screens/delivery_on_boarding.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/repository/merchant_auth_repo.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/create_store_cubit/create_store_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/get_shipping_compaines_cubit/get_shipping_compaines_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/register_cubit/merchant_register_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
@@ -54,7 +55,7 @@ import 'package:ardualmuearid/features/user_features/auctions/data/repository/au
 import 'package:ardualmuearid/features/user_features/auctions/presentation/logic/cubit/get_auctions_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_second.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_create_store.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/newer_auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/repository/forget_password_user_repo.dart';
@@ -149,7 +150,7 @@ class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: isLoggedInUser
-        ? AppRouter.merchantRegisterFirstPage
+        ? AppRouter.merchantCreateStore
         : AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
@@ -306,9 +307,14 @@ class RouterGenerator {
       ),
 
       GoRoute(
-        path: AppRouter.merchantRegisterSecondPage,
-        name: AppRouter.merchantRegisterSecondPage,
-        builder: (context, state) => const MerchantRegisterSecondPage(),
+        path: AppRouter.merchantCreateStore,
+        name: AppRouter.merchantCreateStore,
+        builder: (context, state) => BlocProvider(
+          create: (context) => CreateStoreCubit(
+            sl<MerchantAuthRepo>(),
+          ),
+          child: const MerchantCreateStore(),
+        ),
       ),
 
       GoRoute(
@@ -323,12 +329,8 @@ class RouterGenerator {
         builder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
           return BlocProvider(
-            create: (context) => MerchantRegisterCubit(
-              sl<MerchantAuthRepo>(),
-            ),
-            child: StoreTrialTypesScreen(
-              data: extra,
-            ),
+            create: (context) => MerchantRegisterCubit(sl<MerchantAuthRepo>()),
+            child: StoreTrialTypesScreen(data: extra),
           );
         },
       ),
