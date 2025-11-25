@@ -83,7 +83,7 @@ class PendingMerchantRegisterScreen extends StatelessWidget {
                           SizedBox(height: 8.h),
                           Text(
                             textAlign: TextAlign.center,
-                            "سيتم مراجعة بياناتك من قبل فريقنا خلال وقت قصير، وسنقوم بإبلاغك فور الموافقة على حسابك.",
+                            "سيتم مراجعة بياناتك من قبل فريقنا خلال وقت قصير، وسنقوم بإبلاغك فور الموافقة على حسابك يمكنك تسجيل الدخول الان ك مشتري لحين الاننتهاء من مراجعة الطلب.",
                             style: AppStyle.styleRegular16(
                               context,
                             ).copyWith(color: AppColors.black),
@@ -98,7 +98,7 @@ class PendingMerchantRegisterScreen extends StatelessWidget {
                               ],
                             ),
                             child: Text(
-                              "تعديل بياناتك",
+                              "تسجيل الدخول",
                               style: AppStyle.styleSemiBold20(
                                 context,
                               ).copyWith(color: AppColors.white),
@@ -106,7 +106,7 @@ class PendingMerchantRegisterScreen extends StatelessWidget {
                             onPressed: () {
                               GoRouter.of(
                                 context,
-                              ).push(AppRouter.merchantRegisterFirstPage);
+                              ).push(AppRouter.login);
                             },
                           ),
                         ],

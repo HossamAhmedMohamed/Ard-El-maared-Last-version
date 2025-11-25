@@ -9,8 +9,12 @@ import 'package:ardualmuearid/features/delivery_company_features/home_delivery/p
 import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/all_orders_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/home_delivery/presentation/screens/home_delivery_screen.dart';
 import 'package:ardualmuearid/features/delivery_company_features/on_boarding_delivery/presentation/screens/delivery_on_boarding.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/repository/merchant_auth_repo.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/get_shipping_compaines_cubit/get_shipping_compaines_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/register_cubit/merchant_register_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/store_trial.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
@@ -145,7 +149,7 @@ class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: isLoggedInUser
-        ? AppRouter.selectingFromBottomNavBar
+        ? AppRouter.merchantRegisterFirstPage
         : AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
@@ -311,6 +315,22 @@ class RouterGenerator {
         path: AppRouter.merchantRegisterThirdPage,
         name: AppRouter.merchantRegisterThirdPage,
         builder: (context, state) => const MerchantRegisterThirdPage(),
+      ),
+
+      GoRoute(
+        path: AppRouter.storeTrialType,
+        name: AppRouter.storeTrialType,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return BlocProvider(
+            create: (context) => MerchantRegisterCubit(
+              sl<MerchantAuthRepo>(),
+            ),
+            child: StoreTrialTypesScreen(
+              data: extra,
+            ),
+          );
+        },
       ),
 
       GoRoute(
@@ -559,7 +579,14 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.chooseDeliveryCompanyScreen,
         name: AppRouter.chooseDeliveryCompanyScreen,
-        builder: (context, state) => const ChooseDeliveryCompanyScreen(),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return BlocProvider(
+            create: (context) =>
+                GetShippingCompainesCubit(sl<MerchantAuthRepo>()),
+            child: ChooseDeliveryCompanyScreen(data: extra),
+          );
+        },
       ),
 
       GoRoute(

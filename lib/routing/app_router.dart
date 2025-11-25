@@ -122,4 +122,6 @@ class AppRouter {
 
   static const String showBrands = '/showAllBrands';
   static const String showSingleBrand = '/showSingleBrand';
+
+  static const String storeTrialType = '/storeTrialType';
 }

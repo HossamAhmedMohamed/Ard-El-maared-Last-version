@@ -36,4 +36,8 @@ class EndPoints {
 
   static String get ads => 'announcements';
   static String get auctions => 'auctions/items';
+  static String get registerMerchant => 'auth/register/merchant';
+
+
+  static String get shippingCompanies => 'shipping/companies';
 }
