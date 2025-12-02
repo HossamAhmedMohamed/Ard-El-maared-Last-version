@@ -143,9 +143,9 @@ class _MerchantRegisterSecondPageState
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          const CountriesForShownProductPickerField(
-                                            label: "اختر  الدول التي تشحن إليها",
-                                          ),
+                                          // const CountriesForShownProductPickerField(
+                                          //   label: "اختر  الدول التي تشحن إليها",
+                                          // ),
                                           SizedBox(height: 25.h),
                                           // Email Field
                                           const BuildFormLabeled(

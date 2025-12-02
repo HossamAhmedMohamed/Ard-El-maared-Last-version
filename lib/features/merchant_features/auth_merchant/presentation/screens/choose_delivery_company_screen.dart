@@ -124,7 +124,7 @@ class _ChooseDeliveryCompanyScreenState
                                           SizedBox(height: 20.h),
                                           Center(
                                             child: Text(
-                                              "اختر شركه شحن ",
+                                              "2- اختر شركة الشحن 📦",
                                               style:
                                                   AppStyle.styleBold24(
                                                     context,

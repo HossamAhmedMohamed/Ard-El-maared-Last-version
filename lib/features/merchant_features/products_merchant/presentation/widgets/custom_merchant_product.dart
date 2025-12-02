@@ -1,6 +1,8 @@
+import 'package:ardualmuearid/config/widgets/custom_cached_network_image.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_products_model/merchant_products_model.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,10 +14,12 @@ class CustomMerchantProduct extends StatelessWidget {
     super.key,
     required this.screenWidth,
     required this.index,
+    required this.product,
   });
 
   final double screenWidth;
   final int index;
+  final MerchantProductsModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +41,9 @@ class CustomMerchantProduct extends StatelessWidget {
                 width: screenWidth > 600 ? 120.w : 100.w,
                 child: AspectRatio(
                   aspectRatio: 94.w / 106.h,
-                  child: Image.asset(
+                  child: CustomCachedNetworkImage(
                     fit: BoxFit.cover,
-                    index == 0
-                        ? Assets.imagesShoes
-                        : Assets.imagesPerfuiemBlack,
+                    imageUrl: product.mainImage ?? "",
                   ),
                 ),
               ),
@@ -55,10 +57,22 @@ class CustomMerchantProduct extends StatelessWidget {
                     Text(
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
-                      index == 0 ? "Adidas Ultrarun 5 Shoes" : "عطر بروج Brouj",
+                      product.name,
                       style: AppStyle.styleRegular15(context).copyWith(
                         color: const Color(0xFF3F3D56),
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
+                    SizedBox(height: 8.h),
+
+                      Text(
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                      product.description,
+                      style: AppStyle.styleRegular15(context).copyWith(
+                        color: const Color(0xFF3F3D56),
+                        fontWeight: FontWeight.w400,
                       ),
                     ),
 
@@ -68,10 +82,24 @@ class CustomMerchantProduct extends StatelessWidget {
                       textDirection: TextDirection.ltr,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
-                      "350 RS",
+                       product.price.toString(),
                       style: AppStyle.styleRegular14(context).copyWith(
                         color: const Color(0xFF6C6C89),
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
+                    SizedBox(height: 5.h),
+
+                      Text(
+                      textDirection: TextDirection.ltr,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                       product.discountedPrice.toString(),
+                      style: AppStyle.styleRegular13(context).copyWith(
+                        color: const Color(0xFF6C6C89),
+                        fontWeight: FontWeight.w400,
+                        decoration: TextDecoration.lineThrough,
                       ),
                     ),
 
@@ -80,7 +108,7 @@ class CustomMerchantProduct extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          '4.5',
+                          product.avgRating,
                           style: AppStyle.styleRegular12(
                             context,
                           ).copyWith(color: const Color(0xFF484C52)),
@@ -91,7 +119,7 @@ class CustomMerchantProduct extends StatelessWidget {
 
                         SizedBox(width: 4.w),
                         Text(
-                          "(50  تقييم)",
+                          "(${product.reviewCount}  تقييم)",
                           style: AppStyle.styleRegular12(
                             context,
                           ).copyWith(color: const Color(0xFFF9B023)),
@@ -99,31 +127,31 @@ class CustomMerchantProduct extends StatelessWidget {
                       ],
                     ),
 
-                    SizedBox(height: 10.h),
+                    // SizedBox(height: 10.h),
 
-                    Text(
-                      textDirection: TextDirection.ltr,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,
-                      "متبقي 10 من 100",
-                      style: AppStyle.styleRegular13(context).copyWith(
-                        color: AppColors.accentBlue,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
+                    // Text(
+                    //   textDirection: TextDirection.ltr,
+                    //   overflow: TextOverflow.ellipsis,
+                    //   maxLines: 2,
+                    //   "متبقي 10 من 100",
+                    //   style: AppStyle.styleRegular13(context).copyWith(
+                    //     color: AppColors.accentBlue,
+                    //     fontWeight: FontWeight.w400,
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
 
               Column(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
-                crossAxisAlignment: CrossAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 33.h),
                   Row(
                     children: [
                       Text(
-                        "230",
+                         product.viewsCount.toString(),
                         style: AppStyle.styleRegular15(context).copyWith(
                           color: AppColors.accentBlue,
                           fontWeight: FontWeight.w500,
@@ -145,7 +173,7 @@ class CustomMerchantProduct extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        "40",
+                        product.ordersCount.toString(),
                         style: AppStyle.styleRegular15(context).copyWith(
                           color: AppColors.accentBlue,
                           fontWeight: FontWeight.w500,

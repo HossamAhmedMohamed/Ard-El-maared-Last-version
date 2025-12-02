@@ -1,8 +1,13 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:ardualmuearid/core/api/api_error_model.dart';
+import 'package:ardualmuearid/core/cache/cache_helper.dart';
 import 'package:ardualmuearid/core/cache/secure_cache_storage.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/user_features/home/data/models/brands_home/brands_home_model.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'home_brands_state.dart';
@@ -24,11 +29,11 @@ class HomeBrandsCubit extends Cubit<HomeBrandsState> {
   Future<void> fetchAllBrands({bool isLoadMore = false}) async {
     final token = await sl<SecureCacheHelper>().getData(key: 'accessToken');
 
-    if (!hasMore && isLoadMore) return;      // مفيش صفحات كمان
-    if (isLoading) return;                   // بالفعل بيعمل لود
+    if (!hasMore && isLoadMore) return;     
+    if (isLoading) return;                 
     if (isClosed) return;
 
-    // أول تحميل
+ 
     if (!isLoadMore) {
       currentPage = 1;
       allBrands.clear();
@@ -59,18 +64,18 @@ class HomeBrandsCubit extends Cubit<HomeBrandsState> {
         isLoading = false;
 
         if (isLoadMore) {
-          // لو حصل Error أثناء load more
+     
           isLoadingMore = false;
           hasLoadMoreError = true;
           emit(HomeBrandsLoaded(brands: allBrands));
 
         } else {
-          // Error في أول تحميل
+     
           emit(HomeBrandsError(error: error));
         }
       },
-      (brandsList) {
-        // Pagination Logic
+      (brandsList) async{
+        await _saveBrandsToCache(brandsList);
         if (brandsList.isEmpty) {
           hasMore = false;
         } else {
@@ -85,5 +90,25 @@ class HomeBrandsCubit extends Cubit<HomeBrandsState> {
         emit(HomeBrandsLoaded(brands: allBrands));
       },
     );
+  }
+
+
+    Future<void> _saveBrandsToCache(
+    List<BrandResponseModel> brands,
+  ) async {
+    try {
+      final List<Map<String, dynamic>> brandsJson = brands
+          .map((brand) => brand.toJson())
+          .toList();
+      final String brandsString = jsonEncode(brandsJson);
+      await sl<CacheHelper>().saveData(
+        key: 'cachedBrands',
+        value: brandsString,
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        log('Error saving brands to cache: $e');
+      }
+    }
   }
 }

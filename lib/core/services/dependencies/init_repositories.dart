@@ -1,5 +1,6 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/repository/merchant_auth_repo.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/repository/product_merchant_repository.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/data/repository/auth_promoter_repository.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/data/repository/tarweej_promoter_repository.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/data/repository/advertisements_repository.dart';
@@ -74,5 +75,9 @@ Future<void> initRepositories() async {
 
     sl.registerLazySingleton<MerchantAuthRepo>(
     () => MerchantAuthRepo(remoteDataSource: sl()),
+  );
+
+    sl.registerLazySingleton<ProductMerchantRepository>(
+    () => ProductMerchantRepository(remoteDataSource: sl()),
   );
 }

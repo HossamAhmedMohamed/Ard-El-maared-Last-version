@@ -12,7 +12,6 @@ import 'package:ardualmuearid/features/user_features/home/presentation/logic/cub
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/product_by_id_cubit/product_by_id_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_description.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_info.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_merchant_info.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_ratings.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_showing_variations_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_sliver_appbar.dart';

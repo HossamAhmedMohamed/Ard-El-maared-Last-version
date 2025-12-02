@@ -1,0 +1,103 @@
+class GetAllSubCategoriesModel {
+  final String id;
+  final String name;
+  final String slug;
+  final bool isActive;
+  final bool isHidden;
+  final String categoryId;
+  final Category category;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  GetAllSubCategoriesModel({
+    required this.id,
+    required this.name,
+    required this.slug,
+    required this.isActive,
+    required this.isHidden,
+    required this.categoryId,
+    required this.category,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory GetAllSubCategoriesModel.fromJson(Map<String, dynamic> json) {
+    return GetAllSubCategoriesModel(
+      id: json['id'],
+      name: json['name'],
+      slug: json['slug'],
+      isActive: json['isActive'],
+      isHidden: json['isHidden'],
+      categoryId: json['categoryId'],
+      category: Category.fromJson(json['category']),
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'slug': slug,
+      'isActive': isActive,
+      'isHidden': isHidden,
+      'categoryId': categoryId,
+      'category': category.toJson(),
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
+    };
+  }
+}
+
+class Category {
+  final String id;
+  final String name;
+  final String slug;
+  final bool isActive;
+  final bool isHidden;
+  final String imageUrl;
+  final String imagePublicId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  Category({
+    required this.id,
+    required this.name,
+    required this.slug,
+    required this.isActive,
+    required this.isHidden,
+    required this.imageUrl,
+    required this.imagePublicId,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory Category.fromJson(Map<String, dynamic> json) {
+    return Category(
+      id: json['id'],
+      name: json['name'],
+      slug: json['slug'],
+      isActive: json['isActive'],
+      isHidden: json['isHidden'],
+      imageUrl: json['imageUrl'],
+      imagePublicId: json['imagePublicId'],
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt: DateTime.parse(json['updatedAt']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'slug': slug,
+      'isActive': isActive,
+      'isHidden': isHidden,
+      'imageUrl': imageUrl,
+      'imagePublicId': imagePublicId,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt.toIso8601String(),
+    };
+  }
+}

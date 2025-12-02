@@ -194,7 +194,7 @@ class _CreateStoreFormState extends State<CreateStoreForm> {
               if (state is CreateStoreSuccess) {
                 GoRouter.of(
                   context,
-                ).go(AppRouter.pendingMerchantRegisterScreen);
+                ).go(AppRouter.merchantBankingInfo);
               }
               if (state is CreateStoreError) {
                 Fluttertoast.showToast(
@@ -207,7 +207,6 @@ class _CreateStoreFormState extends State<CreateStoreForm> {
               }
             },
             builder: (context, state) {
-              final merchantId = context.read<CreateStoreCubit>().merchantId;
               return CustomElevatedButton(
                 verticalPadding: 12.h,
                 gradient: const LinearGradient(
@@ -219,8 +218,7 @@ class _CreateStoreFormState extends State<CreateStoreForm> {
                         if (!_formKey.currentState!.validate()) {
                           return;
                         }
-                        context.read<CreateStoreCubit>().createStore({
-                          "merchantId": merchantId,
+                        context.read<CreateStoreCubit>().setupMerchantBasicInfo({
                           "name": storeNameController.text,
                           "serviceType": storeServiceController.text,
                           "contactPhone": storePhoneController.text,
@@ -287,7 +285,6 @@ class _CreateStoreFormState extends State<CreateStoreForm> {
           //     GoRouter.of(context).pop();
           //   },
           // ),
-
           SizedBox(height: 20.h),
         ],
       ),

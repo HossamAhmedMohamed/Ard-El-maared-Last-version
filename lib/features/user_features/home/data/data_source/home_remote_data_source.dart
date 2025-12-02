@@ -92,4 +92,15 @@ class HomeRemoteDataSource {
     );
     return response;
   }
+
+  Future<Response> getAllSubCategories({
+    required String token,
+  }) async {
+    final response = await apiConsumer.get(
+      EndPoints.homeSubCategories,
+      headers: {"Authorization": "Bearer $token"},
+    );
+    return response;
+
+  }
 }

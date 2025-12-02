@@ -13,12 +13,18 @@ import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/repo
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/create_store_cubit/create_store_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/get_shipping_compaines_cubit/get_shipping_compaines_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/register_cubit/merchant_register_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/setup_merchant_banking_info_cubit/setup_merchant_banking_info_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/setup_merchant_social_media_cubit/setup_merchant_social_media_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/choose_delivery_company_screen.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_images_and_social_media.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/pending_register_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/store_trial.dart';
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/repository/product_merchant_repository.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/create_merchant_product_cubit/create_merchant_product_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/merchant_single_product_cubit/merchant_single_product_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
@@ -56,7 +62,7 @@ import 'package:ardualmuearid/features/user_features/auctions/presentation/logic
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/auction_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_first.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_create_store.dart';
-import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_register_third.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/screens/merchant_banking_info.dart';
 import 'package:ardualmuearid/features/user_features/auctions/presentation/screens/newer_auction_details.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/data/repository/forget_password_user_repo.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/forget_password/presentation/logic/cubit/forget_pass_cubit/forget_password_cubit.dart';
@@ -150,7 +156,7 @@ class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: isLoggedInUser
-        ? AppRouter.merchantCreateStore
+        ? AppRouter.merchantSelectingFromBottomNavBar
         : AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
@@ -310,17 +316,19 @@ class RouterGenerator {
         path: AppRouter.merchantCreateStore,
         name: AppRouter.merchantCreateStore,
         builder: (context, state) => BlocProvider(
-          create: (context) => CreateStoreCubit(
-            sl<MerchantAuthRepo>(),
-          ),
+          create: (context) => CreateStoreCubit(sl<MerchantAuthRepo>()),
           child: const MerchantCreateStore(),
         ),
       ),
 
       GoRoute(
-        path: AppRouter.merchantRegisterThirdPage,
-        name: AppRouter.merchantRegisterThirdPage,
-        builder: (context, state) => const MerchantRegisterThirdPage(),
+        path: AppRouter.merchantBankingInfo,
+        name: AppRouter.merchantBankingInfo,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              SetupMerchantBankingInfoCubit(sl<MerchantAuthRepo>()),
+          child: const MerchantBankingInfo(),
+        ),
       ),
 
       GoRoute(
@@ -333,6 +341,16 @@ class RouterGenerator {
             child: StoreTrialTypesScreen(data: extra),
           );
         },
+      ),
+
+      GoRoute(
+        path: AppRouter.merchantImagesAndSocialMedia,
+        name: AppRouter.merchantImagesAndSocialMedia,
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              SetupMerchantSocialMediaCubit(sl<MerchantAuthRepo>()),
+          child: const MerchantImagesAndSocialMedia(),
+        ),
       ),
 
       GoRoute(
@@ -540,13 +558,26 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.merchantProductDetailsScreen,
         name: AppRouter.merchantProductDetailsScreen,
-        builder: (context, state) => const MerchantProductDetailsScreen(),
+        builder: (context, state) {
+          final extra = state.extra as String;
+          return BlocProvider(
+            create: (context) =>
+                MerchantSingleProductCubit(sl<ProductMerchantRepository>()),
+            child:  MerchantProductDetailsScreen(
+              productId: extra,
+            ),
+          );
+        },
       ),
 
       GoRoute(
         path: AppRouter.addMerchantProductScreen,
         name: AppRouter.addMerchantProductScreen,
-        builder: (context, state) => const AddMerchantProductScreen(),
+        builder: (context, state) => BlocProvider(
+          create: (context) =>
+              CreateMerchantProductCubit(sl<ProductMerchantRepository>()),
+          child: const AddMerchantProductScreen(),
+        ),
       ),
 
       GoRoute(

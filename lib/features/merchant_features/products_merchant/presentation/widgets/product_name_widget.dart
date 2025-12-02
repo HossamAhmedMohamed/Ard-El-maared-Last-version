@@ -1,13 +1,14 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductName extends StatelessWidget {
   const ProductName({
-    super.key,
+    super.key, required this.product,
   });
-
+  final MerchantSingleProductModel product;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -38,7 +39,7 @@ class ProductName extends StatelessWidget {
             ),
     
             child: Text(
-              "Adidas Ultrarun 5 Shoes",
+              product.name,
               style: AppStyle.styleRegular14(context).copyWith(
                 color: AppColors.accentBlue,
                 fontWeight: FontWeight.w500,

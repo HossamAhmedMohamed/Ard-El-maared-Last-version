@@ -54,7 +54,7 @@ class _MerchantCustomBottomNavBarState extends State<MerchantCustomBottomNavBar>
                 widget.selectedIndex == 1
                     ? Assets.imagesActiveMenuNavBar
                     : Assets.imagesInActiveMenuNavBar,
-                'المنتجات',
+                'منتجاتي',
               ),
 
               widget.selectedIndex == 2

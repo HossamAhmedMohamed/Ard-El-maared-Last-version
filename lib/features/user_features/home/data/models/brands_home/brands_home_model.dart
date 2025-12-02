@@ -37,6 +37,20 @@ class BrandResponseModel {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "name": name,
+      "slug": slug,
+      "description": description,
+      "logoPublicId": logoPublicId,
+      "logoUrl": logoUrl,
+      "isActive": isActive,
+      "createdAt": createdAt,
+      "updatedAt": updatedAt,
+    };
+  }
+
    
 }
 

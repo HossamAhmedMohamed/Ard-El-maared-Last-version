@@ -9,10 +9,8 @@ import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/upload_photo.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/uploading_caption.dart';
-import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/color_picker_field.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/countries_for_shown_product_picker_field.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/merchant_product_details_custom_sliver_appbar.dart';
-import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/size_picker_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -367,7 +365,7 @@ class _EditMerchantProductScreenState extends State<EditMerchantProductScreen> {
 
                     SizedBox(height: 25.h),
 
-                    const CountriesForShownProductPickerField(),
+                    // const CountriesForShownProductPickerField(),
                     SizedBox(height: 25.h),
 
                     Column(
@@ -390,11 +388,11 @@ class _EditMerchantProductScreenState extends State<EditMerchantProductScreen> {
 
                     SizedBox(height: 25.h),
 
-                    const ColorPickerField(),
+                    // const ColorPickerField(),
 
                     SizedBox(height: 25.h),
 
-                    const SizePickerField(),
+                    // const SizePickerField(),
 
                     SizedBox(height: 45.h),
 

@@ -87,7 +87,7 @@ class _StoreTrialTypesScreenState extends State<StoreTrialTypesScreen> {
 
                                   FittedBox(
                                     child: Text(
-                                      "2- اختر نوع منصتك 🏬",
+                                      "3- اختر نوع منصتك 🏬",
                                       style: AppStyle.styleBold22(context),
                                     ),
                                   ),
