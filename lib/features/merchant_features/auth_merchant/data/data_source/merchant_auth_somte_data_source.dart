@@ -17,13 +17,49 @@ class MerchantAuthSomteDataSource {
     return await apiConsumer.get(
       headers: {
         "Authorization":
-            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbi1maXhlZC1pZCIsImVtYWlsIjoiYWRtaW5AZmFpcmdyb3VuZC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjQwMTcwMTUsImV4cCI6MTc2NDEwMzQxNX0.lnUQYftSOo-o8i9kR718-pQuDqfE28fq4TlheUC7igU",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbi1maXhlZC1pZCIsImVtYWlsIjoiYWRtaW5AZmFpcmdyb3VuZC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjQzOTc2OTMsImV4cCI6MTc2NDQ4NDA5M30.yJiWjStuexJbgCNbC1mSZsDGyu2wUKw50lXxq1Ft4_g",
       },
       EndPoints.shippingCompanies,
     );
   }
 
-  Future<Response> createStore({required Map<String, dynamic> data}) async {
-    return await apiConsumer.post(EndPoints.createStore, data: data);
+  Future<Response> setupMerchantBasicInfo({
+    required Map<String, dynamic> data,
+    required String merchantId,
+  }) async {
+    return await apiConsumer.post(
+      "${EndPoints.merchantOnboarding}/$merchantId/store",
+      data: data,
+    );
+  }
+
+  Future<Response> setupMerchantSocialMedia({
+    required Map<String, dynamic> data,
+    required String merchantId,
+  }) async {
+    return await apiConsumer.post(
+      "${EndPoints.merchantOnboarding}/$merchantId/store/social",
+      data: data,
+    );
+  }
+
+  Future<Response> setupMerchantBankingInfo({
+    required Map<String, dynamic> data,
+    required String merchantId,
+  }) async {
+    return await apiConsumer.post(
+      "${EndPoints.merchantOnboarding}/$merchantId/banking",
+      data: data,
+    );
+  }
+
+  Future<Response> setupMerchantImages({
+    required FormData data,
+    required String merchantId,
+  }) async {
+    return await apiConsumer.post(
+      "${EndPoints.merchantOnboarding}/$merchantId/store/media",
+      data: data,
+    );
   }
 }

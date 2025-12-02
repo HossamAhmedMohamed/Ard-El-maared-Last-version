@@ -10,11 +10,14 @@ class CreateStoreCubit extends Cubit<CreateStoreState> {
   CreateStoreCubit(this.merchantAuthRepo) : super(CreateStoreInitial());
   final MerchantAuthRepo merchantAuthRepo;
 
-  final merchantId = sl<SecureCacheHelper>().getData(key: 'merchantId');
-  Future<void> createStore(Map<String, dynamic> data) async {
+  Future<void> setupMerchantBasicInfo(Map<String, dynamic> data) async {
+    final merchantId = await sl<SecureCacheHelper>().getData(key: 'merchantId');
     if (isClosed) return;
     emit(CreateStoreLoading());
-    final result = await merchantAuthRepo.createStore(data: data);
+    final result = await merchantAuthRepo.setupMerchantBasicInfo(
+      data: data,
+      merchantId: merchantId ?? "",
+    );
     if (isClosed) return;
     result.fold(
       (l) => emit(CreateStoreError(l)),

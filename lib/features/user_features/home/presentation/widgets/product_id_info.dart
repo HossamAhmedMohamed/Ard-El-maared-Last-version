@@ -1,10 +1,8 @@
-import 'package:ardualmuearid/config/widgets/show_qr_code_dialog.dart';
+
 import 'package:ardualmuearid/core/utils/app_colors.dart';
-import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class ProductIdInfo extends StatelessWidget {
   const ProductIdInfo({super.key, required this.productName, required this.discountPrice, required this.originalPrice, required this.currency, required this.avgRating, required this.ratingCount});

@@ -3,13 +3,34 @@ import 'package:ardualmuearid/config/widgets/custom_elevated_button.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/logic/cubit/setup_merchant_banking_info_cubit/setup_merchant_banking_info_cubit.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 
-class MerchantRegisterThirdPage extends StatelessWidget {
-  const MerchantRegisterThirdPage({super.key});
+class MerchantBankingInfo extends StatefulWidget {
+  const MerchantBankingInfo({super.key});
+
+  @override
+  State<MerchantBankingInfo> createState() => _MerchantBankingInfoState();
+}
+
+class _MerchantBankingInfoState extends State<MerchantBankingInfo> {
+  final formKey = GlobalKey<FormState>();
+  final TextEditingController bankNameController = TextEditingController();
+  final TextEditingController accountNumberController = TextEditingController();
+  final TextEditingController ibanController = TextEditingController();
+
+  @override
+  void dispose() {
+    bankNameController.dispose();
+    accountNumberController.dispose();
+    ibanController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +119,7 @@ class MerchantRegisterThirdPage extends StatelessWidget {
 
                                   FittedBox(
                                     child: Text(
-                                      "3-  ادخل بيانات الحساب البنكي 🏦 ",
+                                      "5-  ادخل بيانات الحساب البنكي 🏦 ",
                                       style: AppStyle.styleBold22(context),
                                     ),
                                   ),
@@ -128,56 +149,124 @@ class MerchantRegisterThirdPage extends StatelessWidget {
                                             CrossAxisAlignment.start,
                                         children: [
                                           // Email Field
-                                          const BuildFormLabeled(
+                                          BuildFormLabeled(
+                                            controller: bankNameController,
                                             label: "تحديد البنك",
                                             hintText: "اختر البنك",
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return 'يرجى ادخال اسم البنك';
+                                              }
+                                              return null;
+                                            },
                                           ),
                                           SizedBox(height: 25.h),
 
-                                          const BuildFormLabeled(
+                                          BuildFormLabeled(
+                                            controller: accountNumberController,
                                             label: "رقم الحساب",
                                             hintText:
                                                 "ادخل رقم حسابك  المكون من 16 رقم",
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return 'يرجى ادخال رقم الحساب';
+                                              }
+                                              return null;
+                                            },
                                           ),
                                           SizedBox(height: 25.h),
 
-                                          const BuildFormLabeled(
+                                          BuildFormLabeled(
+                                            controller: ibanController,
                                             label: " رقم IBAN",
                                             hintText: "ادخل رقم IBAN",
+                                            validator: (value) {
+                                              if (value == null ||
+                                                  value.isEmpty) {
+                                                return 'يرجى ادخال رقم IBAN';
+                                              }
+                                              return null;
+                                            },
                                           ),
                                           SizedBox(height: 25.h),
 
-                                          CustomElevatedButton(
-                                            verticalPadding: 12.h,
-                                            gradient: const LinearGradient(
-                                              colors: [
-                                                AppColors.accentBlue,
-                                                AppColors.accentBlue,
-                                              ],
-                                            ),
-                                            child: Row(
-                                              children: [
-                                                Text(
-                                                   "الخطوة التالي",
-                                                  style:
-                                                      AppStyle.styleSemiBold20(
-                                                        context,
-                                                      ).copyWith(
-                                                        color: AppColors.white,
+                                          BlocConsumer<
+                                            SetupMerchantBankingInfoCubit,
+                                            SetupMerchantBankingInfoState
+                                          >(
+                                            listener: (context, state) {
+                                              if (state
+                                                  is SetupMerchantBankingInfoSuccess) {
+                                                GoRouter.of(context).go(
+                                                  AppRouter
+                                                      .merchantImagesAndSocialMedia,
+                                                );
+                                              }
+
+                                              if (state is SetupMerchantBankingInfoError) {
+                                                Fluttertoast.showToast(
+                                                  msg: state.error.message,
+                                                  toastLength:
+                                                      Toast.LENGTH_LONG,
+                                                  gravity:
+                                                      ToastGravity.TOP,
+                                                  backgroundColor:
+                                                      Colors.red,
+                                                  textColor: Colors.white,
+                                                );
+                                              }
+                                            },
+                                            builder: (context, state) {
+                                              return CustomElevatedButton(
+                                                verticalPadding: 12.h,
+                                                gradient: const LinearGradient(
+                                                  colors: [
+                                                    AppColors.accentBlue,
+                                                    AppColors.accentBlue,
+                                                  ],
+                                                ),
+                                                child:
+                                                    state
+                                                        is SetupMerchantBankingInfoLoading
+                                                    ? SizedBox(
+                                                        width: 20.w,
+                                                        height: 20.h,
+                                                        child:
+                                                            const CircularProgressIndicator(
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
+                                                      )
+                                                    : Row(
+                                                        children: [
+                                                          Text(
+                                                            "الخطوة التالي",
+                                                            style:
+                                                                AppStyle.styleSemiBold20(
+                                                                  context,
+                                                                ).copyWith(
+                                                                  color:
+                                                                      AppColors
+                                                                          .white,
+                                                                ),
+                                                          ),
+                                                          SizedBox(width: 10.w),
+                                                          Icon(
+                                                            color: Colors.white,
+                                                            Icons
+                                                                .arrow_forward_ios,
+                                                            size: 20.sp,
+                                                          ),
+                                                        ],
                                                       ),
-                                                ),
-                                                SizedBox(width: 10.w),
-                                                Icon(
-                                                  color: Colors.white,
-                                                  Icons.arrow_forward_ios,
-                                                  size: 20.sp,
-                                                ),
-                                              ],
-                                            ),
-                                            onPressed: () {
-                                              GoRouter.of(context).push(
-                                                AppRouter
-                                                    .chooseDeliveryCompanyScreen,
+                                                onPressed: () {
+                                                  GoRouter.of(context).push(
+                                                    AppRouter
+                                                        .chooseDeliveryCompanyScreen,
+                                                  );
+                                                },
                                               );
                                             },
                                           ),

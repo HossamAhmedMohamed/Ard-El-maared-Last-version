@@ -13,7 +13,7 @@ class AppRouter {
   static const String merchantRegisterFirstPage = '/merchantRegisterFirstPage';
   static const String merchantCreateStore =
       '/merchantCreateStore';
-  static const String merchantRegisterThirdPage = '/merchantRegisterThirdPage';
+  static const String merchantBankingInfo = '/merchantRegisterThirdPage';
   static const String pendingMerchantRegisterScreen =
       '/pendingMerchantregister';
   static const String selectingFromBottomNavBar = '/selectingFromBottomNavBar';
@@ -124,4 +124,6 @@ class AppRouter {
   static const String showSingleBrand = '/showSingleBrand';
 
   static const String storeTrialType = '/storeTrialType';
+
+  static const String merchantImagesAndSocialMedia = '/merchantImagesAndSocialMedia';
 }

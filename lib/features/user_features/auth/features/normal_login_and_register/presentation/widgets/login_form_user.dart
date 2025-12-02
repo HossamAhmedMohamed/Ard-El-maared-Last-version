@@ -4,7 +4,6 @@ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/logic/cubit/login_cubit/login_cubit.dart';
 import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/privacy_policy.dart';
-import 'package:ardualmuearid/features/user_features/auth/features/normal_login_and_register/presentation/widgets/social_selection.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -101,13 +100,13 @@ class _LoginFormUserState extends State<LoginFormUser> {
                 );
               }
               if (state is LoginSuccess) {
-                if (state.data.role == "celebrity") {
-                    GoRouter.of(context).go(AppRouter.promoterSelectingFromBottomNavBar);
-                }
-                else{
+                if (state.data.role == "merchant") {
+                  GoRouter.of(
+                    context,
+                  ).go(AppRouter.merchantSelectingFromBottomNavBar);
+                } else {
                   GoRouter.of(context).go(AppRouter.selectingFromBottomNavBar);
                 }
-                
               }
             },
             builder: (context, state) {

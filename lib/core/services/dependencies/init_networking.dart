@@ -2,6 +2,7 @@ import 'package:ardualmuearid/core/api/api_consumer.dart';
 import 'package:ardualmuearid/core/api/dio_consumer.dart';
 import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/data/data_source/merchant_auth_somte_data_source.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/data_source/products_merchant_remote_data_source.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/auth_promoter/data/data_source/auth_promote_remote_data_source.dart';
 import 'package:ardualmuearid/features/promoter_and_famous_features/tarweeg_promoter/data/data_source/tarweeg_promoter_remote_data_source.dart';
 import 'package:ardualmuearid/features/user_features/advertisement/data/data_source/remote_data_source.dart';
@@ -79,5 +80,9 @@ Future<void> initNetworking() async {
 
   sl.registerLazySingleton<MerchantAuthSomteDataSource>(
     () => MerchantAuthSomteDataSource(apiConsumer: sl()),
+  );
+
+  sl.registerLazySingleton<ProductsMerchantRemoteDataSource>(
+    () => ProductsMerchantRemoteDataSource(apiConsumer: sl()),
   );
 }

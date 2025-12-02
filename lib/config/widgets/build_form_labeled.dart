@@ -14,7 +14,9 @@ class BuildFormLabeled extends StatelessWidget {
     this.isShownIcon,
     this.style, this.validator, this.onChanged,
     this.maxLines,
-    this.obscureText
+    this.obscureText,
+    this.keyboardType,
+
 
   });
   final TextStyle? style;
@@ -27,6 +29,7 @@ class BuildFormLabeled extends StatelessWidget {
   final Function(String)? onChanged;
   final bool? obscureText;
   final int? maxLines;
+  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +64,7 @@ class BuildFormLabeled extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         CustomTextFormField(
-          
+          keyboardType: keyboardType,
           maxLines: maxLines,
           suffixIcon: suffixIcon,
           onChanged: onChanged,

@@ -39,23 +39,23 @@ class _EditPersonalInformationScreenState
     extends State<EditPersonalInformationScreen> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
+  // final TextEditingController emailController = TextEditingController();
 
   late String currentFullName;
   late String currentPhone;
-  late String currentEmail;
+  // late String currentEmail;
   late String currentPhoto;
 
   @override
   void initState() {
     currentFullName = widget.fullName;
     currentPhone = widget.phone;
-    currentEmail = widget.email;
+    // currentEmail = widget.email;
     currentPhoto = widget.photo ?? "";
 
     nameController.text = currentFullName;
     phoneController.text = currentPhone;
-    emailController.text = currentEmail;
+    // emailController.text = currentEmail;
     super.initState();
   }
 
@@ -151,8 +151,8 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
     bool hasChanged =
         (nameController.text.isNotEmpty &&
             nameController.text != currentFullName) ||
-        (emailController.text.isNotEmpty &&
-            emailController.text != currentEmail) ||
+        // (emailController.text.isNotEmpty &&
+        //     emailController.text != currentEmail) ||
         (phoneController.text.isNotEmpty &&
             phoneController.text != currentPhone);
 
@@ -165,7 +165,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
   void dispose() {
     nameController.dispose();
     phoneController.dispose();
-    emailController.dispose();
+    // emailController.dispose();
     super.dispose();
   }
 
@@ -360,31 +360,31 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
 
                   SizedBox(height: 25.h),
 
-                  Row(
-                    children: [
-                      Text(
-                        "البريد الالكتروني",
-                        style: AppStyle.styleRegular14(
-                          context,
-                        ).copyWith(color: Colors.black),
-                      ),
+                  // Row(
+                  //   children: [
+                  //     Text(
+                  //       "البريد الالكتروني",
+                  //       style: AppStyle.styleRegular14(
+                  //         context,
+                  //       ).copyWith(color: Colors.black),
+                  //     ),
 
-                      SizedBox(width: 15.w),
+                  //     SizedBox(width: 15.w),
 
-                      SvgPicture.asset(Assets.imagesEditInfo),
-                    ],
-                  ),
+                  //     SvgPicture.asset(Assets.imagesEditInfo),
+                  //   ],
+                  // ),
 
-                  SizedBox(height: 8.h),
+                  // SizedBox(height: 8.h),
 
-                  CustomTextFormField(
-                    controller: emailController,
-                    onChanged: (value) {
-                      checkIfValuesChanged();
-                    },
-                  ),
+                  // CustomTextFormField(
+                  //   controller: emailController,
+                  //   onChanged: (value) {
+                  //     checkIfValuesChanged();
+                  //   },
+                  // ),
 
-                  SizedBox(height: 25.h),
+                  // SizedBox(height: 25.h),
 
                   Row(
                     children: [
@@ -416,7 +416,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
                     listener: (context, state) {
                       if (state is UpdateProfileLoaded) {
                         currentFullName = nameController.text;
-                        currentEmail = emailController.text;
+                        // currentEmail = emailController.text;
                         currentPhone = phoneController.text;
 
                         setState(() {
@@ -454,7 +454,7 @@ Widget _buildDialogContent(BuildContext context, UploadProfilePhotoCubit cubit) 
                                     .read<UpdateProfileCubit>()
                                     .updateProfile({
                                       "username": nameController.text,
-                                      "email": emailController.text,
+                                      // "email": emailController.text,
                                       "phone": phoneController.text,
                                     });
                               },

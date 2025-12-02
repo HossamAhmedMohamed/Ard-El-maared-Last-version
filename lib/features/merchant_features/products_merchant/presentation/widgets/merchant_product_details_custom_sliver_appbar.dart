@@ -11,6 +11,7 @@ class MerchantProductDetailsCustomSliverAppBar extends StatelessWidget {
   const MerchantProductDetailsCustomSliverAppBar({super.key, this.title, this.leading});
   final String? title;
   final Widget? leading;
+  
   @override
   Widget build(BuildContext context) {
     return CustomSliverAppBar(

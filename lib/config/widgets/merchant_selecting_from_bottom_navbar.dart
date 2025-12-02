@@ -1,10 +1,10 @@
  
 import 'package:ardualmuearid/config/widgets/merchant_bottom_nav_bar.dart';
-import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/orders_screen_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/platform_merchant/presentation/screens/platform_screen_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/products_merchant.dart';
 import 'package:ardualmuearid/features/merchant_features/profile_merchant/presentation/screens/profile_screen_merchant.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
 class MerchantSelectingFromBottomNavBar extends StatefulWidget {
@@ -28,7 +28,7 @@ class _MerchantSelectingFromBottomNavBarState extends State<MerchantSelectingFro
   List<Widget> screens = const [
     PlatformScreenMerchant(),
     ProductsMerchant(),
-    HomeMerchantScreen(),
+    HomeScreen(),
     OrdersScreenMerchant(),
     ProfileScreenMerchant(),
     // ReelsScreen(),

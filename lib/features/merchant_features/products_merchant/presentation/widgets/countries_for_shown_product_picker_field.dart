@@ -1,11 +1,22 @@
+// lib/features/products/presentation/widgets/countries_for_shown_product_picker_field.dart
+
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CountriesForShownProductPickerField extends StatefulWidget {
-  const CountriesForShownProductPickerField({super.key, this.label});
   final String? label;
+  final List<String> initialCountryCodes;
+  final Function(List<String> countryCodes) onCountriesChanged;
+
+  const CountriesForShownProductPickerField({
+    super.key,
+    this.label,
+    this.initialCountryCodes = const [],
+    required this.onCountriesChanged,
+  });
+
   @override
   State<CountriesForShownProductPickerField> createState() =>
       _CountriesForShownProductPickerFieldState();
@@ -14,31 +25,77 @@ class CountriesForShownProductPickerField extends StatefulWidget {
 class _CountriesForShownProductPickerFieldState
     extends State<CountriesForShownProductPickerField> {
   final List<Map<String, String>> availableCountries = [
-    {'name': 'الأردن', 'code': '+962', 'flag': '🇯🇴'},
-    {'name': 'الإمارات', 'code': '+971', 'flag': '🇦🇪'},
-    {'name': 'البحرين', 'code': '+973', 'flag': '🇧🇭'},
-    {'name': 'الجزائر', 'code': '+213', 'flag': '🇩🇿'},
-    {'name': 'السعودية', 'code': '+966', 'flag': '🇸🇦'},
-    {'name': 'العراق', 'code': '+964', 'flag': '🇮🇶'},
-    {'name': 'المغرب', 'code': '+212', 'flag': '🇲🇦'},
-    {'name': 'مصر', 'code': '+20', 'flag': '🇪🇬'},
-    {'name': 'تونس', 'code': '+216', 'flag': '🇹🇳'},
-    {'name': 'سوريا', 'code': '+963', 'flag': '🇸🇾'},
-    {'name': 'عُمان', 'code': '+968', 'flag': '🇴🇲'},
-    {'name': 'فلسطين', 'code': '+970', 'flag': '🇵🇸'},
-    {'name': 'قطر', 'code': '+974', 'flag': '🇶🇦'},
-    {'name': 'الكويت', 'code': '+965', 'flag': '🇰🇼'},
-    {'name': 'لبنان', 'code': '+961', 'flag': '🇱🇧'},
+    {'name': 'الأردن', 'code': 'JO', 'phone': '+962', 'flag': '🇯🇴'},
+    {'name': 'الإمارات', 'code': 'AE', 'phone': '+971', 'flag': '🇦🇪'},
+    {'name': 'البحرين', 'code': 'BH', 'phone': '+973', 'flag': '🇧🇭'},
+    {'name': 'الجزائر', 'code': 'DZ', 'phone': '+213', 'flag': '🇩🇿'},
+    {'name': 'السعودية', 'code': 'SA', 'phone': '+966', 'flag': '🇸🇦'},
+    {'name': 'العراق', 'code': 'IQ', 'phone': '+964', 'flag': '🇮🇶'},
+    {'name': 'المغرب', 'code': 'MA', 'phone': '+212', 'flag': '🇲🇦'},
+    {'name': 'مصر', 'code': 'EG', 'phone': '+20', 'flag': '🇪🇬'},
+    {'name': 'تونس', 'code': 'TN', 'phone': '+216', 'flag': '🇹🇳'},
+    {'name': 'سوريا', 'code': 'SY', 'phone': '+963', 'flag': '🇸🇾'},
+    {'name': 'عُمان', 'code': 'OM', 'phone': '+968', 'flag': '🇴🇲'},
+    {'name': 'فلسطين', 'code': 'PS', 'phone': '+970', 'flag': '🇵🇸'},
+    {'name': 'قطر', 'code': 'QA', 'phone': '+974', 'flag': '🇶🇦'},
+    {'name': 'الكويت', 'code': 'KW', 'phone': '+965', 'flag': '🇰🇼'},
+    {'name': 'لبنان', 'code': 'LB', 'phone': '+961', 'flag': '🇱🇧'},
+    {'name': 'ليبيا', 'code': 'LY', 'phone': '+218', 'flag': '🇱🇾'},
+    {'name': 'اليمن', 'code': 'YE', 'phone': '+967', 'flag': '🇾🇪'},
+    {'name': 'السودان', 'code': 'SD', 'phone': '+249', 'flag': '🇸🇩'},
+    {'name': 'الصومال', 'code': 'SO', 'phone': '+252', 'flag': '🇸🇴'},
+    {'name': 'جيبوتي', 'code': 'DJ', 'phone': '+253', 'flag': '🇩🇯'},
+    {'name': 'موريتانيا', 'code': 'MR', 'phone': '+222', 'flag': '🇲🇷'},
+    {'name': 'جزر القمر', 'code': 'KM', 'phone': '+269', 'flag': '🇰🇲'},
   ];
 
   List<Map<String, String>> selectedCountries = [];
 
+  @override
+  void initState() {
+    super.initState();
+    _initializeSelectedCountries();
+  }
+
+  void _initializeSelectedCountries() {
+    if (widget.initialCountryCodes.isNotEmpty) {
+      selectedCountries = availableCountries
+          .where((country) => widget.initialCountryCodes.contains(country['code']))
+          .toList();
+    }
+  }
+
+  /// Returns list of selected country codes (e.g., ['JO', 'AE', 'SA'])
   List<String> getSelectedCountryCodes() {
     return selectedCountries.map((country) => country['code']!).toList();
   }
 
+  /// Returns list of selected country names (e.g., ['الأردن', 'الإمارات', 'السعودية'])
   List<String> getSelectedCountryNames() {
     return selectedCountries.map((country) => country['name']!).toList();
+  }
+
+  /// Returns list of selected country phone codes (e.g., ['+962', '+971', '+966'])
+  List<String> getSelectedPhoneCodes() {
+    return selectedCountries.map((country) => country['phone']!).toList();
+  }
+
+  void _updateSelectedCountries() {
+    widget.onCountriesChanged(getSelectedCountryCodes());
+  }
+
+  void _addCountry(Map<String, String> country) {
+    setState(() {
+      selectedCountries.add(country);
+      _updateSelectedCountries();
+    });
+  }
+
+  void _removeCountry(Map<String, String> country) {
+    setState(() {
+      selectedCountries.remove(country);
+      _updateSelectedCountries();
+    });
   }
 
   @override
@@ -46,13 +103,29 @@ class _CountriesForShownProductPickerFieldState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          widget.label ?? "اختر الدول التي تريد ان يظهر المنتج بها",
-          style: AppStyle.styleRegular14(
-            context,
-          ).copyWith(fontWeight: FontWeight.w500, color: Colors.black),
+        // Label
+        Row(
+          children: [
+            Text(
+              widget.label ?? "اختر الدول التي تريد أن يظهر المنتج بها",
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(width: 5.w),
+            Text(
+              '*',
+              style: AppStyle.styleRegular14(context).copyWith(
+                fontWeight: FontWeight.w500,
+                color: AppColors.primaryColor,
+              ),
+            ),
+          ],
         ),
         SizedBox(height: 8.h),
+
+        // Country Selector
         Container(
           padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
           width: double.infinity,
@@ -69,7 +142,14 @@ class _CountriesForShownProductPickerFieldState
                     runSpacing: 8.h,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      if (selectedCountries.isNotEmpty) ...[
+                      if (selectedCountries.isEmpty) ...[
+                        Text(
+                          'اختر الدول',
+                          style: AppStyle.styleRegular14(context).copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ] else ...[
                         ...selectedCountries.map((country) {
                           return Container(
                             padding: EdgeInsets.symmetric(
@@ -82,26 +162,22 @@ class _CountriesForShownProductPickerFieldState
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
                                   country['flag']!,
                                   style: TextStyle(fontSize: 16.sp),
                                 ),
-                                SizedBox(width: 4.w),
+                                SizedBox(width: 6.w),
                                 Text(
                                   country['name']!,
-                                  style: AppStyle.styleRegular14(
-                                    context,
-                                  ).copyWith(color: const Color(0xFF3F3F50)),
+                                  style: AppStyle.styleRegular14(context)
+                                      .copyWith(
+                                    color: const Color(0xFF3F3F50),
+                                  ),
                                 ),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: 6.w),
                                 GestureDetector(
-                                  onTap: () {
-                                    setState(() {
-                                      selectedCountries.remove(country);
-                                    });
-                                  },
+                                  onTap: () => _removeCountry(country),
                                   child: Icon(
                                     Icons.close,
                                     size: 16.sp,
@@ -112,18 +188,14 @@ class _CountriesForShownProductPickerFieldState
                             ),
                           );
                         }),
-                        Icon(
-                          Icons.add,
-                          color: const Color(0xFF8A8AA3),
-                          size: 20.sp,
-                        ),
+                        if (selectedCountries.length <
+                            availableCountries.length)
+                          Icon(
+                            Icons.add,
+                            color: const Color(0xFF8A8AA3),
+                            size: 20.sp,
+                          ),
                       ],
-                      Text(
-                        'اختر الدول',
-                        style: AppStyle.styleRegular14(
-                          context,
-                        ).copyWith(color: Colors.black),
-                      ),
                     ],
                   ),
                 ),
@@ -138,57 +210,50 @@ class _CountriesForShownProductPickerFieldState
             itemBuilder: (context) {
               return availableCountries.map((country) {
                 bool isSelected = selectedCountries.any(
-                  (element) => element['name'] == country['name'],
+                  (element) => element['code'] == country['code'],
                 );
                 return PopupMenuItem<Map<String, String>>(
+                  enabled: !isSelected,
                   value: country,
-                  child: Row(
-                    children: [
-                      Text(country['flag']!, style: TextStyle(fontSize: 20.sp)),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: Text(
-                          country['name']!,
-                          style: AppStyle.styleRegular13(
-                            context,
-                          ).copyWith(color: Colors.black),
+                  child: Opacity(
+                    opacity: isSelected ? 0.5 : 1.0,
+                    child: Row(
+                      children: [
+                        Text(
+                          country['flag']!,
+                          style: TextStyle(fontSize: 20.sp),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      if (isSelected)
-                        Icon(
-                          Icons.check,
-                          color: AppColors.accentBlue,
-                          size: 20.sp,
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Text(
+                            country['name']!,
+                            style: AppStyle.styleRegular13(context)
+                                .copyWith(
+                              color: Colors.black,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
-                    ],
+                        SizedBox(width: 8.w),
+                        if (isSelected)
+                          Icon(
+                            Icons.check_circle,
+                            color: AppColors.accentBlue,
+                            size: 20.sp,
+                          ),
+                      ],
+                    ),
                   ),
                 );
               }).toList();
             },
             onSelected: (Map<String, String> country) {
-              setState(() {
-                bool isAlreadySelected = selectedCountries.any(
-                  (element) => element['name'] == country['name'],
-                );
-
-                if (!isAlreadySelected) {
-                  selectedCountries.add(country);
-                }
-              });
+              _addCountry(country);
             },
           ),
         ),
 
-        // يمكنك إلغاء التعليق لاختبار النتائج
-        // const SizedBox(height: 16),
-        // ElevatedButton(
-        //   onPressed: () {
-        //     log('Selected Country Codes: ${getSelectedCountryCodes()}');
-        //     log('Selected Country Names: ${getSelectedCountryNames()}');
-        //   },
-        //   child: const Text('عرض الدول المختارة'),
-        // ),
+       
       ],
     );
   }

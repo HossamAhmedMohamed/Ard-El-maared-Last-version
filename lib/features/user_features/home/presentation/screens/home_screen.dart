@@ -8,6 +8,7 @@ import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cub
 import 'package:ardualmuearid/features/user_features/favourite/presentation/logic/cubit/get_wish_list_cubit/get_wish_list_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/data/repository/home_repository.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/add_or_remove_or_check_wish_list_cubit/add_or_remove_from_wishlist_cubit.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/get_all_sub_categories_cubit/get_all_sub_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_brands_cubit/home_brands_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_categories_cubit/home_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/logic/cubit/home_products_cubit/products_home_cubit.dart';
@@ -36,6 +37,10 @@ class HomeScreen extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => HomeBrandsCubit(sl<HomeRepository>()),
+        ),
+
+        BlocProvider(
+          create: (context) => GetAllSubCategoriesCubit(sl<HomeRepository>()),
         ),
 
         BlocProvider(
@@ -69,6 +74,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
     context.read<ProductsHomeCubit>().getProducts();
     context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
     context.read<GetCartItemsCubit>().getCartItems();
+    context.read<GetAllSubCategoriesCubit>().getAllSubCategories();
     super.initState();
   }
 
@@ -84,6 +90,7 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
         context.read<ProductsHomeCubit>().getProducts();
         context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
         context.read<GetCartItemsCubit>().getCartItems();
+        context.read<GetAllSubCategoriesCubit>().getAllSubCategories();
       },
       child: CustomScrollView(
         slivers: [

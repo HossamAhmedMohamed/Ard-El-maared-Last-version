@@ -151,11 +151,11 @@ class _VariationsWidgetState extends State<VariationsWidget> {
       onTap: isEnabled
           ? () {
               setState(() {
-              if (isSelected) {
-                _selectedSize = null;
-              } else {
-                _selectedSize = variation;
-              }
+                if (isSelected) {
+                  _selectedSize = null;
+                } else {
+                  _selectedSize = variation;
+                }
               });
 
               widget.onSizeSelected!(_selectedSize);

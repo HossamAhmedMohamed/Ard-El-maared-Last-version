@@ -1,13 +1,14 @@
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductPrice extends StatelessWidget {
   const ProductPrice({
-    super.key,
+    super.key, required this.product,
   });
-
+  final MerchantSingleProductModel product;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -41,7 +42,7 @@ class ProductPrice extends StatelessWidget {
               children: [
                 Text(
                   textDirection: TextDirection.ltr,
-                  "30 RS",
+                  product.discountedPrice.toString(),
                   style: AppStyle.styleRegular16(context).copyWith(
                     color: AppColors.accentBlue,
                     fontWeight: FontWeight.w700,
@@ -52,7 +53,7 @@ class ProductPrice extends StatelessWidget {
     
                 Text(
                   textDirection: TextDirection.ltr,
-                  "42 RS",
+                  product.price.toString(),
                   style: AppStyle.styleRegular13(context).copyWith(
                     color: const Color(0xFFB0B0B0),
                     fontWeight: FontWeight.w600,
