@@ -10,10 +10,14 @@ class GetShippingCompainesCubit extends Cubit<GetShippingCompainesState> {
     : super(GetShippingCompainesInitial());
   final MerchantAuthRepo merchantAuthRepo;
 
-  Future<void> getShippingCompaines() async {
+  Future<void> getShippingCompaines(
+      { required String countryCode})
+   async {
     if (isClosed) return;
     emit(GetShippingCompainesLoading());
-    final result = await merchantAuthRepo.getAllShippingcompaines();
+    final result = await merchantAuthRepo.getAllShippingcompaines(
+      countryCode: countryCode,
+    );
     if (isClosed) return;
     result.fold(
       (l) => emit(GetShippingCompainesError(l)),

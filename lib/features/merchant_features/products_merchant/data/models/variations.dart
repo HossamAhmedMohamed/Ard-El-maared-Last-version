@@ -1,46 +1,46 @@
-// lib/features/products/data/models/product_variation_model.dart
+// // lib/features/products/data/models/product_variation_model.dart
 
-class ProductVariation {
-  final String type; 
-  final String value; 
-  final String? code; 
-  final double price;
-  final int quantity;
+// class ProductVariationModel {
+//   final String type; 
+//   final String value; 
+//   final String? code; 
+//   final double price;
+//   final int quantity;
  
 
-  ProductVariation({
-    required this.type,
-    required this.value,
-    this.code,
-    required this.price,
-    required this.quantity,
+//   ProductVariationModel({
+//     required this.type,
+//     required this.value,
+//     this.code,
+//     required this.price,
+//     required this.quantity,
  
-  });
+//   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'type': type,
-      'value': value,
-      if (code != null) 'code': code,
-      'price': price,
-      'quantity': quantity,
-    };
-  }
+//   Map<String, dynamic> toJson() {
+//     return {
+//       'type': type,
+//       'value': value,
+//       if (code != null) 'code': code,
+//       'price': price,
+//       'quantity': quantity,
+//     };
+//   }
 
-  ProductVariation copyWith({
-    String? type,
-    String? value,
-    String? code,
-    double? price,
-    int? quantity,
-    String? sku,
-  }) {
-    return ProductVariation(
-      type: type ?? this.type,
-      value: value ?? this.value,
-      code: code ?? this.code,
-      price: price ?? this.price,
-      quantity: quantity ?? this.quantity,
-    );
-  }
-}
+//   ProductVariationModel copyWith({
+//     String? type,
+//     String? value,
+//     String? code,
+//     double? price,
+//     int? quantity,
+//     String? sku,
+//   }) {
+//     return ProductVariationModel(
+//       type: type ?? this.type,
+//       value: value ?? this.value,
+//       code: code ?? this.code,
+//       price: price ?? this.price,
+//       quantity: quantity ?? this.quantity,
+//     );
+//   }
+// }

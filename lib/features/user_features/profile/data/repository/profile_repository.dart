@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/features/user_features/profile/data/models/profile_response_model/profile_response_model.dart';
@@ -20,6 +22,7 @@ class ProfileRepository {
       );
       return Right(profile);
     } catch (e) {
+      log(e.toString());
       return Left(ApiErrorHandler.handle(e));
     }
   }

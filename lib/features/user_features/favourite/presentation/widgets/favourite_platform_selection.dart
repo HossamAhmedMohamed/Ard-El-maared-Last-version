@@ -30,27 +30,26 @@ class _FavouritePlatformSelectionState
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: BlocBuilder<GetWishListCubit, GetWishListState>(
-        builder: (context, state) {
-          if (state is GetWishListLoading) {
-            return const PlatformOrProducSkeletonizerWidget();
+    return BlocBuilder<GetWishListCubit, GetWishListState>(
+      builder: (context, state) {
+        if (state is GetWishListLoading) {
+          return const SliverToBoxAdapter(child: PlatformOrProducSkeletonizerWidget());
+        }
+    
+        if (state is GetWishListSuccess) {
+          final wishListItems = state.wishListItems;
+    
+          if (wishListItems.isEmpty) {
+            return const SliverToBoxAdapter(child: EmptyFavouriteScreen(isPlatform: true));
           }
-
-          if (state is GetWishListSuccess) {
-            final wishListItems = state.wishListItems;
-
-            if (wishListItems.isEmpty) {
-              return const EmptyFavouriteScreen(isPlatform: true);
-            }
-            return Column(
+          return SliverToBoxAdapter(
+            child: Column(
               children: List.generate(wishListItems.length, (index) {
                 return Padding(
                   padding: EdgeInsets.only(bottom: 25.h),
                   child: Container(
                     decoration: getContainerBoxDecoration(),
-
+                
                     padding: EdgeInsets.symmetric(
                       horizontal: 10.w,
                       vertical: 10.h,
@@ -87,7 +86,7 @@ class _FavouritePlatformSelectionState
                             ),
                           ),
                         ),
-
+                
                         SizedBox(width: 12.w),
                         Expanded(
                           flex: 2,
@@ -119,7 +118,7 @@ class _FavouritePlatformSelectionState
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                           ),
-
+                
                                           Text(
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
@@ -137,7 +136,7 @@ class _FavouritePlatformSelectionState
                                         ],
                                       ),
                                     ),
-
+                
                                     Container(
                                       padding: EdgeInsets.all(4.r),
                                       decoration: BoxDecoration(
@@ -156,9 +155,9 @@ class _FavouritePlatformSelectionState
                                     ),
                                   ],
                                 ),
-
+                
                                 SizedBox(height: 5.h),
-
+                
                                 const Row(
                                   children: [
                                     Expanded(
@@ -184,14 +183,14 @@ class _FavouritePlatformSelectionState
                                                 color: const Color(0xFF484C52),
                                               ),
                                         ),
-
+                
                                         // SizedBox(width: 5.w),
                                         Icon(
                                           Icons.star,
                                           color: Colors.amber,
                                           size: 14.sp,
                                         ),
-
+                
                                         SizedBox(width: 4.w),
                                         Text(
                                           "(${wishListItems[index].product!.reviewCount}  تقييم)",
@@ -215,26 +214,28 @@ class _FavouritePlatformSelectionState
                   ),
                 );
               }),
-            );
-          }
-
-          if (state is GetWishListError) {
-            return Center(
+            ),
+          );
+        }
+    
+        if (state is GetWishListError) {
+          return SliverToBoxAdapter(
+            child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(state.error.icon, color: Colors.red, size: 50),
-
+                
                   SizedBox(height: 20.h),
                   Text(
                     state.error.message,
                     style: TextStyle(fontSize: 16.sp, color: Colors.red),
                     textAlign: TextAlign.center,
                   ),
-
+                
                   SizedBox(height: 10.h),
-
+                
                   ElevatedButton(
                     onPressed: () {
                       context.read<GetWishListCubit>().getWishList(
@@ -245,11 +246,11 @@ class _FavouritePlatformSelectionState
                   ),
                 ],
               ),
-            );
-          }
-          return const SizedBox();
-        },
-      ),
+            ),
+          );
+        }
+        return const SliverToBoxAdapter(child: SizedBox());
+      },
     );
   }
 }

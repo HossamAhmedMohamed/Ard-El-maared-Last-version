@@ -22,9 +22,13 @@ import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentat
 import 'package:ardualmuearid/features/merchant_features/home_merchant/presentation/screens/home_merchant_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/notification_merchant/presentation/screens/merchant_notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/orders_merchant/presentation/screens/order_details_merchant.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/data/repository/product_merchant_repository.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/create_merchant_product_cubit/create_merchant_product_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/delete_merchant_product_cubit/delete_merchant_product_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/get_merchant_products_cubit/get_merchant_products_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/merchant_single_product_cubit/merchant_single_product_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/update_merchant_product_cubit/update_merchant_product_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/add_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/edit_merchant_product_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/screens/merchant_product_details_screen.dart';
@@ -94,6 +98,7 @@ import 'package:ardualmuearid/features/user_features/categories/presentation/log
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/real_estates_cubit/real_estates_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/sub_categories_cubit/sub_categories_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/toggle_between_sub_categories_cubit/toggle_between_sub_categories_cubit.dart';
+import 'package:ardualmuearid/features/user_features/categories/presentation/screens/categories_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/products_by_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_estate_category_screen.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/screens/real_state_details_screen.dart';
@@ -121,6 +126,7 @@ import 'package:ardualmuearid/features/user_features/home/presentation/screens/p
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_all_brands.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_all_products.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/screens/show_single_brand.dart';
+import 'package:ardualmuearid/features/user_features/magazine/presentation/screens/magazine.dart';
 import 'package:ardualmuearid/features/user_features/notifications/presentation/screens/notification_screen.dart';
 import 'package:ardualmuearid/features/merchant_features/on_boarding_merchant/presentation/screens/merchant_on_boarding.dart';
 import 'package:ardualmuearid/features/user_features/on_boarding/presentation/screens/on_boarding_screen.dart';
@@ -129,6 +135,7 @@ import 'package:ardualmuearid/features/user_features/orders/data/models/orders_r
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/order_details.dart';
 import 'package:ardualmuearid/features/user_features/orders/presentation/screens/orders_screen.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/chat_screen.dart';
+import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/map_screen_with_platforms.dart';
 import 'package:ardualmuearid/features/user_features/platforms/presentation/screens/platform_details_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/data/repository/profile_repository.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/logic/cubit/update_profile_cubit/update_profile_cubit.dart';
@@ -139,11 +146,13 @@ import 'package:ardualmuearid/features/user_features/profile/presentation/screen
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/edit_personal_information_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/personal_info_screen.dart';
 import 'package:ardualmuearid/features/user_features/profile/presentation/screens/privacy_policy_screen.dart';
+import 'package:ardualmuearid/features/user_features/profile/presentation/screens/profile_screen.dart';
 import 'package:ardualmuearid/features/user_features/searching/data/repository/search_repository.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_estates_cubit/search_estates_cubit.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/logic/cubit/search_products_cubit/search_products_cubit.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_estates_screen.dart';
 import 'package:ardualmuearid/features/user_features/searching/presentation/screens/search_products_screen.dart';
+import 'package:ardualmuearid/features/user_features/wallet/presentation/screens/wallet_screen.dart';
 import 'package:ardualmuearid/main_production.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
@@ -156,7 +165,7 @@ class RouterGenerator {
   static GoRouter mainRouting = GoRouter(
     navigatorKey: navigatorKey,
     initialLocation: isLoggedInUser
-        ? AppRouter.merchantSelectingFromBottomNavBar
+        ? AppRouter.selectingFromBottomNavBar
         : AppRouter.onBoading,
     errorBuilder: (context, state) {
       return Scaffold(body: Center(child: Text(state.error.toString())));
@@ -329,6 +338,36 @@ class RouterGenerator {
               SetupMerchantBankingInfoCubit(sl<MerchantAuthRepo>()),
           child: const MerchantBankingInfo(),
         ),
+      ),
+
+      GoRoute(
+        path: AppRouter.profileScreen,
+        name: AppRouter.profileScreen,
+        builder: (context, state) => const ProfileScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.categories,
+        name: AppRouter.categories,
+        builder: (context, state) => const CategoriesScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.stores,
+        name: AppRouter.stores,
+        builder: (context, state) => const MapScreenWithPlatforms(),
+      ),
+
+        GoRoute(
+        path: AppRouter.wallet,
+        name: AppRouter.wallet,
+        builder: (context, state) => const WalletScreen(),
+      ),
+
+        GoRoute(
+        path: AppRouter.magazine,
+        name: AppRouter.magazine,
+        builder: (context, state) => const MagazineScreen(),
       ),
 
       GoRoute(
@@ -560,12 +599,20 @@ class RouterGenerator {
         name: AppRouter.merchantProductDetailsScreen,
         builder: (context, state) {
           final extra = state.extra as String;
-          return BlocProvider(
-            create: (context) =>
-                MerchantSingleProductCubit(sl<ProductMerchantRepository>()),
-            child:  MerchantProductDetailsScreen(
-              productId: extra,
-            ),
+          return MultiBlocProvider(
+            providers: [
+            
+              BlocProvider(
+                create: (context) =>
+                    DeleteMerchantProductCubit(sl<ProductMerchantRepository>()),
+              ),
+
+              BlocProvider(
+                create: (context) =>
+                    UpdateMerchantProductCubit(sl<ProductMerchantRepository>()),
+              ),
+            ],
+            child: MerchantProductDetailsScreen(productId: extra),
           );
         },
       ),
@@ -583,7 +630,22 @@ class RouterGenerator {
       GoRoute(
         path: AppRouter.editMerchantProductScreen,
         name: AppRouter.editMerchantProductScreen,
-        builder: (context, state) => const EditMerchantProductScreen(),
+        builder: (context, state) {
+          final extra = state.extra as MerchantSingleProductModel;
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (context) =>
+                    UpdateMerchantProductCubit(sl<ProductMerchantRepository>()),
+              ),
+                BlocProvider(
+                create: (context) =>
+                    DeleteMerchantProductCubit(sl<ProductMerchantRepository>()),
+              ),
+            ],
+            child: EditMerchantProductScreen(product: extra),
+          );
+        },
       ),
 
       GoRoute(

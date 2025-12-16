@@ -22,9 +22,15 @@ class MerchantAuthRepo {
   }
 
   Future<Either<ApiErrorModel, List<GetAllShippingCompainesResponseModel>>>
-  getAllShippingcompaines() async {
+  getAllShippingcompaines(
+    {
+      required String countryCode,
+    }
+  ) async {
     try {
-      final response = await remoteDataSource.getAllShippingcompaines();
+      final response = await remoteDataSource.getAllShippingcompaines(
+        countryCode: countryCode,
+      );
       return Right(
         (response.data as List)
             .map((e) => GetAllShippingCompainesResponseModel.fromJson(e))

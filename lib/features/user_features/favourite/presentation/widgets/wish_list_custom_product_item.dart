@@ -12,17 +12,17 @@ import 'package:skeletonizer/skeletonizer.dart';
 class WishListCustomProductItem extends StatelessWidget {
   const WishListCustomProductItem({
     super.key,
-    required this.wishListItems,
-    required this.index, required this.onTapOnIcon,
+    required this.item,  // ✅ تغيير من wishListItems و index
+    required this.onTapOnIcon,
   });
-  final List<WishListResponseModel> wishListItems;
-  final int index;
+  
+  final WishListResponseModel item;  // ✅ العنصر مباشرة
   final VoidCallback onTapOnIcon;
+  
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: getContainerBoxDecoration(),
-
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       child: Row(
         children: [
@@ -33,7 +33,7 @@ class WishListCustomProductItem extends StatelessWidget {
                 width: 101.w,
                 height: 101.h,
                 fit: BoxFit.cover,
-                imageUrl: wishListItems[index].product!.mainImage ?? "",
+                imageUrl: item.product?.mainImage ?? "",  // ✅ تغيير
                 imageBuilder: (context, imageProvider) => Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8.0),
@@ -75,7 +75,7 @@ class WishListCustomProductItem extends StatelessWidget {
                             Text(
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              wishListItems[index].product!.nameAr,
+                              item.product!.nameAr,  // ✅ تغيير
                               style: AppStyle.styleRegular14(context).copyWith(
                                 color: const Color(0xFF3F3D56),
                                 fontWeight: FontWeight.w500,
@@ -84,8 +84,7 @@ class WishListCustomProductItem extends StatelessWidget {
                             SizedBox(height: 3.h),
 
                             Text(
-                              wishListItems[index].product!.discountedPrice
-                                  .toString(),
+                              item.product!.discountedPrice.toString(),  // ✅ تغيير
                               style: AppStyle.styleRegular14(context).copyWith(
                                 color: AppColors.accentBlue,
                                 fontWeight: FontWeight.w500,
@@ -131,31 +130,23 @@ class WishListCustomProductItem extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            wishListItems[index].product!.avgRating.toString(),
+                            item.product!.avgRating.toString(),  // ✅ تغيير
                             style: AppStyle.styleRegular12(
                               context,
                             ).copyWith(color: const Color(0xFF484C52)),
                           ),
 
-                          // SizedBox(width: 5.w),
                           Icon(Icons.star, color: Colors.amber, size: 14.sp),
 
                           SizedBox(width: 4.w),
                           Text(
-                            "(${wishListItems[index].product!.reviewCount}  تقييم)",
+                            "(${item.product!.reviewCount}  تقييم)",  // ✅ تغيير
                             style: AppStyle.styleRegular12(
                               context,
                             ).copyWith(color: const Color(0xFFF9B023)),
                           ),
                         ],
                       ),
-
-                      // SvgPicture.asset(
-                      //   width: 29.w,
-                      //   height: 29.h,
-                      //   fit: BoxFit.contain,
-                      //   Assets.imagesAddToCart,
-                      // ),
                     ],
                   ),
                 ],

@@ -18,90 +18,132 @@ class FavouriteProductsSelection extends StatefulWidget {
 
 class _FavouriteProductsSelectionState
     extends State<FavouriteProductsSelection> {
+  // إضافة GlobalKey للـ AnimatedList
+  final GlobalKey<SliverAnimatedListState> _listKey = GlobalKey<SliverAnimatedListState>();
+  List<WishListResponseModel> localWishListItems = [];
+
   @override
   void initState() {
     context.read<GetWishListCubit>().getWishList(type: "PRODUCT");
     super.initState();
   }
 
-  List<WishListResponseModel> localWishListItems = [];
+  // Function للحذف مع Animation
+  Future<void> _removeItem(int index) async {
+    if (index < 0 || index >= localWishListItems.length) return;
+
+    final removedItem = localWishListItems[index];
+    final originalIndex = index;
+
+    // حذف العنصر من الـ list
+    setState(() {
+      localWishListItems.removeAt(index);
+    });
+
+    // تطبيق الـ animation
+    _listKey.currentState?.removeItem(
+      index,
+      (context, animation) => _buildRemovedItem(removedItem, animation),
+      duration: const Duration(milliseconds: 400),
+    );
+
+    // استدعاء API للحذف من الـ backend
+    try {
+      context.read<RemoveFromWishListCubit>().removeFromWishList(
+        id: removedItem.productId,
+        type: "product",
+      );
+    } catch (e) {
+      // في حالة حصول خطأ، نرجع العنصر
+      setState(() {
+        localWishListItems.insert(originalIndex, removedItem);
+      });
+      _listKey.currentState?.insertItem(
+        originalIndex,
+        duration: const Duration(milliseconds: 400),
+      );
+    }
+  }
+
+  Widget _buildRemovedItem(
+    WishListResponseModel item,
+    Animation<double> animation,
+  ) {
+    return SizeTransition(
+      sizeFactor: animation,
+      child: FadeTransition(
+        opacity: animation,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: 25.h),
+          child: WishListCustomProductItem(
+            item: item,
+            onTapOnIcon: () {},
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: BlocConsumer<GetWishListCubit, GetWishListState>(
-        listener: (context, state) {
-          if (state is GetWishListSuccess) {
-            setState(() {
-              localWishListItems = List.from(state.wishListItems);
-            });
-          }
-        },
-        builder: (context, state) {
-          if (state is GetWishListLoading) {
-            return const PlatformOrProducSkeletonizerWidget();
-          }
+    return BlocConsumer<GetWishListCubit, GetWishListState>(
+      listener: (context, state) {
+        if (state is GetWishListSuccess) {
+          setState(() {
+            localWishListItems = List.from(state.wishListItems);
+          });
+        }
+      },
+      builder: (context, state) {
+        if (state is GetWishListLoading) {
+          return const SliverToBoxAdapter(
+            child: PlatformOrProducSkeletonizerWidget(),
+          );
+        }
 
-          if (state is GetWishListSuccess) {
-            if (localWishListItems.isEmpty) {
-              return const EmptyFavouriteScreen(isPlatform: false);
-            }
-            return AnimatedSwitcher(
-              duration: const Duration(milliseconds: 400),
-              transitionBuilder: (child, animation) {
-                return FadeTransition(
-                  opacity: animation,
-                  child: SizeTransition(
-                    sizeFactor: animation,
-                    axisAlignment: 0.0,
-                    child: child,
-                  ),
-                );
-              },
-              child: Column(
-                // key: ValueKey(localWishListItems.length),
-                children: List.generate(localWishListItems.length, (index) {
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: 25.h),
-                    child: WishListCustomProductItem(
-                      index: index,
-                      wishListItems: localWishListItems,
-                      onTapOnIcon: () {
-                        context
-                            .read<RemoveFromWishListCubit>()
-                            .removeFromWishList(
-                              id: localWishListItems[index].productId,
-                              type: "product",
-                            );
-                        setState(() {
-                          localWishListItems.removeAt(index);
-                        });
-                      },
-                    ),
-                  );
-                }),
-              ),
+        if (state is GetWishListSuccess) {
+          if (localWishListItems.isEmpty) {
+            return const SliverToBoxAdapter(
+              child: EmptyFavouriteScreen(isPlatform: false),
             );
           }
 
-          if (state is GetWishListError) {
-            return Center(
+          return SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            sliver: SliverAnimatedList(
+              key: _listKey,
+              initialItemCount: localWishListItems.length,
+              itemBuilder: (context, index, animation) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 25.h),
+                    child: WishListCustomProductItem(
+                      item: localWishListItems[index], // ✅
+                      onTapOnIcon: () => _removeItem(index),
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        }
+
+        if (state is GetWishListError) {
+          return SliverToBoxAdapter(
+            child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Icon(state.error.icon, color: Colors.red, size: 50),
-
                   SizedBox(height: 20.h),
                   Text(
                     state.error.message,
                     style: TextStyle(fontSize: 16.sp, color: Colors.red),
                     textAlign: TextAlign.center,
                   ),
-
                   SizedBox(height: 10.h),
-
                   ElevatedButton(
                     onPressed: () {
                       context.read<GetWishListCubit>().getWishList(
@@ -112,11 +154,11 @@ class _FavouriteProductsSelectionState
                   ),
                 ],
               ),
-            );
-          }
-          return const SizedBox();
-        },
-      ),
+            ),
+          );
+        }
+        return const SliverToBoxAdapter(child: SizedBox());
+      },
     );
   }
 }

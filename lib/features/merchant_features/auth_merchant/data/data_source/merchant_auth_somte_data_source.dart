@@ -13,13 +13,12 @@ class MerchantAuthSomteDataSource {
     return await apiConsumer.post(EndPoints.registerMerchant, data: data);
   }
 
-  Future<Response> getAllShippingcompaines() async {
+  Future<Response> getAllShippingcompaines({
+    required String countryCode,
+  }) async {
     return await apiConsumer.get(
-      headers: {
-        "Authorization":
-            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbi1maXhlZC1pZCIsImVtYWlsIjoiYWRtaW5AZmFpcmdyb3VuZC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjQzOTc2OTMsImV4cCI6MTc2NDQ4NDA5M30.yJiWjStuexJbgCNbC1mSZsDGyu2wUKw50lXxq1Ft4_g",
-      },
-      EndPoints.shippingCompanies,
+     
+      "${EndPoints.shippingCompanies}/country/$countryCode",
     );
   }
 

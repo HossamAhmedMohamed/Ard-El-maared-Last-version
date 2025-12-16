@@ -24,7 +24,7 @@ class _AddProductSubCategoriesWidgetState
     extends State<AddProductSubCategoriesWidget> {
   String? subCategoryId;
   String? selectedsubCategoryName;
-  List<GetAllSubCategoriesModel>? categories;
+  List<GetAllSubCategoriesModel>? subCategories;
   bool isLoading = true;
 
   Future<List<GetAllSubCategoriesModel>?> getSubCategoriesFromCache() async {
@@ -59,8 +59,24 @@ class _AddProductSubCategoriesWidgetState
   Future<void> _loadsubCategories() async {
     final result = await getSubCategoriesFromCache();
     setState(() {
-      categories = result;
+      subCategories = result;
       isLoading = false;
+
+        if (subCategories != null && subCategories!.isNotEmpty) {
+        try {
+          final category = subCategories!.firstWhere(
+            (cat) => cat.id.toString() == widget.subCategoryController.text,
+          );
+          selectedsubCategoryName = category.name;
+          subCategoryId = widget.subCategoryController.text;
+        } catch (e) {
+          if (kDebugMode) {
+            log('Category not found: $e');
+          }
+          selectedsubCategoryName = null;
+          subCategoryId = null;
+        }
+      }
     });
   }
 
@@ -95,7 +111,7 @@ class _AddProductSubCategoriesWidgetState
         ),
         SizedBox(height: 8.h),
 
-        categories == null || categories!.isEmpty || isLoading
+        subCategories == null || subCategories!.isEmpty || isLoading
             ? Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
@@ -146,7 +162,7 @@ class _AddProductSubCategoriesWidgetState
                         ),
                       ),
 
-                      ...categories!.map((category) {
+                      ...subCategories!.map((category) {
                         return DropdownMenuItem<String>(
                           value: category.id.toString(),
                           child: Text(
@@ -168,7 +184,7 @@ class _AddProductSubCategoriesWidgetState
                           selectedsubCategoryName = "قسم فرعي آخر";
                         } else {
                           widget.subCategoryController.text = newValue;
-                          selectedsubCategoryName = categories!
+                          selectedsubCategoryName = subCategories!
                               .firstWhere(
                                 (cat) => cat.id.toString() == newValue,
                               )

@@ -1,7 +1,9 @@
 import 'package:ardualmuearid/config/widgets/custom_sliver_app_bar.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeSliverAppBar extends StatelessWidget {
   const HomeSliverAppBar({
@@ -25,7 +27,22 @@ class HomeSliverAppBar extends StatelessWidget {
         Assets.imagesNewwwHomeAppBarLogo,
         fit: BoxFit.contain,
       ),
-      leading: const SizedBox(),
+      leading: Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: 10.h),
+          child: GestureDetector(
+            onTap: () {
+              context.push(AppRouter.profileScreen);
+            },
+            child: Icon(
+              Icons.menu,
+              size: 30.sp,
+              color: const Color(0xFF6C6C89),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

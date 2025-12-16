@@ -11,7 +11,9 @@ class CompainesWidget extends StatelessWidget {
     super.key,
     required this.selectedRoleIndex,
     required this.onRoleSelected,
+    required this.data,
   });
+  final Map<String, dynamic> data;
   final int? selectedRoleIndex;
   final Function(int , List<GetAllShippingCompainesResponseModel>) onRoleSelected;
   @override
@@ -273,7 +275,9 @@ class CompainesWidget extends StatelessWidget {
                   onPressed: () {
                     context
                         .read<GetShippingCompainesCubit>()
-                        .getShippingCompaines();
+                        .getShippingCompaines(
+                          countryCode: data["countryCode"],
+                        );
                   },
                   child: Text('Retry', style: TextStyle(fontSize: 16.sp)),
                 ),

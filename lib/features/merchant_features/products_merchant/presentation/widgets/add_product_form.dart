@@ -8,8 +8,9 @@ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/upload_photo.dart';
 import 'package:ardualmuearid/features/merchant_features/auth_merchant/presentation/widgets/uploading_caption.dart';
-import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/variations.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/create_merchant_product_cubit/create_merchant_product_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/get_merchant_products_cubit/get_merchant_products_cubit.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/add_product_brands_widget.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/add_product_category_widget.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/add_product_sub_categories_widget.dart';
@@ -21,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:go_router/go_router.dart';
 
 class AddProductForm extends StatefulWidget {
   const AddProductForm({super.key});
@@ -47,20 +49,33 @@ class _AddProductFormState extends State<AddProductForm> {
   final TextEditingController discountPriceController = TextEditingController();
   final TextEditingController productWeightController = TextEditingController();
   final TextEditingController quantityController = TextEditingController();
-  List<ProductVariation> colorVariations = [];
-  List<ProductVariation> sizeVariations = [];
+  List<ProductVariationModel> colorVariations = [];
+  List<ProductVariationModel> sizeVariations = [];
   List<String> selectedCountryCodes = [];
 
   List<File> _getAllImages() {
     List<File> allImages = [];
 
-    if (productImage != null) {
-      allImages.add(productImage!);
-    }
+    // if (productImage != null) {
+    //   allImages.add(productImage!);
+    // }
 
     allImages.addAll(anotherProductImages);
 
     return allImages;
+  }
+
+  bool _isFormValid() {
+    bool hasRequiredFields =
+        productNameController.text.isNotEmpty &&
+        productDescriptionController.text.isNotEmpty &&
+        categoryController.text.isNotEmpty &&
+        productPriceController.text.isNotEmpty &&
+        quantityController.text.isNotEmpty &&
+        productImage != null &&
+        anotherProductImages.isNotEmpty;
+
+    return hasRequiredFields;
   }
 
   @override
@@ -80,6 +95,8 @@ class _AddProductFormState extends State<AddProductForm> {
 
   @override
   Widget build(BuildContext context) {
+    bool isButtonEnabled = _isFormValid();
+    log("isButtonEnabled: $isButtonEnabled");
     return Form(
       key: formKey,
       child: Padding(
@@ -89,6 +106,9 @@ class _AddProductFormState extends State<AddProductForm> {
           children: [
             BuildFormLabeled(
               controller: productNameController,
+              onChanged: (value) {
+                setState(() {});
+              },
               label: "اسم المنتج ",
               hintText: "ادخل اسم المنتج ",
               validator: (value) {
@@ -138,6 +158,9 @@ class _AddProductFormState extends State<AddProductForm> {
                 ),
                 SizedBox(height: 8.h),
                 CustomTextFormField(
+                  onChanged: (value) {
+                    setState(() {});
+                  },
                   controller: productDescriptionController,
                   hintText: "يمكنك كتابه وصف للمنتج",
                   maxLines: 7,
@@ -366,6 +389,9 @@ class _AddProductFormState extends State<AddProductForm> {
 
             BuildFormLabeled(
               controller: quantityController,
+              onChanged: (_) {
+                setState(() {});
+              },
               label: "كمية المنتج ",
               hintText: "ادخل  كمية المنتج ",
               validator: (value) {
@@ -401,6 +427,9 @@ class _AddProductFormState extends State<AddProductForm> {
                 SizedBox(height: 8.h),
                 // Input field
                 CustomTextFormField(
+                  onChanged: (_) {
+                    setState(() {});
+                  },
                   controller: productWeightController,
                   hintText: "وزن منتجك بالكيلوجرام",
                 ),
@@ -411,7 +440,9 @@ class _AddProductFormState extends State<AddProductForm> {
 
             ColorPickerField(
               initialVariations: colorVariations,
-              basePrice: double.tryParse(productPriceController.text),
+              basePrice:
+                  (double.tryParse(discountPriceController.text)) ??
+                  double.tryParse(productPriceController.text),
               onVariationsChanged: (variations) {
                 setState(() {
                   colorVariations = variations;
@@ -423,7 +454,9 @@ class _AddProductFormState extends State<AddProductForm> {
 
             SizePickerField(
               initialVariations: sizeVariations,
-              basePrice: double.tryParse(productPriceController.text),
+              basePrice:
+                  (double.tryParse(discountPriceController.text)) ??
+                  double.tryParse(productPriceController.text),
               onVariationsChanged: (variations) {
                 setState(() {
                   sizeVariations = variations;
@@ -438,7 +471,19 @@ class _AddProductFormState extends State<AddProductForm> {
               CreateMerchantProductState
             >(
               listener: (context, state) {
-                if (state is CreateMerchantProductSuccess) {}
+                if (state is CreateMerchantProductSuccess) {
+                  GoRouter.of(context).pop();
+                  context
+                      .read<GetMerchantProductsCubit>()
+                      .getMerchantProducts();
+                  Fluttertoast.showToast(
+                    gravity: ToastGravity.TOP,
+                    backgroundColor: Colors.green,
+                    textColor: AppColors.white,
+                    fontSize: 16.sp,
+                    msg: "تم اضافة المنتج بنجاح",
+                  );
+                }
                 if (state is CreateMerchantProductFailure) {
                   Fluttertoast.showToast(
                     gravity: ToastGravity.TOP,
@@ -452,75 +497,96 @@ class _AddProductFormState extends State<AddProductForm> {
               },
               builder: (context, state) {
                 return CustomElevatedButtonWithoutGradient(
-                  backgroundColor: AppColors.accentBlue,
+                  backgroundColor: !isButtonEnabled
+                      ? Colors.grey
+                      : AppColors.accentBlue,
                   verticalPadding: 16.h,
                   elevation: 0,
                   onPressed: state is CreateMerchantProductLoading
                       ? () {}
+                      : !isButtonEnabled
+                      ? () {}
                       : () async {
-                          if (!formKey.currentState!.validate()) {
-                            return;
-                          } else {
-                            final allVariations = [
-                              ...colorVariations,
-                              ...sizeVariations,
-                            ];
-                            if (_getAllImages().isEmpty) {
-                              Fluttertoast.showToast(
-                                gravity: ToastGravity.TOP,
-                                backgroundColor: Colors.red,
-                                textColor: AppColors.white,
-                                fontSize: 16.sp,
-                                msg: "يرجى إضافة صورة واحدة على الأقل",
-                              );
-                              return;
-                            }
-
-                            final images = await Future.wait(
-                              _getAllImages().map(
-                                (image) async => await MultipartFile.fromFile(
-                                  image.path,
-                                  filename: image.path.split('/').last,
-                                ),
-                              ),
+                          final allVariations = [
+                            ...colorVariations,
+                            ...sizeVariations,
+                          ];
+                          if (_getAllImages().isEmpty) {
+                            Fluttertoast.showToast(
+                              gravity: ToastGravity.TOP,
+                              backgroundColor: Colors.red,
+                              textColor: AppColors.white,
+                              fontSize: 16.sp,
+                              msg: "يرجى إضافة صور للمنتج",
                             );
+                            return;
+                          }
 
-                            final formData = FormData.fromMap({
-                              "name": productNameController.text,
-                              "description": productDescriptionController.text,
-                              "price":
+                          if (productImage == null) {
+                            Fluttertoast.showToast(
+                              gravity: ToastGravity.TOP,
+                              backgroundColor: Colors.red,
+                              textColor: AppColors.white,
+                              fontSize: 16.sp,
+                              msg: "يرجى إضافة صور للمنتج",
+                            );
+                            return;
+                          }
+
+                          final images = await Future.wait(
+                            _getAllImages().map(
+                              (image) async => await MultipartFile.fromFile(
+                                image.path,
+                                filename: image.path.split('/').last,
+                              ),
+                            ),
+                          );
+
+                          final mainImage = await MultipartFile.fromFile(
+                            productImage!.path,
+                            filename: productImage!.path.split('/').last,
+                          );
+                          // for (var country in selectedCountryCodes) {
+                          //   formData.fields.add(
+                          //     MapEntry("availableCountries[]", country),
+                          //   );
+                          // }
+
+                          final formData = FormData.fromMap({
+                            "name": productNameController.text,
+                            "description": productDescriptionController.text,
+                            "price":
+                                double.tryParse(productPriceController.text) ??
+                                productPriceController.text,
+                            if (discountPriceController.text.isNotEmpty)
+                              "discountedPrice":
                                   double.tryParse(
-                                    productPriceController.text,
-                                  ) ??
-                                  productPriceController.text,
-                              if (discountPriceController.text.isNotEmpty)
-                                "discountedPrice":
-                                    double.tryParse(
-                                      discountPriceController.text,
-                                    ) ??
                                     discountPriceController.text,
-                              "quantity": quantityController.text,
-                              "categoryId": categoryController.text,
-                              if (subCategoryController.text.isNotEmpty)
-                                "subCategoryId": subCategoryController.text,
-                              if (brandController.text.isNotEmpty)
-                                "brandId": brandController.text,
-                              if (productWeightController.text.isNotEmpty)
-                                "weight_kg": productWeightController.text,
-                              "availableCountries": selectedCountryCodes,
-                              if (colorVariations.isNotEmpty ||
-                                  sizeVariations.isNotEmpty)
-                                "variations": allVariations
-                                    .map((variation) => variation.toJson())
-                                    .toList(),
-                              "mainImage": images[0],
-                              "gallery": images,
-                            });
-                            if (context.mounted) {
-                              context
-                                  .read<CreateMerchantProductCubit>()
-                                  .createMerchantProduct(productData: formData);
-                            }
+                                  ) ??
+                                  discountPriceController.text,
+                            "quantity": quantityController.text,
+                            "countryAvailabilityType": "SPECIFIC", 
+                            "availableCountries[]": selectedCountryCodes,
+                            "categoryId": categoryController.text,
+                            if (subCategoryController.text.isNotEmpty)
+                              "subCategoryId": subCategoryController.text,
+                            if (brandController.text.isNotEmpty)
+                              "brandId": brandController.text,
+                            if (productWeightController.text.isNotEmpty)
+                              "weight_kg": productWeightController.text,
+                            
+                            if (colorVariations.isNotEmpty ||
+                                sizeVariations.isNotEmpty)
+                              "variations": allVariations
+                                  .map((variation) => variation.toJson())
+                                  .toList(),
+                            "mainImage": mainImage,
+                            "gallery": images,
+                          });
+                          if (context.mounted) {
+                            context
+                                .read<CreateMerchantProductCubit>()
+                                .createMerchantProduct(productData: formData);
                           }
                         },
                   child: state is CreateMerchantProductLoading

@@ -58,6 +58,10 @@ class Assets {
   /// assets/images/add_to_cart.svg
   static const String imagesAddToCart = "assets/images/add_to_cart.svg";
 
+  /// Assets for imagesAdvertisementsUserProfileScreen
+  /// assets/images/advertisements_user_profile_screen.svg
+  static const String imagesAdvertisementsUserProfileScreen = "assets/images/advertisements_user_profile_screen.svg";
+
   /// Assets for imagesAirConditioning
   /// assets/images/air_conditioning.svg
   static const String imagesAirConditioning = "assets/images/air_conditioning.svg";
@@ -65,6 +69,10 @@ class Assets {
   /// Assets for imagesAuctionIcon
   /// assets/images/auction_icon.svg
   static const String imagesAuctionIcon = "assets/images/auction_icon.svg";
+
+  /// Assets for imagesAuctionProfile
+  /// assets/images/auction_profile.svg
+  static const String imagesAuctionProfile = "assets/images/auction_profile.svg";
 
   /// Assets for imagesBathroom
   /// assets/images/bathroom.svg
@@ -270,6 +278,10 @@ class Assets {
   /// assets/images/estates_home_shadoww.png
   static const String imagesEstatesHomeShadoww = "assets/images/estates_home_shadoww.png";
 
+  /// Assets for imagesEstatesUserProfileScreen
+  /// assets/images/estates_user_profile_screen.svg
+  static const String imagesEstatesUserProfileScreen = "assets/images/estates_user_profile_screen.svg";
+
   /// Assets for imagesFacebook
   /// assets/images/facebook.svg
   static const String imagesFacebook = "assets/images/facebook.svg";
@@ -417,6 +429,14 @@ class Assets {
   /// Assets for imagesLogout
   /// assets/images/logout.svg
   static const String imagesLogout = "assets/images/logout.svg";
+
+  /// Assets for imagesMagazine
+  /// assets/images/magazine.svg
+  static const String imagesMagazine = "assets/images/magazine.svg";
+
+  /// Assets for imagesMagazineScreenPhoto
+  /// assets/images/magazine_screen_photo.png
+  static const String imagesMagazineScreenPhoto = "assets/images/magazine_screen_photo.png";
 
   /// Assets for imagesMarket
   /// assets/images/market.png
@@ -626,6 +646,14 @@ class Assets {
   /// assets/images/profile_platform.svg
   static const String imagesProfilePlatform = "assets/images/profile_platform.svg";
 
+  /// Assets for imagesPromoteUserProfileScreen
+  /// assets/images/promote_user_profile_screen.svg
+  static const String imagesPromoteUserProfileScreen = "assets/images/promote_user_profile_screen.svg";
+
+  /// Assets for imagesPromoterUserProfileScreen
+  /// assets/images/promoter_user_profile_screen.svg
+  static const String imagesPromoterUserProfileScreen = "assets/images/promoter_user_profile_screen.svg";
+
   /// Assets for imagesPromotersCategoriesss
   /// assets/images/promoters_categoriesss.png
   static const String imagesPromotersCategoriesss = "assets/images/promoters_categoriesss.png";
@@ -817,6 +845,10 @@ class Assets {
   /// Assets for imagesWallet
   /// assets/images/wallet.svg
   static const String imagesWallet = "assets/images/wallet.svg";
+
+  /// Assets for imagesWalletUser
+  /// assets/images/wallet_user.svg
+  static const String imagesWalletUser = "assets/images/wallet_user.svg";
 
   /// Assets for imagesWarning
   /// assets/images/warning.svg

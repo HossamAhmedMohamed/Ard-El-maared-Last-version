@@ -14,6 +14,7 @@ import 'package:ardualmuearid/features/merchant_features/products_merchant/prese
     show ProductVariationsDisplayWidget;
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/product_weight.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/quality_remaining_widget.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/widgets/show_merchant_product_widget.dart';
 import 'package:ardualmuearid/features/user_features/home/presentation/widgets/product_id_widget_skeletonizer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,7 +49,8 @@ class _MerchantProductDetailsScreenState
           if (state is MerchantSingleProductLoading) {
             return const CustomScrollView(
               slivers: [
-                MerchantProductDetailsCustomSliverAppBar(leading: SizedBox()),
+                MerchantProductDetailsCustomSliverAppBar(
+                  leading: SizedBox()),
                 SliverToBoxAdapter(child: ProductIdWidgetSkeletonizer()),
               ],
             );
@@ -61,7 +63,9 @@ class _MerchantProductDetailsScreenState
                 Expanded(
                   child: CustomScrollView(
                     slivers: [
-                      const MerchantProductDetailsCustomSliverAppBar(),
+                       MerchantProductDetailsCustomSliverAppBar(
+                         product: product,
+                       ),
                       SliverToBoxAdapter(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,8 +95,10 @@ class _MerchantProductDetailsScreenState
                             SizedBox(height: 20.h),
 
                             ProductMainCategoryWidget(product: product),
-
-                            //  ShowMerchantProductWidget(),
+                            SizedBox(height: 20.h),
+                             ShowMerchantProductWidget(
+                              product: product,
+                             ),
                             SizedBox(height: 20.h),
 
                             ProductSubCategoryWidget(product: product),
@@ -132,7 +138,9 @@ class _MerchantProductDetailsScreenState
                   ),
                 ),
 
-                const EditProductButtonWidget(),
+                 EditProductButtonWidget(
+                   product: product,
+                 ),
               ],
             );
           }

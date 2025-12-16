@@ -2,22 +2,19 @@ import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_images.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/categories/data/models/real_estates_model/get_all_real_estates_model.dart';
-import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
-import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class RealEstateListViewBuilding extends StatelessWidget {
   const RealEstateListViewBuilding({
     super.key,
     required this.realEstate,
-     this.isShown,
+     
   });
   final RealEstateResponseModel realEstate;
-  final bool? isShown;
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -25,21 +22,7 @@ class RealEstateListViewBuilding extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (isShown ?? true) ...[
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: SearchAppBar(
-              readOnly: true,
-              onTap: () {
-                GoRouter.of(context).push(AppRouter.searchRealEstatesScreen);
-              },
-              hintText: "هل تبحث عن شئ معين ؟",
-              isShownSuffixIcon: const SizedBox(),
-            ),
-          ),
-          SizedBox(height: 30.h),
-        ],
-
+       
         Container(
           height: screenWidth > 800 ? 350.h : 280.h,
           width: double.infinity,

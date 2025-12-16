@@ -204,16 +204,16 @@ class ProductVariationsDisplayWidget extends StatelessWidget {
                       color: Colors.purple,
                     ),
                   ],
-                  SizedBox(height: 12.h),
-                  _buildDetailRow(
-                    context,
-                    icon: variation.isActive
-                        ? Icons.check_circle_outline
-                        : Icons.cancel_outlined,
-                    label: 'الحالة',
-                    value: variation.isActive ? 'نشط' : 'غير نشط',
-                    color: variation.isActive ? Colors.green : Colors.red,
-                  ),
+                  // SizedBox(height: 12.h),
+                  // _buildDetailRow(
+                  //   context,
+                  //   icon: variation.isActive
+                  //       ? Icons.check_circle_outline
+                  //       : Icons.cancel_outlined,
+                  //   label: 'الحالة',
+                  //   value: variation.isActive ? 'نشط' : 'غير نشط',
+                  //   color: variation.isActive ? Colors.green : Colors.red,
+                  // ),
                 ],
               ),
             ),
@@ -379,7 +379,7 @@ class ProductVariationsDisplayWidget extends StatelessWidget {
                 // Variations Grid - Different layout for colors
                 isColorType
                     ? Wrap(
-                        spacing: 12.w,
+                        spacing: 10.w,
                         runSpacing: 12.h,
                         children: typeVariations.map((variation) {
                           return GestureDetector(
@@ -387,7 +387,7 @@ class ProductVariationsDisplayWidget extends StatelessWidget {
                                 _showVariationDetails(context, variation),
                             child: Container(
                               padding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
+                                horizontal: 2.w,
                                 vertical: 12.h,
                               ),
                               decoration: BoxDecoration(
@@ -400,12 +400,12 @@ class ProductVariationsDisplayWidget extends StatelessWidget {
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   // Color Circle
                                   Container(
-                                    width: 60.w,
-                                    height: 60.h,
+                                    width: 30.w,
+                                    height: 30.h,
                                     decoration: BoxDecoration(
                                       color: variation.colorCode != null
                                           ? _parseColor(variation.colorCode!)
@@ -417,7 +417,7 @@ class ProductVariationsDisplayWidget extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  SizedBox(width: 12.h),
+                                  SizedBox(width: 6.w),
 
                                   // Color Name
                                   Column(

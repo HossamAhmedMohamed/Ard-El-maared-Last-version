@@ -12,65 +12,68 @@ class MapScreenWithPlatforms extends StatelessWidget {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Image.asset(Assets.imagesPlatformMap, fit: BoxFit.fill),
-
-        // Positioned(
-        //   top: screenHeight * 0.25,
-        //   left: screenWidth * 0.5,
-        //   child: GestureDetector(
-        //     onTap: () {
-        //       GoRouter.of(context).push(AppRouter.platformDetailsScreen);
-        //     },
-        //     child: Image.asset(
-        //       width: 67.w,
-        //       height: 67.h,
-        //       fit: BoxFit.cover,
-        //       Assets.images3ood,
-        //     ),
-        //   ),
-        // ),
-
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAFAFA),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(Assets.imagesPlatformMap, fit: BoxFit.fill),
+      
+          Positioned(
+            top: screenHeight * 0.25,
+            left: screenWidth * 0.5,
+            child: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).push(AppRouter.platformDetailsScreen);
+              },
+              child: Image.asset(
+                width: 67.w,
+                height: 67.h,
+                fit: BoxFit.cover,
+                Assets.images3ood,
+              ),
+            ),
+          ),
+      
+           
+          Positioned(
+            top: screenHeight * 0.4,
+            left: screenWidth * 0.2,
+            child: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).push(AppRouter.platformDetailsScreen);
+              },
+              child: Image.asset(
+                width: 67.w,
+                height: 67.h,
+                fit: BoxFit.cover,
+                Assets.imagesDokan,
+              ),
+            ),
+          ),
+      
          
-        // Positioned(
-        //   top: screenHeight * 0.4,
-        //   left: screenWidth * 0.2,
-        //   child: GestureDetector(
-        //     onTap: () {
-        //       GoRouter.of(context).push(AppRouter.platformDetailsScreen);
-        //     },
-        //     child: Image.asset(
-        //       width: 67.w,
-        //       height: 67.h,
-        //       fit: BoxFit.cover,
-        //       Assets.imagesDokan,
-        //     ),
-        //   ),
-        // ),
-
-       
-        // Positioned(
-        //   top: screenHeight * 0.5,
-        //   right: screenWidth * 0.15,  
-        //   child: GestureDetector(
-        //     onTap: () {
-        //       GoRouter.of(context).push(AppRouter.platformDetailsScreen);
-        //     },
-        //     child: Image.asset(
-        //       width: 67.w,
-        //       height: 67.h,
-        //       fit: BoxFit.cover,
-        //       Assets.imagesDokan,
-        //     ),
-        //   ),
-        // ),
-        DraggableBottomSheet(
-          screenHeight: screenHeight,
-          screenWidth: screenWidth,
-        ),
-      ],
+          Positioned(
+            top: screenHeight * 0.5,
+            right: screenWidth * 0.15,  
+            child: GestureDetector(
+              onTap: () {
+                GoRouter.of(context).push(AppRouter.platformDetailsScreen);
+              },
+              child: Image.asset(
+                width: 67.w,
+                height: 67.h,
+                fit: BoxFit.cover,
+                Assets.imagesDokan,
+              ),
+            ),
+          ),
+          DraggableBottomSheet(
+            screenHeight: screenHeight,
+            screenWidth: screenWidth,
+          ),
+        ],
+      ),
     );
   }
 }

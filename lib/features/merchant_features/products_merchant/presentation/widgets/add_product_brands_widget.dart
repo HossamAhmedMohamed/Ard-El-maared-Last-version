@@ -56,6 +56,21 @@ class _AddProductBrandsWidgetState extends State<AddProductBrandsWidget> {
     setState(() {
       brands = result;
       isLoading = false;
+        if (brands != null && brands!.isNotEmpty) {
+        try {
+          final category = brands!.firstWhere(
+            (cat) => cat.id.toString() == widget.brandController.text,
+          );
+          selectedBrandName = category.name;
+          brandId = widget.brandController.text;
+        } catch (e) {
+          if (kDebugMode) {
+            log('Category not found: $e');
+          }
+          selectedBrandName = null;
+          brandId = null;
+        }
+      }
     });
   }
 

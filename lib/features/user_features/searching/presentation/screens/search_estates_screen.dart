@@ -150,7 +150,6 @@ class _SearchProductsScreenState extends State<SearchEstatesScreen> {
                           );
                         },
                         child: RealEstateListViewBuilding(
-                          isShown: false,
                           realEstate: realEstates[index],
                         ),
                       );
@@ -172,7 +171,8 @@ class _SearchProductsScreenState extends State<SearchEstatesScreen> {
                                     .read<SearchEstatesCubit>()
                                     .searchRealEstates(
                                       query: _searchController.text,
-                                      isLoadMore: true);
+                                      isLoadMore: true,
+                                    );
                               },
                               child: const Text('Retry'),
                             ),

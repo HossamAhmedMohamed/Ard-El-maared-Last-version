@@ -25,7 +25,9 @@ class _ChooseDeliveryCompanyScreenState
 
   @override
   void initState() {
-    context.read<GetShippingCompainesCubit>().getShippingCompaines();
+    context.read<GetShippingCompainesCubit>().getShippingCompaines(
+      countryCode: widget.data["countryCode"],
+    );
     super.initState();
   }
 
@@ -212,6 +214,7 @@ class _ChooseDeliveryCompanyScreenState
                                           SizedBox(height: 10.h),
 
                                           CompainesWidget(
+                                            data: widget.data,
                                             selectedRoleIndex:
                                                 selectedRoleIndex,
                                             onRoleSelected: (index , companies) {

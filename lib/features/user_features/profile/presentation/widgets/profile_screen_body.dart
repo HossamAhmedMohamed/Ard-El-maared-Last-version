@@ -71,6 +71,7 @@ class ProfileScreenBody extends StatelessWidget {
                                     style: AppStyle.styleRegular14(context)
                                         .copyWith(
                                           fontWeight: FontWeight.w400,
+                                          fontFamily: "Almarai",
                                           color: Colors.black,
                                         ),
                                   ),
@@ -158,6 +159,7 @@ class ProfileScreenBody extends StatelessWidget {
                                   style: AppStyle.styleRegular14(context)
                                       .copyWith(
                                         fontWeight: FontWeight.w400,
+                                        fontFamily: "Almarai",
                                         color: Colors.black,
                                       ),
                                 ),

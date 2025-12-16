@@ -2,6 +2,7 @@
 
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/variations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,8 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 class SizePickerField extends StatefulWidget {
-  final List<ProductVariation> initialVariations;
-  final Function(List<ProductVariation>) onVariationsChanged;
+  final List<ProductVariationModel> initialVariations;
+  final Function(List<ProductVariationModel>) onVariationsChanged;
   final double? basePrice;
 
   const SizePickerField({
@@ -50,7 +51,7 @@ class _SizePickerFieldState extends State<SizePickerField> {
     ],
   };
 
-  List<ProductVariation> variations = [];
+  List<ProductVariationModel> variations = [];
   String? selectedCategory;
 
   @override
@@ -62,10 +63,10 @@ class _SizePickerFieldState extends State<SizePickerField> {
   void _addSizeVariation(String size) {
     setState(() {
       variations.add(
-        ProductVariation(
+        ProductVariationModel(
           type: 'size',
           value: size,
-          price: widget.basePrice ?? 0,
+          price: widget.basePrice.toString(),
           quantity: 0,
         ),
       );
@@ -80,14 +81,14 @@ class _SizePickerFieldState extends State<SizePickerField> {
     });
   }
 
-  void _updateVariation(int index, ProductVariation updatedVariation) {
+  void _updateVariation(int index, ProductVariationModel updatedVariation) {
     setState(() {
       variations[index] = updatedVariation;
       widget.onVariationsChanged(variations);
     });
   }
 
-  void _showSizeDetailsBottomSheet(ProductVariation variation, int index) {
+  void _showSizeDetailsBottomSheet(ProductVariationModel variation, int index) {
     final priceController = TextEditingController(
       text: widget.basePrice == null ? "0" : widget.basePrice.toString(),
     );
@@ -216,7 +217,7 @@ class _SizePickerFieldState extends State<SizePickerField> {
 
                     _updateVariation(
                       index,
-                      variation.copyWith(price: price, quantity: quantity),
+                      variation.copyWith(price: price.toString(), quantity: quantity),
                     );
                     Navigator.pop(context);
                   },
@@ -346,7 +347,7 @@ class _SizePickerFieldState extends State<SizePickerField> {
                           final index = entry.key;
                           final variation = entry.value;
                           final isComplete =
-                              variation.price > 0 && variation.quantity > 0;
+                              (double.tryParse(variation.price) ?? 0 ) > 0 && variation.quantity > 0;
 
                           return GestureDetector(
                             onTap: () =>
@@ -555,7 +556,7 @@ class _SizePickerFieldState extends State<SizePickerField> {
           ...variations.asMap().entries.map((entry) {
             final index = entry.key;
             final variation = entry.value;
-            final isComplete = variation.price > 0 && variation.quantity > 0;
+            final isComplete = (double.tryParse(variation.price) ?? 0 ) > 0 && variation.quantity > 0;
             final category = _getSizeCategory(variation.value);
 
             return Container(

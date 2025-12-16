@@ -52,6 +52,15 @@ class AppRouter {
   static const String advertisementsViewsDetails =
       '/advertisementsViewsDetails';
 
+  static const String profileScreen = '/profileScreen';
+
+  static const String myAdsScreen = '/myAdsScreen';
+  static const String addAds = '/addAds';
+  static const String categories = '/categories';
+  static const String stores = '/stores';
+  static const String wallet = '/wallet';
+  static const String magazine = '/magazine';
+
   //Merchant
   static const String homeMerchantScreen = '/homeMerchantScreen';
   static const String merchantSelectingFromBottomNavBar =

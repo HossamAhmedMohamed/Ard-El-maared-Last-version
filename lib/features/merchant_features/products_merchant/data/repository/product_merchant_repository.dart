@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:ardualmuearid/core/api/api_error_handler.dart';
 import 'package:ardualmuearid/core/api/api_error_model.dart';
 import 'package:ardualmuearid/features/merchant_features/products_merchant/data/data_source/products_merchant_remote_data_source.dart';
@@ -43,6 +45,7 @@ class ProductMerchantRepository {
           }).toList();
       return Right(products);
     } catch (e) {
+      log(e.toString());
       return Left(ApiErrorHandler.handle(e));
     }
   }
@@ -58,6 +61,38 @@ class ProductMerchantRepository {
         productId: productId,
       );
       return Right(MerchantSingleProductModel.fromJson(response.data));
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, dynamic>> updateMerchantProduct({
+    required String token,
+    required String productId,
+    required FormData productData,
+  }) async {
+    try {
+      final response = await remoteDataSource.updateMerchantProduct(
+        token: token,
+        productId: productId,
+        productData: productData,
+      );
+      return Right(response.data);
+    } catch (e) {
+      return Left(ApiErrorHandler.handle(e));
+    }
+  }
+
+  Future<Either<ApiErrorModel, dynamic>> deleteMerchantProduct({
+    required String token,
+    required String productId,
+  }) async {
+    try {
+      final response = await remoteDataSource.deleteMerchantProduct(
+        token: token,
+        productId: productId,
+      );
+      return Right(response.data);
     } catch (e) {
       return Left(ApiErrorHandler.handle(e));
     }

@@ -1,9 +1,8 @@
- 
-
 import 'package:ardualmuearid/features/user_features/categories/presentation/logic/cubit/real_estates_cubit/real_estates_cubit.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/empty_real_states.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_list_view_building.dart';
 import 'package:ardualmuearid/features/user_features/categories/presentation/widgets/real_estate_skeletonize.dart';
+import 'package:ardualmuearid/features/user_features/home/presentation/widgets/search_bar.dart';
 import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +18,6 @@ class RealEstateSliverListView extends StatelessWidget {
     return BlocBuilder<RealEstatesCubit, RealEstatesState>(
       builder: (context, state) {
         if (state is RealEstatesLoading) {
-         
           return SliverList.builder(
             itemCount: 10,
             itemBuilder: (context, index) {
@@ -32,7 +30,6 @@ class RealEstateSliverListView extends StatelessWidget {
         }
 
         if (state is RealEstatesLoaded) {
-     
           final realEstates = state.realEstatesList;
           final cubit = context.watch<RealEstatesCubit>();
           final bool isLoadingMore = cubit.isLoadingMore;
@@ -48,58 +45,80 @@ class RealEstateSliverListView extends StatelessWidget {
           if (realEstates.isEmpty) {
             return const EmptyRealStates();
           }
-          return SliverList.builder(
-            itemCount: realEstates.length + extraItems,
-            itemBuilder: (context, index) {
-              if (index < realEstates.length) {
-                return Padding(
-                  padding: EdgeInsets.only(  bottom: 30.h,
-                    right: 15.w,
-                    left: 15.w,),
-                  child: GestureDetector(
+          return SliverMainAxisGroup(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: SearchAppBar(
+                    readOnly: true,
                     onTap: () {
-                      GoRouter.of(context).push(
-                        AppRouter.realEstateDetailsScreen,
-                        extra: realEstates[index].id,
-                      );
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouter.searchRealEstatesScreen);
                     },
-                    child: RealEstateListViewBuilding(
-                      realEstate: realEstates[index],
-                    ),
+                    hintText: "هل تبحث عن شئ معين ؟",
+                    isShownSuffixIcon: const SizedBox(),
                   ),
-                );
-              } else if (isLoadingMore) {
-                return const Skeletonizer(
-                  enabled: true,
-                  child: RealEstateSkeletonize(),
-                );
-              } else if (hasLoadMoreError) {
-                return Padding(
-                  padding: EdgeInsets.only(right: 15.w),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.error, color: Colors.red),
-                      TextButton(
-                        onPressed: () {
-                          context.read<RealEstatesCubit>().getAllRealEstates(
-                            isLoadMore: true,
+                ),
+              ),
+
+              SliverToBoxAdapter(child: SizedBox(height: 30.h)),
+              SliverList.builder(
+                itemCount: realEstates.length + extraItems,
+                itemBuilder: (context, index) {
+                  if (index < realEstates.length) {
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        bottom: 30.h,
+                        right: 15.w,
+                        left: 15.w,
+                      ),
+                      child: GestureDetector(
+                        onTap: () {
+                          GoRouter.of(context).push(
+                            AppRouter.realEstateDetailsScreen,
+                            extra: realEstates[index].id,
                           );
                         },
-                        child: const Text('Retry'),
+                        child: RealEstateListViewBuilding(
+                          realEstate: realEstates[index],
+                        ),
                       ),
-                    ],
-                  ),
-                );
-              }
+                    );
+                  } else if (isLoadingMore) {
+                    return const Skeletonizer(
+                      enabled: true,
+                      child: RealEstateSkeletonize(),
+                    );
+                  } else if (hasLoadMoreError) {
+                    return Padding(
+                      padding: EdgeInsets.only(right: 15.w),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.error, color: Colors.red),
+                          TextButton(
+                            onPressed: () {
+                              context
+                                  .read<RealEstatesCubit>()
+                                  .getAllRealEstates(isLoadMore: true);
+                            },
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
 
-              return const SizedBox();
-            },
+                  return const SizedBox();
+                },
+              ),
+            ],
           );
         }
 
         if (state is RealEstatesError) {
-         
           return SliverToBoxAdapter(
             child: Center(
               child: Column(

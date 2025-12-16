@@ -1,4 +1,7 @@
 import 'package:ardualmuearid/core/services/service_locator.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/repository/product_merchant_repository.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/get_merchant_products_cubit/get_merchant_products_cubit.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/presentation/logic/merchant_single_product_cubit/merchant_single_product_cubit.dart';
 import 'package:ardualmuearid/features/user_features/cart/data/repository/cart_repository.dart';
 import 'package:ardualmuearid/features/user_features/cart/presentation/logic/cubit/get_cart_items_cubit/get_cart_items_cubit.dart';
 import 'package:ardualmuearid/features/user_features/favourite/data/repository/wish_list_repository.dart';
@@ -29,6 +32,16 @@ class ArdualmuearidApp extends StatelessWidget {
         BlocProvider(
           create: (context) => GetProfileCubit(sl<ProfileRepository>()),
         ),
+
+          BlocProvider(
+              create: (context) =>
+                  GetMerchantProductsCubit(sl<ProductMerchantRepository>()),
+            ),
+
+              BlocProvider(
+                create: (context) =>
+                    MerchantSingleProductCubit(sl<ProductMerchantRepository>()),
+              ),
       ],
       child: ScreenUtilInit(
         builder: (context, child) {

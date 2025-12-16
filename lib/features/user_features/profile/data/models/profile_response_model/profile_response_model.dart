@@ -3,8 +3,8 @@ class ProfileResponseModel {
   final String email;
   final String username;
   final String phone;
-  final String password;
-  final DateTime? resetPasswordCodeExpiresAt;
+  // final String password;
+  // final DateTime? resetPasswordCodeExpiresAt;
   final String role;
   final String? profilePicture;
   final String? profilePicturePublicId;
@@ -26,8 +26,8 @@ class ProfileResponseModel {
     required this.email,
     required this.username,
     required this.phone,
-    required this.password,
-    this.resetPasswordCodeExpiresAt,
+    // required this.password,
+    // this.resetPasswordCodeExpiresAt,
     required this.role,
     this.profilePicture,
     this.profilePicturePublicId,
@@ -51,10 +51,10 @@ class ProfileResponseModel {
       email: json['email'] as String,
       username: json['username'] as String,
       phone: json['phone'] as String,
-      password: json['password'] as String,
-      resetPasswordCodeExpiresAt: json['resetPasswordCodeExpiresAt'] != null
-          ? DateTime.parse(json['resetPasswordCodeExpiresAt'])
-          : null,
+      // password: json['password'] as String,
+      // resetPasswordCodeExpiresAt: json['resetPasswordCodeExpiresAt'] != null
+      //     ? DateTime.parse(json['resetPasswordCodeExpiresAt'])
+      //     : null,
       role: json['role'] as String,
       profilePicture: json['profilePicture'] as String?,
       profilePicturePublicId: json['profilePicturePublicId'] as String?,
@@ -81,8 +81,8 @@ class ProfileResponseModel {
       'email': email,
       'username': username,
       'phone': phone,
-      'password': password,
-      'resetPasswordCodeExpiresAt': resetPasswordCodeExpiresAt?.toIso8601String(),
+      // 'password': password,
+      // 'resetPasswordCodeExpiresAt': resetPasswordCodeExpiresAt?.toIso8601String(),
       'role': role,
       'profilePicture': profilePicture,
       'profilePicturePublicId': profilePicturePublicId,

@@ -1,12 +1,13 @@
 import 'package:ardualmuearid/core/utils/app_style.dart';
+import 'package:ardualmuearid/features/merchant_features/products_merchant/data/models/merchant_single_product_model/merchant_single_product_model.dart';
+import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class EditProductButtonWidget extends StatelessWidget {
-  const EditProductButtonWidget({
-    super.key,
-  });
-
+  const EditProductButtonWidget({super.key, required this.product});
+  final MerchantSingleProductModel product;
   @override
   Widget build(BuildContext context) {
     return Align(
@@ -16,21 +17,14 @@ class EditProductButtonWidget extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 35.w,
-                vertical: 12.h,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 35.w, vertical: 12.h),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [],
               ),
             ),
             Padding(
-              padding: EdgeInsets.only(
-                left: 15.w,
-                right: 15.w,
-                bottom: 20.h,
-              ),
+              padding: EdgeInsets.only(left: 15.w, right: 15.w, bottom: 20.h),
               child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
@@ -40,7 +34,13 @@ class EditProductButtonWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13.r),
                 ),
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    GoRouter.of(
+                      context,
+                    ).push(
+                      extra: product,
+                      AppRouter.editMerchantProductScreen);
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.transparent,
                     shadowColor: Colors.transparent,
@@ -57,12 +57,11 @@ class EditProductButtonWidget extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 30.w),
                     child: Text(
                       "تعديل المنتج",
-                      style: AppStyle.styleRegular16(context)
-                          .copyWith(
-                            fontFamily: "Almarai",
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
+                      style: AppStyle.styleRegular16(context).copyWith(
+                        fontFamily: "Almarai",
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),

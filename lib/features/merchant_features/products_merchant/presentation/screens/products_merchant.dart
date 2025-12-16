@@ -16,11 +16,7 @@ class ProductsMerchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          GetMerchantProductsCubit(sl<ProductMerchantRepository>()),
-      child: const ProductsMerchantBody(),
-    );
+    return const ProductsMerchantBody();
   }
 }
 
@@ -60,85 +56,90 @@ class _ProductsMerchantBodyState extends State<ProductsMerchantBody> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    return CustomScrollView(
-      controller: _scrollController,
-      slivers: [
-        const CustomMerchantProductSliverAppBar(),
+    return RefreshIndicator(
+      color: AppColors.accentBlue,
 
-        SliverToBoxAdapter(child: SizedBox(height: 35.h)),
+      onRefresh: () =>
+          context.read<GetMerchantProductsCubit>().getMerchantProducts(),
+      child: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          const CustomMerchantProductSliverAppBar(),
 
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "منتجاتك",
-                  style: AppStyle.styleBold24(context).copyWith(
-                    color: const Color(0xFF3F3D56),
-                    fontWeight: FontWeight.w500,
+          SliverToBoxAdapter(child: SizedBox(height: 35.h)),
+
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "منتجاتك",
+                    style: AppStyle.styleBold24(context).copyWith(
+                      color: const Color(0xFF3F3D56),
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
 
-                GestureDetector(
-                  onTap: () {
-                    GoRouter.of(
-                      context,
-                    ).push(AppRouter.addMerchantProductScreen);
-                  },
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 15.w,
-                      vertical: 10.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.accentBlue,
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.white,
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.add,
-                              color: AppColors.accentBlue,
-                              size: 20.sp,
+                  GestureDetector(
+                    onTap: () {
+                      GoRouter.of(
+                        context,
+                      ).push(AppRouter.addMerchantProductScreen);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 15.w,
+                        vertical: 10.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.accentBlue,
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.add,
+                                color: AppColors.accentBlue,
+                                size: 20.sp,
+                              ),
                             ),
                           ),
-                        ),
 
-                        SizedBox(width: 10.w),
+                          SizedBox(width: 10.w),
 
-                        Text(
-                          "اضافة منتج",
-                          style: AppStyle.styleRegular16(context).copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w500,
+                          Text(
+                            "اضافة منتج",
+                            style: AppStyle.styleRegular16(context).copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
 
-        SliverToBoxAdapter(child: SizedBox(height: 30.h)),
- 
-        MerchantProductsSliverListView(screenWidth: screenWidth),
+          SliverToBoxAdapter(child: SizedBox(height: 30.h)),
 
-        SliverToBoxAdapter(
-          child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
-        ),
-      ],
+          MerchantProductsSliverListView(screenWidth: screenWidth),
+
+          SliverToBoxAdapter(
+            child: SizedBox(height: screenWidth >= 800 ? 150.h : 135.h),
+          ),
+        ],
+      ),
     );
   }
 }
-

@@ -104,26 +104,26 @@ class MerchantSingleProductModel {
 }
 
 class ProductVariationModel {
-  final String id;
-  final String productId;
+  final String? id;
+  final String? productId;
   final String type;
   final String value;
   final String price;
   final int quantity;
   final String? image;
   final String? colorCode;
-  final bool isActive;
+  final bool? isActive;
 
   ProductVariationModel({
-    required this.id,
-    required this.productId,
+     this.id,
+     this.productId,
     required this.type,
     required this.value,
     required this.price,
     required this.quantity,
-    required this.image,
-    required this.colorCode,
-    required this.isActive,
+      this.image,
+     this.colorCode,
+     this.isActive,
   });
 
   factory ProductVariationModel.fromJson(Map<String, dynamic> json) {
@@ -139,4 +139,32 @@ class ProductVariationModel {
       isActive: json["isActive"],
     );
   }
+
+  Map<String, dynamic> toJson() => {
+
+        "type": type,
+        "value": value,
+        "price": price,
+        "quantity": quantity,
+        "colorCode": colorCode,
+ 
+      };
+
+  ProductVariationModel copyWith({
+    String? id,
+    String? productId,
+    String? type,
+    String? value,
+    String? price,
+    int? quantity,
+    String? colorCode,
+    bool? isActive,
+  }) =>
+      ProductVariationModel(
+        type: type ?? this.type,
+        value: value ?? this.value,
+        price: price ?? this.price,
+        quantity: quantity ?? this.quantity,
+        colorCode: colorCode ?? this.colorCode,
+      );
 }

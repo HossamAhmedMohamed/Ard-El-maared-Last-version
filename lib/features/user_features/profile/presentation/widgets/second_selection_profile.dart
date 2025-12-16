@@ -3,11 +3,9 @@ import 'package:ardualmuearid/core/services/service_locator.dart';
 import 'package:ardualmuearid/core/utils/app_colors.dart';
 import 'package:ardualmuearid/core/utils/app_style.dart';
 import 'package:ardualmuearid/features/user_features/profile/data/models/profile_selection_model.dart';
-import 'package:ardualmuearid/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 class SecondSelectionProfile extends StatefulWidget {
   const SecondSelectionProfile({super.key, required this.secondSelections});
@@ -53,9 +51,8 @@ class _SecondSelectionProfileState extends State<SecondSelectionProfile> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(widget.secondSelections.length, (index) {
           return InkWell(
-            onTap:
-             () async {
-                widget.secondSelections[index].onTap?.call();
+            onTap: () async {
+              widget.secondSelections[index].onTap?.call();
               // if (index == 0) {
               //   final result = await GoRouter.of(
               //     context,
@@ -93,20 +90,19 @@ class _SecondSelectionProfileState extends State<SecondSelectionProfile> {
                             widget.secondSelections[index].title,
                             style: AppStyle.styleRegular14(context).copyWith(
                               fontWeight: FontWeight.w400,
+                              fontFamily: "Almarai",
                               color: Colors.black,
                             ),
                           ),
                         ],
                       ),
                       Text(
-                        index == 1
-                            ? "تغيير العنوان"
-                            : index == 0
-                            ? currency ?? ""
-                            : "مصر",
+                        index == 0 ? "تغيير العنوان" : "",
                         style: AppStyle.styleRegular13(context).copyWith(
                           fontWeight: FontWeight.w400,
-                          color: index == 1 ? AppColors.accentBlue : const Color(0xFF6C6C6C),
+                          color: index == 0
+                              ? AppColors.accentBlue
+                              : const Color(0xFF6C6C6C),
                         ),
                       ),
                     ],
